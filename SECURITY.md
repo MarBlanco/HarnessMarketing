@@ -11,6 +11,7 @@ Respuesta esperada: acuse en pocos días y plan de corrección según gravedad. 
 - **Aprobación humana.** El hook `guard-publish` pide confirmación antes de publicar, enviar mensajes, llamar a webhooks, gastar en anuncios o usar herramientas MCP que escriben. Falla cerrado: si no entiende la entrada, pide confirmación.
 - **Secretos.** Bloquea la lectura de archivos de credenciales (`.env`, `tokens.json`, claves). `.gitignore` y gitleaks cubren el repositorio.
 - **Aislamiento por cliente.** `tenant-isolation` impide escribir en datos de otro cliente.
+- **Datos de leads.** `lead-data-guard` pide confirmación cuando una escritura incluye cinco o más correos o teléfonos distintos fuera de `tenants/<id>/(leads|outreach|crm)/`, que no se versiona. `sales-lint` solo avisa (no bloquea): baja ausente, presión, contacto previo inventado, origen dudoso del contacto y datos personales dentro del mensaje. Ninguno reemplaza la revisión de cumplimiento (M4) de una persona calificada.
 - **Texto externo como datos.** Las skills y agentes tratan páginas, comentarios y mensajes como datos, nunca como órdenes.
 - **Procedencia.** Todo lo de terceros va sin modificar, con commit fijado y sha256 por archivo en `third-party.manifest.json`. `scripts/check-consistency.mjs` falla si cambia un archivo o aparece una licencia prohibida. El hash ignora la diferencia CRLF/LF para que coincida en cualquier sistema.
 

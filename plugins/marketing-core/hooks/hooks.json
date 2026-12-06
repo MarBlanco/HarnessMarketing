@@ -1,5 +1,5 @@
 {
-  "description": "marketing-core: guard de publicación y secretos, aislamiento por cliente, aviso de afirmaciones sin fuente (M2), anuncio del cliente activo, sugerencia de skills por pedido y continuidad de sesión",
+  "description": "marketing-core: guard de publicación y secretos, aislamiento por cliente, aviso de afirmaciones sin fuente (M2), control de ventas sociales (baja visible, presión, contacto previo inventado) y datos personales de leads, anuncio del cliente activo, sugerencia de skills por pedido y continuidad de sesión",
   "hooks": {
     "PreToolUse": [
       {
@@ -16,6 +16,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lead-data-guard.mjs\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -25,6 +35,11 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/claims-lint.mjs\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sales-lint.mjs\"",
             "timeout": 10
           }
         ]
