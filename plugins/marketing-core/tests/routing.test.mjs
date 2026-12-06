@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -65,5 +65,13 @@ test('router: la venta por redes de punta a punta enruta a social-sales-flow', (
 test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
   for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
     assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);
+  }
+});
+
+test('referencias de plataforma: existen las cinco nuevas y el contrato apunta a su referencia', () => {
+  const pairs = { 'post-threads': 'threads', 'post-x': 'x', 'post-linkedin': 'linkedin', 'pin-pinterest': 'pinterest', 'post-reddit': 'reddit' };
+  for (const [c, r] of Object.entries(pairs)) {
+    assert.ok(existsSync(join(repo, 'plugins', 'marketing-social', 'skills', 'post-writer', 'references', `${r}.md`)), r);
+    assert.match(readFileSync(join(repo, 'contracts', `${c}.yaml`), 'utf8'), new RegExp(`references/${r}\\.md`));
   }
 });

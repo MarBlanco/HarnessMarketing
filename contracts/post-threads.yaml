@@ -20,7 +20,7 @@ claims_policy:
   no_invented_metrics: true
   urgency_must_be_real: true
 platform_facts:
-  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill marketing-social-craft:threads-post
+  source: documentación oficial de la plataforma, con URL y fecha en plugins/marketing-social/skills/post-writer/references/threads.md
   rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia; sin referencia verificada, ningún límite numérico
 gates: [M1, M2, M3, M4, M5, M6, M7]
 human_review_required_when:

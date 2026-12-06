@@ -101,3 +101,11 @@
 - **Tope de seguimientos:** por defecto dos, salvo que el cliente defina otro. Es una hipótesis de práctica prudente, no una regla de ninguna plataforma.
 - **CI:** corre las tres verificaciones sin dependencias. `claude plugin validate` y gitleaks quedan fuera por requerir herramientas externas; las acciones de GitHub usan etiquetas de versión, no hashes.
 - **Sin cambio:** el cierre y el cobro son del motor del servicio (ADR-002); nada se envía sin aprobación humana (M6).
+
+## ADR-012 — Se quitan las skills y agentes de código; referencias de cinco plataformas; guía de inicio (2026-12-06)
+
+- **Decisión:** se quitan de `marketing-core` `harness-plan`, `harness-work`, `harness-review`, `product-spec`, `tech-docs` y los agentes `code-reviewer` y `qa-verifier`. Quedan `memory-policy`, `content-reviewer` y `evidence-collector`. `content-pipeline` es el flujo de planificar, hacer y revisar para contenido. Reemplaza lo dicho en ADR-005 sobre conservar las skills de código.
+- **Motivo:** asumen código, pruebas y despliegue; confundían el enrutamiento; y el harness de software del mismo autor (`harness-core`) ya las provee, de modo que instalar ambos duplicaba las skills.
+- **Consecuencia conocida:** `marketing-web` (`web-qa`, `qa-explore`) cita el catálogo de gates y el agente `qa-verifier` de `harness-core`. Sin ese harness instalado, esas dos skills no tienen el catálogo. No se corrigió: están incorporadas sin modificar.
+- **Referencias de plataforma:** nuevas para Threads, X, LinkedIn, Pinterest y Reddit en `post-writer/references/`, leídas el 2026-12-06 en documentación oficial por un agente lector. Reddit no se pudo leer (403 y bloqueo del proxy). X (políticas de automatización y manipulación), Pinterest (página de la API) y el largo del texto de LinkedIn no figuran. `post-writer` pasa a cubrir esas plataformas con sus contratos.
+- **Guía de inicio:** `docs/INICIO.md`. README suma estado y lista de plugins opcionales.

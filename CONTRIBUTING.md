@@ -16,6 +16,14 @@ Gracias por sumar. Este harness es **exclusivo de redes sociales** (vender, publ
 
 En español, con descripción de enrutamiento clara, referencias en `references/` y casos de disparo y de honestidad en `evals/cases.json`. Nombre único por plugin.
 
+## Referencias de plataforma
+
+Un dato de plataforma (límite, formato, política) entra solo si se leyó en documentación oficial: va en `references/` con URL, fecha de lectura y estado (`verificado`, `no figura`, `no se pudo leer`). Lo que no se pudo leer se deja marcado; no se completa de memoria.
+
+## Hooks y agentes
+
+Un hook nuevo lleva pruebas en `plugins/marketing-core/tests/` (caso que dispara, caso que no, entrada inválida) y falla cerrado si es de seguridad. Los agentes de revisión son de solo lectura (sin `Edit`, `Write` ni `Bash` salvo justificación).
+
 ## Contratos
 
 Un YAML por formato en `contracts/`, con las claves de los existentes (`format`, `version`, `platform`, `risk_tier`, `structure`, `claims_policy`, `gates`, `human_review_required_when`, `approval`). El nombre del archivo coincide con `format`.
