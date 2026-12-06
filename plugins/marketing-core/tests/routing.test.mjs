@@ -72,6 +72,13 @@ test('router: medición propia y atribución enrutan a sus skills de marketing-i
   assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'sales-attribution'));
 });
 
+test('router: el desarmado de video enruta a av-breakdown', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Quiero ver los cortes por minuto de mis reels', 'av-breakdown'));
+  assert.ok(has('Armame la biblioteca de patrones de este cliente', 'av-breakdown'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'av-breakdown'));
+});
+
 test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
   for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
     assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);

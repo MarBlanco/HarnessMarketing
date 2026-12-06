@@ -219,6 +219,11 @@
           "type": "skill",
           "name": "sales-attribution",
           "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "av-breakdown",
+          "origin": "original"
         }
       ]
     }

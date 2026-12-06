@@ -13,6 +13,8 @@
 //   node bin/intel.mjs own-import-tiktok <respuesta.json> --tenant <id> --observed-at <fecha> [--followers N]   respuesta de la Display API de TikTok (cuenta propia)
 //   node bin/intel.mjs own-import <archivo.csv> ... --map "Columna del panel=columna,..."   renombra columnas del CSV; no se asume ningún formato de exportación
 //   node bin/intel.mjs own-compare --tenant <id> --a-from 2026-10-01 --a-to 2026-10-31 --b-from 2026-11-01 --b-to 2026-11-30
+//   node bin/intel.mjs av-analyze --tenant <id> --post instagram:ID [--captions <srt|vtt>] [--video <archivo local> [--threshold 0.3]] [--duration S --cuts "1.2,3.4"]   gancho, cortes, habla y llamado a la acción
+//   node bin/intel.mjs av-patterns --tenant <id>      qué patrones se repiten en las piezas mejor puntuadas
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
@@ -27,6 +29,9 @@ import { funnel, funnelBy, loadLeads, parseLeads, upsertLeads } from '../lib/att
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
 import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
 import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
+import { breakdown, ffmpegAvailable, parseCaptions, patternLibrary, probeVideo } from '../lib/av.mjs';
+import { loadBreakdowns, upsertBreakdown } from '../lib/av-store.mjs';
+import { validate } from '../lib/validate.mjs';
 import { batchesFromCatalog, detectTrend } from '../lib/trends.mjs';
 
 function parseArgs(argv) {
@@ -97,6 +102,30 @@ async function main() {
     const r = parsed.posts.length ? upsertOwnPosts(root, tenant, parsed.posts) : { added: 0, updated: 0 };
     console.log(JSON.stringify({ ...r, rechazadas: parsed.errors, notas: parsed.notes }, null, 2));
     process.exitCode = parsed.errors.length && !parsed.posts.length ? 1 : 0;
+  } else if (cmd === 'av-analyze') {
+    const tenant = needTenant(flags);
+    const id = String(flags.post ?? '');
+    const m = id.match(/^(instagram|tiktok):([A-Za-z0-9._-]{2,80})$/);
+    if (!m) throw new Error('falta --post plataforma:id de una pieza propia (p. ej. instagram:ABC123)');
+    const segments = typeof flags.captions === 'string' ? parseCaptions(readFileSync(flags.captions, 'utf8')) : [];
+    let durationSec = typeof flags.duration === 'string' ? Number(flags.duration) : undefined;
+    let cuts = typeof flags.cuts === 'string' ? flags.cuts.split(',').map(Number).filter((n) => Number.isFinite(n) && n > 0).sort((a, b2) => a - b2) : null;
+    let scenes = null;
+    if (typeof flags.video === 'string') {
+      if (!ffmpegAvailable()) throw new Error('ffmpeg/ffprobe no están instalados: pasá --duration y --cuts a mano');
+      const p = probeVideo(flags.video, { threshold: typeof flags.threshold === 'string' ? Number(flags.threshold) : 0.3 });
+      if (p.error) throw new Error(p.error);
+      durationSec = p.durationSec;
+      cuts = p.cuts;
+      scenes = 'ffmpeg';
+    }
+    const rec = breakdown({ id, platform: m[1], postId: m[2], durationSec, segments, cuts, scenes, analyzedAt: new Date().toISOString() });
+    const errs = validate(JSON.parse(readFileSync(new URL('../schemas/av-breakdown.schema.json', import.meta.url), 'utf8')), rec);
+    if (errs.length) throw new Error(`registro inválido: ${errs.join('; ')}`);
+    console.log(JSON.stringify({ ...upsertBreakdown(root, tenant, rec), registro: rec }, null, 2));
+  } else if (cmd === 'av-patterns') {
+    const tenant = needTenant(flags);
+    console.log(JSON.stringify(patternLibrary(loadBreakdowns(root, tenant), scoreAll(loadOwnPosts(root, tenant))), null, 2));
   } else if (cmd === 'own-compare') {
     const posts = loadOwnPosts(root, needTenant(flags)).filter((p) => !flags.platform || p.platform === flags.platform);
     for (const k of ['a-from', 'a-to', 'b-from', 'b-to']) if (typeof flags[k] !== 'string') throw new Error('faltan --a-from --a-to --b-from --b-to (AAAA-MM-DD)');
@@ -116,7 +145,7 @@ async function main() {
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {
-    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, leads-import o funnel');
+    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, leads-import o funnel');
   }
 }
 

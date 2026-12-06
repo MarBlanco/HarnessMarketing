@@ -143,3 +143,10 @@
 - **Decisión:** el embudo suma la conversión de cada paso (con su base), los motivos de pérdida normalizados, la mediana de días hasta el cierre y `funnel --by formato|pilar|plataforma|origen`.
 - **Motivo:** responder qué formatos y pilares originan conversaciones y ventas, y en qué paso se pierden, sin leer tasas sin saber de cuántos casos salen.
 - **Límite:** un grupo con menos de 5 conversaciones se marca `alcanza: false`. Las diferencias son correlaciones. No se calcula retorno de inversión: el gasto real de cada pieza no está en los datos.
+
+## ADR-018 — Análisis audiovisual: gancho, cortes, habla y llamado a la acción (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma la skill `av-breakdown`, los subcomandos `av-analyze` y `av-patterns`, el esquema `av-breakdown` y el almacenamiento por cliente en `tenants/<id>/intel/av/`.
+- **Qué se mide con herramientas:** subtítulos SRT o VTT (estándares de formato) y, con ffmpeg local, la duración y los cortes (filtro de escena con showinfo). La prueba usa un video sintético de tres colores y pasa con ffmpeg; si falta ffmpeg se omite y se dice.
+- **Qué es heurístico y se rotula así:** el tipo de gancho y el llamado a la acción, por reglas simples sobre el texto en español e inglés. El tipo de gancho anotado por la persona manda.
+- **Límites:** no hay reconocimiento de voz (la transcripción la aporta la persona); no se descarga ningún video; los cortes dependen del umbral de escena; texto en pantalla, música y planos no se miden. La biblioteca de patrones exige 3 piezas por grupo y reporta correlaciones, no causas.
