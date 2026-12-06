@@ -32,7 +32,7 @@ const decimal = (v) => {
   return Number.isFinite(n) && n >= 0 ? n : Number.NaN;
 };
 
-function rowToPost(r, line) {
+export function rowToPost(r, line) {
   const platform = String(r.platform ?? '').trim().toLowerCase();
   if (!PLATFORMS.includes(platform)) return { error: `fila ${line}: plataforma «${r.platform || 'vacía'}» no válida (instagram o tiktok)` };
   const format = String(r.format ?? '').trim().toLowerCase();

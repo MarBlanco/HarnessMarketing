@@ -130,3 +130,10 @@
 - **Decisión:** se usa el comando oficial en vez de un ejecutor propio. `evals/cases.json` sigue siendo la fuente; `scripts/gen-plugin-evals.mjs` la convierte y `scripts/run-evals.mjs` corre con tope de costo obligatorio y deja un resumen en `evals/results/`.
 - **Límite:** el comando exige que los plugins de un caso estén dentro del directorio objetivo, de ahí `plugins/evals/` como raíz de casos generados.
 - **Estado:** sin corrida real por falta de sesión iniciada en la terminal; ver `docs/EVALS.md`.
+
+## ADR-016 — Importadores de la API oficial y comparación de períodos (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma `own-import-ig`, `own-import-tiktok`, la opción `--map` del CSV y `own-compare`. Leen archivos con respuestas de las APIs oficiales de cuentas propias; no hacen llamadas de red ni manejan credenciales.
+- **Motivo:** solo los nombres de métricas y campos de las APIs están verificados en documentación oficial. La exportación de los paneles no se pudo verificar, así que no se escribió un importador de ella.
+- **Honestidad de datos:** lo que la API no entrega queda «no disponible» (TikTok no da guardados ni alcance); sin `--watch-unit` el tiempo medio no se convierte; los hijos de un álbum se rechazan.
+- **Detalle y fuentes:** `docs/MEDICION-PROPIA.md`.
