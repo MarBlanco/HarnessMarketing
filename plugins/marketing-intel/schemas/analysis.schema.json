@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "marketing-intel/analysis",
+  "title": "Análisis de una pieza: observaciones verificables separadas de hipótesis de la IA",
+  "type": "object",
+  "required": [
+    "videoId",
+    "analyzedAt",
+    "inputs",
+    "observations",
+    "hypotheses",
+    "limits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "videoId": {
+      "type": "string"
+    },
+    "tenant": {
+      "type": "string"
+    },
+    "analyzedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transcript",
+        "comments"
+      ],
+      "properties": {
+        "transcript": {
+          "type": "boolean"
+        },
+        "comments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "visualReview": {
+          "type": "boolean"
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "layer",
+          "text",
+          "evidence",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "layer": {
+            "enum": [
+              "gancho",
+              "guion",
+              "estructura",
+              "edicion",
+              "duracion",
+              "cta",
+              "subtitulos",
+              "comentarios"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "type",
+              "ref"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "enum": [
+                  "transcripcion",
+                  "metadatos",
+                  "comentarios",
+                  "nota_humana"
+                ]
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "kind": {
+            "const": "observado"
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "confidence",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "enum": [
+              "baja",
+              "media"
+            ]
+          },
+          "kind": {
+            "const": "inferencia_ia"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

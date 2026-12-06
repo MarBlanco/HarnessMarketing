@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "marketing-intel/viral-score",
+  "title": "Puntuación de viralidad (análisis propio, no es un dato de la plataforma)",
+  "type": "object",
+  "required": [
+    "videoId",
+    "computedAt",
+    "formulaVersion",
+    "score",
+    "confidence",
+    "label",
+    "components",
+    "missing"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "videoId": {
+      "type": "string"
+    },
+    "computedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "formulaVersion": {
+      "const": "v1"
+    },
+    "score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "label": {
+      "enum": [
+        "excepcional",
+        "alto",
+        "normal",
+        "bajo",
+        "indeterminado"
+      ]
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "weight"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "enum": [
+              "frente_al_canal",
+              "velocidad",
+              "interaccion",
+              "frente_a_la_audiencia"
+            ]
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "inputKinds": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "real",
+                "estimado"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "canal",
+            "ninguna"
+          ]
+        },
+        "sampleSize": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medianViews": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}
