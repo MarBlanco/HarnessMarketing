@@ -1,7 +1,7 @@
 {
   "name": "marketing-sales",
   "version": "0.1.0",
-  "description": "Ventas desde redes sociales y voz de marca: outreach, calificación de leads, objeciones, inteligencia competitiva, planes de campaña, contenido, secuencias de correo y voz de marca (Anthropic Apache-2.0 y Tribe AI MIT). Sin modificar.",
+  "description": "Ventas, CRM, soporte y voz de marca desde redes sociales: skills oficiales de Anthropic (Apache-2.0) para ventas, marketing y atención al cliente, y voz de marca (Tribe AI, MIT). Sin modificar. Incluye conectores oficiales en .mcp.json.",
   "author": {
     "name": "Martin Blanco"
   },

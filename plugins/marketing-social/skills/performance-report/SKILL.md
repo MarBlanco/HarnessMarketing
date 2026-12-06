@@ -38,7 +38,9 @@ Un reporte útil dice qué pasó, qué no se sabe y qué conviene hacer. No deco
 
 Esta skill pone el perfil del cliente, el contrato y los gates. Para el oficio, apoyate en estas skills incorporadas (se invocan con la herramienta Skill; no reemplazan el contrato ni la aprobación humana):
 
+- `marketing-sales:performance-report` (estructura general de reporte: ganancias, fallas y recomendaciones priorizadas; la oficial de Anthropic)
 - `marketing-social-craft:analytics-and-reporting`
+- `content-autopsy` y `performance-feedback` (de esta misma capa) para entender una pieza y devolver lo aprendido al plan
 - `marketing-social-craft:experimentation-and-ab-testing`
 - `marketing-research:statistical-analysis`
 - `marketing-research:validate-data`

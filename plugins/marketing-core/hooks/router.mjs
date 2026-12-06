@@ -35,6 +35,11 @@ export const RULES = [
   { skill: `${S}:content-pipeline`, why: 'flujo completo de una pieza', re: /(preparar (la )?pieza|dejar lista (la )?pieza|de principio a fin|flujo completo de (la )?pieza|pieza lista para aprobar)/ },
   { skill: `${S}:authenticity-review`, why: 'tono genérico o de plantilla', re: /(suena a ia|suena a robot|suena generic[oa]|texto generic[oa]|humanizar|sin alma)/ },
   { skill: `marketing-sales:dark-pattern-check`, why: 'contadores, urgencia y precios', re: /(ultimas unidades|cuenta regresiva|contador|solo por hoy|oferta por tiempo limitado|escasez)/ },
+  { skill: `${S}:content-autopsy`, why: 'autopsia de una pieza', re: /\b(autopsia|por que (funciono|fallo|rindio)|post ?mortem de (la )?pieza)\b/ },
+  { skill: `${S}:performance-feedback`, why: 'aprendizajes de resultados', re: /\b(aprendizajes|retroalimentacion|que aprendimos|ciclo de mejora)\b/ },
+  { skill: `${S}:postiz-publishing`, why: 'programar en Postiz', re: /\b(postiz|programar (las )?piezas aprobadas|cargar (el )?lote)\b/ },
+  { skill: `${V}:ticket-triage`, why: 'soporte al cliente', re: /\b(ticket|reclamo de cliente|escalar (un )?(caso|cliente)|soporte al cliente)\b/ },
+  { skill: `${V}:crm-hygiene-check`, why: 'CRM y pipeline', re: /\b(crm|pipeline de ventas|higiene del crm)\b/ },
   { skill: `${S}:content-review`, why: 'revisión antes de publicar', re: /\b(revisar (el )?(post|contenido|pieza)|antes de publicar|aprobar (el )?(post|contenido))\b/ },
 ];
 

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "canva": { "type": "http", "url": "https://mcp.canva.com/mcp" },
+    "hubspot": { "type": "http", "url": "https://mcp.hubspot.com/anthropic" },
+    "notion": { "type": "http", "url": "https://mcp.notion.com/mcp" },
+    "ahrefs": { "type": "http", "url": "https://api.ahrefs.com/mcp/mcp" },
+    "similarweb": { "type": "http", "url": "https://mcp.similarweb.com" },
+    "klaviyo": { "type": "http", "url": "https://mcp.klaviyo.com/mcp" },
+    "supermetrics": { "type": "http", "url": "https://mcp.supermetrics.com/mcp" },
+    "amplitude": { "type": "http", "url": "https://mcp.amplitude.com/mcp" },
+    "intercom": { "type": "http", "url": "https://mcp.intercom.com/mcp" },
+    "clay": { "type": "http", "url": "https://api.clay.com/v3/mcp" },
+    "apollo": { "type": "http", "url": "https://mcp.apollo.io/mcp" }
+  }
+}

@@ -28,7 +28,7 @@ Revisión estática hecha sobre `plugins/` (no sustituye una revisión humana l�
 - Sin caracteres Unicode invisibles ni de dirección (U+200B–200F, 202A–202E, 2060–2064, FEFF, etiquetas E0000–E007F).
 - Sin frases de inyección de instrucciones («ignora las instrucciones anteriores» y similares).
 - Sin `curl | sh`, `eval`, `new Function` ni decodificación base64 en scripts.
-- Sin servidores MCP ni hooks incorporados de terceros: los únicos hooks son los propios de `marketing-core`.
+- Sin hooks incorporados de terceros: los únicos hooks son los propios de `marketing-core`. Los servidores MCP de `marketing-sales` son los conectores oficiales de Anthropic (ADR-008), por HTTP y sin sesión iniciada hasta que el usuario autorice cada uno; las herramientas que escriben pasan por `guard-publish`. Revisá qué conectores autorizás: cada uno recibe los datos que le pasás.
 - Scripts de terceros: `marketing-web/scripts/qa-regression.mjs` (ejecuta specs de Playwright con revisión estática, solo contra URL local y exige `--reviewed`) y `design-loop/install.sh` (crea un enlace simbólico). No hacen llamadas de red propias.
 - Comentarios HTML hallados: plantillas y ejemplos de código, sin instrucciones.
 - Nota: la documentación de `design-loop` menciona `npx getdesign@latest` y `git clone` de repos externos. Son instrucciones para el usuario, no se ejecutan solas; revisalas antes de correrlas.
