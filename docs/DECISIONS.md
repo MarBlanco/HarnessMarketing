@@ -86,3 +86,10 @@
 - **Datos guardados:** identificadores, enlaces, métricas y análisis propio; nunca los videos.
 - **Gate M8 (originalidad y derechos):** toda pieza que nace de un contenido ajeno pasa por un revisor independiente.
 - **Independencia de clientes:** catálogo público compartido; análisis, oportunidades y adaptaciones por cliente en `tenants/<id>/intel/`, bajo `tenant-isolation`. Regalarte y SOLÍSTICA no se tocan; las pruebas usan los perfiles ficticios de ejemplo.
+
+## ADR-010 — Hooks y agentes propios de ventas sociales (2026-12-06)
+
+- **Decisión:** `marketing-core` suma dos hooks (`sales-lint`, aviso; `lead-data-guard`, confirmación) y tres agentes de solo lectura (`inbox-triager`, `lead-qualifier`, `outreach-reviewer`). Se escriben porque las skills de Anthropic y de terceros cubren el oficio de venta pero no hay control automático de contacto y de datos de personas.
+- **Criterios:** no se bloquea por palabras (falsos positivos); solo `lead-data-guard` pide confirmación y falla cerrado. Los umbrales (cinco contactos) y las expresiones son hipótesis a ajustar con uso real.
+- **Corrección asociada:** `claims-lint` no detectaba «últimas unidades» al inicio de línea, porque `\b` no reconoce acentos; se usa límite Unicode.
+- **Sin cambio:** nada se envía sin aprobación humana (M6); M4 no se autocertifica; los datos reales de leads viven en `tenants/<id>/` (fuera de git).

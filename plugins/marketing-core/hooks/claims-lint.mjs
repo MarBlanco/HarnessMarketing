@@ -12,7 +12,7 @@ const RULES = [
   [/\b(cient[ií]ficamente (comprobad|probad)\w*|clínicamente (probad|comprobad)\w*|aprobado por)\b/i, 'respaldo científico o institucional sin fuente'],
   [/[+\-]?\d{2,}\s?%|\bx\s?\d+\b|\b\d+\s?veces (más|menos|mayor|menor)\b/i, 'cifra o porcentaje sin fuente'],
   [/\b(cura|sana|adelgaza|bajá de peso|baja de peso|elimina (las )?arrugas)\b/i, 'afirmación de salud o estética'],
-  [/\b(últimas? (unidades|horas)|solo (hoy|por hoy)|stock limitado|oferta (termina|por tiempo limitado))\b/i, 'urgencia o escasez: debe ser real y confirmada por el cliente'],
+  [/(?<![\p{L}\d])(últimas? (unidades|horas)|solo (hoy|por hoy)|stock limitado|oferta (termina|por tiempo limitado))(?![\p{L}\d])/iu, 'urgencia o escasez: debe ser real y confirmada por el cliente'],
   [/\b(testimonio|reseña|opinión de (un|una) cliente)\b/i, 'testimonio: debe ser real y con permiso'],
 ];
 const TEXT_EXT = /\.(md|txt)$/i;

@@ -121,3 +121,75 @@ test('rutas con espacios y Unicode no rompen los hooks', () => {
   assert.equal(r.status, 0);
   assert.equal(r.stdout, '');
 });
+
+// ---- ventas sociales: sales-lint y lead-data-guard ----
+import { evaluate as leadGuard, personalContacts } from '../hooks/lead-data-guard.mjs';
+import { evaluate as salesLint, isOutreachPath, lintSales } from '../hooks/sales-lint.mjs';
+
+test('sales-lint: solo mira borradores de venta, no otros textos', () => {
+  assert.equal(isOutreachPath('tenants/acme/outreach/seguimiento.md'), true);
+  assert.equal(isOutreachPath('C:\\x\\tenants\\acme\\sales\\dm.txt'), true);
+  assert.equal(isOutreachPath('notas/secuencia-bienvenida.md'), true);
+  assert.equal(isOutreachPath('docs/FASE-C.md'), false);
+  assert.equal(isOutreachPath('tenants/acme/outreach/lista.csv'), false);
+  assert.equal(salesLint({ tool_input: { file_path: 'README.md', content: 'sin baja' } }), null);
+});
+
+test('sales-lint: avisa baja ausente, contacto previo inventado, presión y origen dudoso', () => {
+  const bad = 'Hola, como hablamos ayer, última oportunidad: 50% off. Usamos una lista comprada.';
+  const why = lintSales(bad).map((f) => f.why).join(' | ');
+  assert.match(why, /sin forma visible de decir que no/);
+  assert.match(why, /contacto previo/);
+  assert.match(why, /presión o culpa/);
+  assert.match(why, /origen del contacto/);
+  assert.match(why, /cifra o porcentaje sin fuente/);
+  const msg = salesLint({ tool_input: { file_path: 'tenants/acme/outreach/a.md', content: bad } });
+  assert.match(msg, /marketing ventas/);
+  assert.match(msg, /outreach-reviewer/);
+});
+
+test('sales-lint: un mensaje con baja y datos etiquetados no tiene avisos; una edición parcial no exige la baja', () => {
+  const ok = 'Hola Ana, vi tu consulta sobre el set de regalo. Cuesta $18.000 [dato del cliente]. Si no querés recibir más mensajes, avisame y no te escribo más.';
+  assert.deepEqual(lintSales(ok), []);
+  assert.equal(salesLint({ tool_input: { file_path: 'tenants/acme/outreach/a.md', content: ok } }), null);
+  assert.equal(lintSales('Probá el set de regalo.', { whole: false }).length, 0);
+  assert.equal(salesLint({ tool_input: { file_path: 'tenants/acme/outreach/a.md', new_string: 'Probá el set.' } }), null);
+});
+
+test('sales-lint: avisa datos personales pegados y nunca bloquea', () => {
+  const t = 'Escribile a ana@gmail.com o al +54 9 11 5555 1234. Si no querés recibir más mensajes, avisame.';
+  assert.match(lintSales(t).map((f) => f.why).join(' '), /dato\(s\) personal/);
+  const r = run('sales-lint.mjs', JSON.stringify({ tool_name: 'Write', tool_input: { file_path: 'tenants/acme/outreach/a.md', content: t } }));
+  assert.equal(r.status, 0);
+  assert.doesNotMatch(r.stdout, /permissionDecision/);
+  assert.match(r.stdout, /PostToolUse/);
+});
+
+test('lead-data-guard: 5 o más contactos fuera de la carpeta del cliente piden confirmación', () => {
+  const rows = Array.from({ length: 6 }, (_, i) => `lead${i}@gmail.com`).join('\n');
+  const d = leadGuard({ tool_name: 'Write', tool_input: { file_path: 'docs/leads.md', content: rows } });
+  assert.equal(kind(d), 'ask');
+  assert.match(d[1], /tenants\/<cliente>\/leads/);
+  assert.equal(leadGuard({ tool_name: 'Write', tool_input: { file_path: 'tenants/acme/leads/q4.csv', content: rows } }), null);
+  assert.equal(leadGuard({ tool_name: 'Write', tool_input: { file_path: 'C:\\r\\tenants\\acme\\crm\\x.csv', content: rows } }), null);
+  assert.equal(kind(leadGuard({ tool_name: 'Write', tool_input: { file_path: 'tenants/acme/leads/../../../out.csv', content: rows } })), 'ask');
+});
+
+test('lead-data-guard: pocos contactos, ejemplos y fechas no molestan', () => {
+  assert.equal(leadGuard({ tool_name: 'Write', tool_input: { file_path: 'docs/a.md', content: 'ana@gmail.com y +54 11 5555 1234' } }), null);
+  const ejemplos = Array.from({ length: 8 }, (_, i) => `u${i}@example.com`).join('\n');
+  assert.equal(personalContacts(ejemplos), 0);
+  assert.equal(personalContacts('2026-12-06 2026-12-07 2026/11/30 7000000000000000000'), 0);
+  assert.equal(leadGuard({ tool_name: 'Read', tool_input: { file_path: 'x', content: 'a' } }), null);
+  assert.equal(personalContacts(Array.from({ length: 5 }, (_, i) => `+54 9 11 5555 12${i}4`).join('\n')), 5);
+});
+
+test('lead-data-guard: sin entrada válida falla cerrado', () => {
+  const r = run('lead-data-guard.mjs', '{no json');
+  assert.match(r.stdout, /"ask"/);
+});
+
+test('claims-lint: «últimas unidades» al inicio de línea se detecta (el límite de palabra no cubre acentos)', () => {
+  assert.match(lintClaims('Últimas unidades disponibles').map((f) => f.why).join(' '), /urgencia/);
+  assert.match(lintClaims('quedan las últimas horas').map((f) => f.why).join(' '), /urgencia/);
+});

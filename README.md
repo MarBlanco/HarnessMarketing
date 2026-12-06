@@ -8,7 +8,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 
 | Plugin | Para qué | Contenido |
 |---|---|---|
-| `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, continuidad de sesión y sugerencia de skills; agentes de revisión de solo lectura; método de planificación |
+| `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, control de ventas sociales y de datos de leads, continuidad de sesión y sugerencia de skills; agentes de solo lectura (revisión de contenido, `outreach-reviewer`, `lead-qualifier`, `inbox-triager`); método de planificación |
 | `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M8, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes, autopsia de piezas, ciclo de aprendizaje y programación en Postiz con aprobación |
 | `marketing-social-craft` | Oficio de redes | 106 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
 | `marketing-sales` | Ventas, CRM y soporte | Todo lo útil de las skills oficiales de Anthropic para ventas, marketing y atención al cliente (outreach, leads, pipeline, CRM, objeciones, campañas, reporte de rendimiento, tickets), voz de marca, revisión de patrones oscuros, precios y evidencia. Conectores oficiales en `.mcp.json` |
@@ -23,6 +23,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana).
 3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento, M5 búsqueda social y M7 medición cuando el contrato los pide), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
 4. El hook `guard-publish` pide confirmación antes de publicar, enviar o gastar, y bloquea archivos de secretos.
+5. En ventas, `sales-lint` avisa de mensajes sin forma de decir que no, con presión o con contacto previo inventado, y `lead-data-guard` pide confirmación al guardar correos o teléfonos de varias personas fuera de `tenants/<id>/leads/`. Los agentes `inbox-triager` (clasifica lo que entra), `lead-qualifier` (prioriza con evidencia) y `outreach-reviewer` (revisa lo que sale) no escriben ni envían.
 
 ## Instalar
 
