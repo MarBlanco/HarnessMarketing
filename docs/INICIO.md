@@ -51,6 +51,7 @@ El flujo redacta, hace revisar la pieza por un revisor independiente (gates M1 e
 | `/marketing-intel:medir` | Medir qué piezas propias de Instagram o TikTok rindieron mejor para esa cuenta |
 | `/marketing-intel:atribucion` | Ver de qué piezas vinieron las conversaciones y las ventas |
 | `/marketing-intel:aprendizaje` | Registrar hipótesis, asociar las piezas publicadas y ver qué se aprendió |
+| `/marketing-intel:negocio` | Cargar productos, campañas y ventas y ver margen, retorno de campañas y recompra |
 | `/marketing-intel:audiencia` | Entender qué preguntan y objetan en los comentarios y mensajes de la cuenta |
 
 Los datos de leads (correos, teléfonos) van en `tenants/<id>/leads/`, fuera de git. El cierre y el cobro no los hace el harness.

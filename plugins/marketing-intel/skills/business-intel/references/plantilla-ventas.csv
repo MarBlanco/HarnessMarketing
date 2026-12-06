@@ -1,0 +1,2 @@
+sale_ref,date,sku,qty,amount,currency,lead_ref,customer_ref
+V-0001,2026-11-05,CAJA1,1,12000,ARS,L-0001,C-0001

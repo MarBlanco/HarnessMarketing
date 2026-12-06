@@ -112,3 +112,10 @@ test('referencias de plataforma: existen las cinco nuevas y el contrato apunta a
     assert.match(readFileSync(join(repo, 'contracts', `${c}.yaml`), 'utf8'), new RegExp(`references/${r}\\.md`));
   }
 });
+
+test('router: margen y retorno de campañas enruta a business-intel', () => {
+  const has = (p, name) => route(p).some((r) => r.skill.endsWith(`:${name}`));
+  assert.ok(has('¿Qué producto deja más margen este mes?', 'business-intel'));
+  assert.ok(has('Quiero saber si se pagó la campaña de noviembre', 'business-intel'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'business-intel'));
+});
