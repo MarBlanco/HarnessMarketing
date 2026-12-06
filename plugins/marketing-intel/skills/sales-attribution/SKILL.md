@@ -29,7 +29,7 @@ Definí con el cliente un código por pieza **antes** de publicar (en el calenda
 ## Proceso
 
 1. **Cargá:** `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs leads-import <archivo.csv> --tenant <cliente> --root .` Una conversación que avanza se reemplaza por su código. Se guarda en `tenants/<cliente>/leads/attribution.jsonl`, fuera de git.
-2. **Embudo:** `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs funnel --tenant <cliente> --root . [--since AAAA-MM-DD]`.
+2. **Embudo:** `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs funnel --tenant <cliente> --root . [--since AAAA-MM-DD]`. Por grupo: `--by formato|pilar|plataforma|origen` (un grupo con menos de 5 conversaciones no concluye). El resultado incluye la tasa de cada paso con su base, los motivos de pérdida y la mediana de días hasta el cierre.
 3. **Presentá:** conversaciones, respondidas, calificadas, con oferta, ganadas, perdidas, abiertas, tasa de cierre, mediana de la primera respuesta, ingresos **por moneda**, porcentaje de origen confirmado y el reparto por pieza (con conversaciones cada 1.000 vistas). Incluí siempre los `avisos`.
 4. **Decisiones** que sí se pueden tomar: qué piezas generan conversaciones y no solo vistas; si la demora de respuesta pierde ventas; en qué etapa se cae la gente. Con menos de 10 conversaciones o menos de la mitad con origen confirmado, se dice que es orientativo.
 
