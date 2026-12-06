@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { breakdown, classifyHook, detectCta, ffmpegAvailable, parseCaptions, parseSceneTimes, patternLibrary, probeVideo } from '../lib/av.mjs';
+import { breakdown, classifyHook, detectCta, ffmpegAvailable, parseCaptions, parseSceneTimes, patternLibrary, probeVideo, safeLocalFile } from '../lib/av.mjs';
 import { validate } from '../lib/validate.mjs';
 import { parseOwnPosts, COLUMNS } from '../lib/own.mjs';
 import { scoreAll } from '../lib/own-score.mjs';
@@ -108,4 +108,16 @@ test('CLI: av-analyze con subtítulos y cortes anotados, y av-patterns', () => {
   assert.equal(p.status, 0);
   assert.equal(JSON.parse(p.stdout).analizadas, 1);
   rmSync(root, { recursive: true, force: true });
+});
+
+test('seguridad: ffmpeg solo recibe archivos locales; URLs, protocolos, opciones y umbrales raros se rechazan', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'intel-sec-'));
+  const f = join(dir, 'a.mp4');
+  writeFileSync(f, 'x');
+  assert.ok(safeLocalFile(f));
+  for (const bad of ['http://x/y.mp4', 'https://x/y.mp4', 'concat:a|b', 'subfile,,start,0:a.mp4', 'file:///etc/passwd', 'rtmp://x/y', '-i', '', null, join(dir, 'no-existe.mp4'), dir]) assert.equal(safeLocalFile(bad), null, String(bad));
+  assert.match(probeVideo('http://169.254.169.254/x').error, /URL|protocolo/);
+  assert.match(probeVideo(f, { threshold: '0.3);movie=x' }).error, /umbral/);
+  assert.match(probeVideo(f, { threshold: 2 }).error, /umbral/);
+  rmSync(dir, { recursive: true, force: true });
 });

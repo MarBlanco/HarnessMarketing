@@ -2,6 +2,8 @@
 // Entradas: subtítulos SRT o VTT (la transcripción la aporta la persona; aquí no hay reconocimiento de voz) y, si hay ffmpeg, un archivo de video local.
 // No se descarga ningún video. Todo lo que sale de una regla simple se rotula «heuristica»: es una pista, no un hecho.
 import { spawnSync } from 'node:child_process';
+import { statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { median } from './model.mjs';
 
 const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -42,11 +44,24 @@ export function ffmpegAvailable() {
 }
 
 // Duración y cortes de un archivo local. El umbral de escena es una decisión (0,3 por defecto) y cambia lo que se cuenta como corte.
+// Solo archivos locales: una URL o un protocolo (http:, concat:, subfile:, etc.) haría que ffmpeg lea de la red o de otros archivos.
+export function safeLocalFile(file) {
+  const s = String(file ?? '');
+  if (!s || s.startsWith('-') || /^[a-z][a-z0-9+.-]+:/i.test(s) || s.includes('\0')) return null;
+  const abs = resolve(s);
+  try { if (!statSync(abs).isFile()) return null; } catch { return null; }
+  return abs.replace(/\\/g, '/');
+}
+
 export function probeVideo(file, { threshold = 0.3 } = {}) {
-  const d = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', file], { encoding: 'utf8' });
+  const abs = safeLocalFile(file);
+  if (!abs) return { error: 'ffprobe: el archivo no existe, no es un archivo local o parece una URL o un protocolo' };
+  if (!(Number(threshold) > 0 && Number(threshold) < 1)) return { error: 'ffmpeg: el umbral de escena debe estar entre 0 y 1' };
+  const input = ['-protocol_whitelist', 'file', '-i', `file:${abs}`];
+  const d = spawnSync('ffprobe', ['-v', 'error', '-protocol_whitelist', 'file', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', `file:${abs}`], { encoding: 'utf8' });
   const durationSec = d.status === 0 ? Number(d.stdout.trim()) : NaN;
   if (!Number.isFinite(durationSec) || durationSec <= 0) return { error: 'ffprobe no pudo leer la duración del archivo' };
-  const s = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', file, '-an', '-vf', `select='gt(scene,${threshold})',showinfo`, '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const s = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...input, '-an', '-vf', `select='gt(scene,${threshold})',showinfo`, '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (s.status !== 0) return { error: 'ffmpeg no pudo analizar las escenas' };
   return { durationSec: round1(durationSec), cuts: parseSceneTimes(`${s.stdout}${s.stderr}`), threshold };
 }
