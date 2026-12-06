@@ -88,10 +88,13 @@ export function runnerConfig(runDir, baseURL, attempt, specs = [], workDir = joi
 // La config es un objeto plano: se escribe como módulo ESM sin imports.
 const configModule = (c) => `export default ${JSON.stringify(c, null, 2)};\n`;
 
+// Un runner dentro de .harness/qa lo habría podido escribir el agente: nunca es confiable.
+// Acepta ambos separadores (Windows y POSIX) y no distingue mayúsculas (sistemas de archivos que no las distinguen).
+export const isUntrustedRunnerPath = (p) => /(^|[\\/])\.harness[\\/]qa([\\/]|$)/i.test(String(p));
+
 function findRunner(project, explicit) {
   const candidates = [explicit, project, process.env.HARNESS_QA_RUNNER, join(homedir(), '.claude', 'harness', 'qa-runner')].filter(Boolean);
-  // Un runner dentro de .harness/qa lo habría podido escribir el agente: nunca es confiable.
-  return candidates.map((c) => resolve(c)).filter((c) => !/[\/].harness[\/]qa([\/]|$)/.test(c)).find((c) => existsSync(join(c, 'node_modules', '@playwright', 'test', 'cli.js')));
+  return candidates.map((c) => resolve(c)).filter((c) => !isUntrustedRunnerPath(c)).find((c) => existsSync(join(c, 'node_modules', '@playwright', 'test', 'cli.js')));
 }
 
 export function summarize(results) {
@@ -177,8 +180,10 @@ function main() {
   writeFileSync(join(work, 'tsconfig.json'), '{}\n');
   const results = [];
   for (let n = 1; n <= a.times; n++) {
-    const cfgFile = join(tmpdir(), `harness-qa-regression-${process.pid}-${n}.config.mjs`);
-    writeFileSync(cfgFile, configModule(runnerConfig(runDir, a.baseURL, n, specs, work)));
+    // La config es código que Node ejecuta: va dentro del directorio privado (mkdtemp) y se crea con 'wx'
+    // (falla si ya existe), nunca en la carpeta temporal compartida con un nombre predecible.
+    const cfgFile = join(work, `playwright-regression-${n}.config.mjs`);
+    writeFileSync(cfgFile, configModule(runnerConfig(runDir, a.baseURL, n, specs, work)), { flag: 'wx', mode: 0o600 });
     const r = spawnSync(process.execPath, [join(runner, 'node_modules', '@playwright', 'test', 'cli.js'), 'test', '-c', cfgFile], {
       cwd: work,
       encoding: 'utf8',
