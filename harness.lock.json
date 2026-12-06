@@ -209,6 +209,16 @@
           "type": "agent",
           "name": "originality-reviewer",
           "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "own-performance",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "sales-attribution",
+          "origin": "original"
         }
       ]
     }

@@ -8,14 +8,14 @@ export const TENANT_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const STATES = ['nuevo', 'analizado', 'descartado', 'usado'];
 
 const catalogDir = (root) => join(root, '.marketing', 'intel', 'catalog');
-const readJsonl = (file) => (existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-function writeAtomic(file, text) {
+export const readJsonl = (file) => (existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
+export function writeAtomic(file, text) {
   mkdirSync(join(file, '..'), { recursive: true });
   const tmp = `${file}.tmp`;
   writeFileSync(tmp, text, 'utf8');
   renameSync(tmp, file);
 }
-const toJsonl = (rows) => (rows.length ? `${rows.map((r) => JSON.stringify(r)).join('\n')}\n` : '');
+export const toJsonl = (rows) => (rows.length ? `${rows.map((r) => JSON.stringify(r)).join('\n')}\n` : '');
 
 export function loadItems(root) {
   return readJsonl(join(catalogDir(root), 'items.jsonl'));

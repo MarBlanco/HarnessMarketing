@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/own-post",
+  "title": "Pieza propia de un cliente (Instagram o TikTok)",
+  "description": "Métricas leídas del panel de la propia cuenta. Cada métrica es real o no_disponible; nada se estima.",
+  "type": "object",
+  "required": [
+    "id",
+    "platform",
+    "postId",
+    "format",
+    "publishedAt",
+    "observedAt",
+    "metrics",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(instagram|tiktok):[\\w.-]+$"
+    },
+    "platform": {
+      "enum": [
+        "instagram",
+        "tiktok"
+      ]
+    },
+    "postId": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "reel",
+        "carrusel",
+        "imagen",
+        "historia",
+        "video",
+        "foto"
+      ]
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "followers": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "views": {
+          "$ref": "#/$defs/metric"
+        },
+        "reach": {
+          "$ref": "#/$defs/metric"
+        },
+        "likes": {
+          "$ref": "#/$defs/metric"
+        },
+        "comments": {
+          "$ref": "#/$defs/metric"
+        },
+        "shares": {
+          "$ref": "#/$defs/metric"
+        },
+        "saves": {
+          "$ref": "#/$defs/metric"
+        },
+        "follows": {
+          "$ref": "#/$defs/metric"
+        },
+        "profileVisits": {
+          "$ref": "#/$defs/metric"
+        },
+        "linkClicks": {
+          "$ref": "#/$defs/metric"
+        },
+        "dms": {
+          "$ref": "#/$defs/metric"
+        },
+        "avgWatchSec": {
+          "$ref": "#/$defs/metric"
+        },
+        "completionPct": {
+          "$ref": "#/$defs/metric"
+        },
+        "nonFollowerPct": {
+          "$ref": "#/$defs/metric"
+        },
+        "durationSec": {
+          "$ref": "#/$defs/metric"
+        }
+      }
+    },
+    "pillar": {
+      "type": "string"
+    },
+    "hookType": {
+      "type": "string"
+    },
+    "hookText": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "method",
+        "provider",
+        "extractedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "const": "manual"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "extractedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": [
+        "value",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "real",
+            "no_disponible"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
