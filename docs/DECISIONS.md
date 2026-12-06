@@ -124,3 +124,9 @@
 - **Decisión:** se suman `package.json` (sin dependencias; `engines` Node ≥ 22), `scripts/verify-all.mjs`, `scripts/clean-install.mjs` y `scripts/context-report.mjs`; el CI fija las acciones por hash, suma Dependabot y valida los plugins con Claude Code 2.1.332.
 - **Motivo:** la auditoría (`docs/AUDITORIA-S0.md`) halló que la verificación estaba repartida, no había prueba de instalación limpia y las acciones de CI usaban etiquetas.
 - **Límites:** `gitleaks` no corre en CI. La carga de contexto se mide en caracteres, no en tokens.
+
+## ADR-015 — Evals con modelo real mediante `claude plugin eval` (2026-12-06)
+
+- **Decisión:** se usa el comando oficial en vez de un ejecutor propio. `evals/cases.json` sigue siendo la fuente; `scripts/gen-plugin-evals.mjs` la convierte y `scripts/run-evals.mjs` corre con tope de costo obligatorio y deja un resumen en `evals/results/`.
+- **Límite:** el comando exige que los plugins de un caso estén dentro del directorio objetivo, de ahí `plugins/evals/` como raíz de casos generados.
+- **Estado:** sin corrida real por falta de sesión iniciada en la terminal; ver `docs/EVALS.md`.

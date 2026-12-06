@@ -14,3 +14,6 @@ tenants/*
 !tenants/examples/
 .marketing/
 node_modules/
+
+# Casos de evals generados desde evals/cases.json (scripts/gen-plugin-evals.mjs) y sus resultados locales
+plugins/evals/
