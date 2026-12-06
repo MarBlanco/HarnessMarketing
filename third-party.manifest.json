@@ -4908,7 +4908,7 @@
       "files": [
         {
           "path": "plugins/marketing-web/scripts/qa-regression.mjs",
-          "sha256": "60c008a184a023f95f3cb55c67b449688900fa89d79be242ca592721ae1829e8"
+          "sha256": "159668fd1e7b1fa8752fac46ecee700febfdede31e66ef7f554db17e7151c969"
         }
       ]
     },
