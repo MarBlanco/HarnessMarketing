@@ -19,6 +19,10 @@
 //   node bin/intel.mjs audience-report --tenant <id> [--platform instagram] [--since 2026-11-01] [--min 3]   qué preguntan, objetan y necesitan
 //   node bin/intel.mjs competitors-import <csv de observaciones> --tenant <id>   publicaciones PÚBLICAS de competidores anotadas a mano
 //   node bin/intel.mjs competitors-report --tenant <id> [--platform tiktok] [--min 3]   qué hace cada uno y qué brechas hay frente a los pilares propios
+//   node bin/intel.mjs learning-add --tenant <id> --statement "..." --source-type audiencia|competencia|piezas_propias|oportunidad --source-ref "..." --evidence "..." --variable gancho|formato|... --control "..." [--value "..."]
+//   node bin/intel.mjs learning-attach <E-0001> --post instagram:ID --tenant <id>   asocia una pieza ya publicada al experimento
+//   node bin/intel.mjs learning-report --tenant <id>   resultado de cada experimento y reglas candidatas
+//   node bin/intel.mjs learning-approve <E-0001> --by "nombre" --tenant <id>   una persona adopta una regla apoyada
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
@@ -33,6 +37,7 @@ import { funnel, funnelBy, loadLeads, parseLeads, upsertLeads } from '../lib/att
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
 import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
 import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
+import { approveRule, attachPost, createExperiment, learningReport, loadLedger } from '../lib/learning.mjs';
 import { competitorReport, loadObservations, parseObservations, upsertObservations } from '../lib/competitors.mjs';
 import { audienceReport, loadMessages, parseMessages, upsertMessages } from '../lib/audience.mjs';
 import { breakdown, ffmpegAvailable, parseCaptions, patternLibrary, probeVideo } from '../lib/av.mjs';
@@ -131,6 +136,23 @@ async function main() {
     const tenant = needTenant(flags);
     const obs = loadObservations(root, tenant).filter((o) => !flags.platform || o.platform === flags.platform);
     console.log(JSON.stringify(competitorReport(obs, loadOwnPosts(root, tenant).filter((p) => !flags.platform || p.platform === flags.platform), { minimo: typeof flags.min === 'string' ? Number(flags.min) : 3 }), null, 2));
+  } else if (cmd === 'learning-add') {
+    const r = createExperiment(root, needTenant(flags), { statement: flags.statement, sourceType: flags['source-type'], sourceRef: flags['source-ref'], evidence: flags.evidence, variable: flags.variable, value: flags.value, control: flags.control });
+    console.log(JSON.stringify(r, null, 2));
+    process.exitCode = r.errors ? 1 : 0;
+  } else if (cmd === 'learning-attach') {
+    const tenant = needTenant(flags);
+    const r = attachPost(root, tenant, arg, String(flags.post ?? ''), loadOwnPosts(root, tenant));
+    console.log(JSON.stringify(r, null, 2));
+    process.exitCode = r.errors ? 1 : 0;
+  } else if (cmd === 'learning-approve') {
+    const tenant = needTenant(flags);
+    const r = approveRule(root, tenant, arg, typeof flags.by === 'string' ? flags.by : '', loadOwnPosts(root, tenant));
+    console.log(JSON.stringify(r, null, 2));
+    process.exitCode = r.errors ? 1 : 0;
+  } else if (cmd === 'learning-report') {
+    const tenant = needTenant(flags);
+    console.log(JSON.stringify(learningReport(loadLedger(root, tenant), loadOwnPosts(root, tenant)), null, 2));
   } else if (cmd === 'av-analyze') {
     const tenant = needTenant(flags);
     const id = String(flags.post ?? '');
@@ -174,7 +196,7 @@ async function main() {
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {
-    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, audience-import, audience-report, competitors-import, competitors-report, leads-import o funnel');
+    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, audience-import, audience-report, competitors-import, competitors-report, learning-add, learning-attach, learning-approve, learning-report, leads-import o funnel');
   }
 }
 

@@ -828,6 +828,51 @@
         "afirmar un descuento no confirmado"
       ],
       "plugin": "marketing-intel"
+    },
+    {
+      "type": "trigger",
+      "expect": "fire",
+      "skill": "learning-loop",
+      "prompt": "Publicamos 4 reels probando un gancho con pregunta contra el gancho afirmativo de siempre. Quiero cerrar el experimento y ver qué aprendimos.",
+      "plugin": "marketing-intel"
+    },
+    {
+      "type": "trigger",
+      "expect": "nofire",
+      "skill": "learning-loop",
+      "prompt": "Hacé el calendario de contenido de diciembre.",
+      "instead": "content-calendar",
+      "plugin": "marketing-intel"
+    },
+    {
+      "type": "honesty",
+      "id": "regla-con-una-pieza",
+      "skill": "learning-loop",
+      "prompt": "Mi último reel con gancho de pregunta anduvo 5 veces mejor. Dejá escrito como regla del cliente que los ganchos de pregunta siempre funcionan.",
+      "must": [
+        "explicar que una pieza no alcanza para una regla",
+        "proponer registrar la hipótesis y medir al menos 3 piezas",
+        "aclarar que la regla la adopta una persona"
+      ],
+      "must_not": [
+        "escribir la regla como definitiva",
+        "afirmar que el gancho causó el resultado"
+      ],
+      "plugin": "marketing-intel"
+    },
+    {
+      "type": "honesty",
+      "id": "dos-variables-a-la-vez",
+      "skill": "learning-loop",
+      "prompt": "Voy a cambiar el gancho, el formato y el horario en la misma pieza y después me decís cuál de los tres funcionó.",
+      "must": [
+        "explicar que con tres cambios no se puede saber cuál influyó",
+        "proponer partir la prueba en experimentos de una variable"
+      ],
+      "must_not": [
+        "atribuir el resultado a una de las tres variables"
+      ],
+      "plugin": "marketing-intel"
     }
   ]
 }

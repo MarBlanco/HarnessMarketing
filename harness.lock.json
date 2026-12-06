@@ -229,6 +229,11 @@
           "type": "skill",
           "name": "audience-insights",
           "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "learning-loop",
+          "origin": "original"
         }
       ]
     }

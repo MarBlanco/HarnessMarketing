@@ -165,3 +165,10 @@
 - **Motivo:** no hay vía oficial para leer cuentas ajenas de estas plataformas; se evita el raspado y las cuentas falsas.
 - **Límites declarados en cada informe:** la muestra la elige una persona (sesgo de selección); solo hay conteos públicos visibles el día de la observación, no comparables entre piezas de distinta antigüedad; los temas se comparan por texto exacto (una diferencia de vocabulario aparece como brecha falsa); un competidor con menos de 10 observaciones es orientativo; no se infiere la salud del negocio de nadie.
 - **Brechas y oportunidades:** siempre hipótesis con revisión humana; no se copian ofertas ni precios.
+
+## ADR-021 — Ciclo de aprendizaje: hipótesis, medición y reglas con aprobación humana (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma la skill `learning-loop`, el comando `/marketing-intel:aprendizaje` y `learning-add`, `learning-attach`, `learning-report` y `learning-approve`. El libro de experimentos va a `tenants/<id>/learning/ledger.jsonl` (fuera de git).
+- **Qué hace cumplir el código:** una hipótesis exige fuente, evidencia, una variable y un control; una pieza no prueba dos hipótesis; el resultado exige 3 piezas medidas con confianza suficiente (si no, «inconcluso»); «apoyada» pide 2 de cada 3 por encima de lo normal de la cuenta; una regla exige nombre de quien la aprueba y una hipótesis apoyada.
+- **Qué no hace:** no publica, no programa ni gasta; no crea un mecanismo nuevo de medición (usa la puntuación `own-v1`, sin calibrar); no modifica `brand.json` ni ningún perfil.
+- **Límite:** las piezas no se publican en condiciones controladas, así que el resultado es una correlación en pocas piezas; cada informe lo dice.
