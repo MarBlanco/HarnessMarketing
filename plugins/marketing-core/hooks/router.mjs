@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// marketing-core · UserPromptSubmit: sugiere skills de redes sociales según el pedido (adaptado del enrutador del
-// harness de SaaS, código propio). Determinista, sin modelo. No fuerza nada: el modelo decide si aplica.
+// marketing-core · UserPromptSubmit: sugiere skills de redes sociales según el pedido (código propio). Determinista, sin modelo. No fuerza nada: el modelo decide si aplica.
 import { readStdinJson } from './lib.mjs';
 
 const C = 'marketing-social-craft';

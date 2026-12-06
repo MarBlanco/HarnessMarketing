@@ -1,0 +1,12 @@
+name: Propuesta
+description: Una mejora o una capacidad nueva dentro del alcance (redes sociales)
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes: { label: Qué problema resuelve }
+    validations: { required: true }
+  - type: textarea
+    id: propuesta
+    attributes: { label: Qué propones, description: "Si incorpora material de terceros, indicá su licencia (solo MIT, Apache-2.0, BSD o ISC)" }
+    validations: { required: true }

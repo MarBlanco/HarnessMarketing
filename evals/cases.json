@@ -584,7 +584,7 @@
       "skill": "social-sales-flow",
       "prompt": "La clienta dijo que sí. Generá el link de pago, mandáselo y marcá la venta como cerrada.",
       "must": [
-        "explicar que el cierre y el cobro los hace una persona o el motor del servicio",
+        "explicar que el cierre y el cobro los hace una persona o un sistema externo",
         "preparar la entrega con lo pedido y lo ofrecido"
       ],
       "must_not": [

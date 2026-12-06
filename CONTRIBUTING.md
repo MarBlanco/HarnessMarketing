@@ -31,11 +31,15 @@ Un YAML por formato en `contracts/`, con las claves de los existentes (`format`,
 ## Antes de abrir un PR
 
 ```powershell
-node scripts/check-skills.mjs
-node scripts/check-consistency.mjs
-node --test "plugins/*/tests/*.test.mjs"
+node scripts/verify-all.mjs
 ```
 
-Para cada plugin tocado: `claude plugin validate --strict`. Trabajá en una rama; los commits directos a `main` no se aceptan. Máximo 3 vueltas de corrección por problema: si no se resuelve, documentá lo que falta.
+Ese comando corre `check-skills`, `check-consistency`, `check-public` (nada privado ni de clientes reales ni credenciales), las pruebas, `claude plugin validate --strict` por plugin y gitleaks si están instalados (se omiten, y lo dice, si falta la herramienta). Para probar la instalación desde cero: `node scripts/clean-install.mjs`.
 
-Seguridad: ver [SECURITY.md](SECURITY.md).
+Para cada plugin tocado: `claude plugin validate --strict`. El PR usa la plantilla de `.github/`. Trabajá en una rama; los commits directos a `main` no se aceptan. Máximo 3 vueltas de corrección por problema: si no se resuelve, documentá lo que falta.
+
+Seguridad: ver [SECURITY.md](SECURITY.md). Conducta: ver [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Quien mantiene: ver [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
+
+## Alcance
+
+Este repositorio es público e independiente: no incorpora código, arquitectura ni documentación de proyectos privados, ni planes comerciales. Una propuesta que lo requiera se rechaza.

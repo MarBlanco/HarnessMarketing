@@ -29,7 +29,7 @@ Todo lo listado es copia **byte a byte, sin modificar** del commit indicado. El 
 ${rows.join('\n')}
 
 Notas:
-- «harness-saas-propio» es el harness del propio autor (Apache-2.0). Dentro de sus plugins hay material de terceros que conserva su LICENSE y su SOURCE.md en el árbol (por ejemplo skills de Anthropic bajo Apache-2.0 y skills MIT de otros autores). La copia es de la carpeta de trabajo sobre el commit indicado, que tenía cambios sin confirmar; por eso el hash por archivo es la referencia exacta.
+- «harness-propio-del-autor» es el harness del propio autor (Apache-2.0). Dentro de sus plugins hay material de terceros que conserva su LICENSE y su SOURCE.md en el árbol (por ejemplo skills de Anthropic bajo Apache-2.0 y skills MIT de otros autores). La copia es de la carpeta de trabajo sobre el commit indicado, que tenía cambios sin confirmar; por eso el hash por archivo es la referencia exacta.
 - No se incorporaron los archivos \`.mcp.json\` de terceros (instalarían conectores) ni skills fuera del alcance de redes sociales (CRM, reuniones, pronóstico, SEO web general, desarrollo de software).
 
 ## Cambios locales

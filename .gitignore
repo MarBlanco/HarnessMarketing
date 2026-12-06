@@ -17,3 +17,7 @@ node_modules/
 
 # Casos de evals generados desde evals/cases.json (scripts/gen-plugin-evals.mjs) y sus resultados locales
 plugins/evals/
+
+# Resultados locales de escaneos de seguridad
+CLAUDE-SECURITY-*/
+.claude-security-run/

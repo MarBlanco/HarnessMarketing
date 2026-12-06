@@ -14,7 +14,7 @@
       "url": "https://github.com/grayskripko/marketing-skills",
       "commit": "887b162a57562ea72969e17d53a287af17960725"
     },
-    "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)": {
+    "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)": {
       "url": "https://github.com/MarBlanco/ClaudeCode-agentes-skills",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c"
     }
@@ -5793,7 +5793,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-research",
       "to": "plugins/marketing-research",
@@ -5881,7 +5881,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/design-loop",
       "to": "plugins/marketing-web/skills/design-loop",
@@ -5969,7 +5969,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/frontend-design",
       "to": "plugins/marketing-web/skills/frontend-design",
@@ -5989,7 +5989,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/web-design-guidelines",
       "to": "plugins/marketing-web/skills/web-design-guidelines",
@@ -6005,7 +6005,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/seo",
       "to": "plugins/marketing-web/skills/seo",
@@ -6029,7 +6029,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/playwright-cli",
       "to": "plugins/marketing-web/skills/playwright-cli",
@@ -6085,7 +6085,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/chrome-devtools",
       "to": "plugins/marketing-web/skills/chrome-devtools",
@@ -6101,7 +6101,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/web-qa",
       "to": "plugins/marketing-web/skills/web-qa",
@@ -6133,7 +6133,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/skills/qa-explore",
       "to": "plugins/marketing-web/skills/qa-explore",
@@ -6157,7 +6157,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/agents/qa-explorer.md",
       "to": "plugins/marketing-web/agents/qa-explorer.md",
@@ -6173,7 +6173,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-web/scripts",
       "to": "plugins/marketing-web/scripts",
@@ -6189,7 +6189,7 @@
       ]
     },
     {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
+      "source": "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-core/skills/memory-policy",
       "to": "plugins/marketing-core/skills/memory-policy",

@@ -46,12 +46,10 @@ Elegí el cliente activo con la variable `MARKETING_TENANT=<id>`.
 ## Verificar
 
 ```powershell
-node scripts/check-skills.mjs
-node scripts/check-consistency.mjs
-node --test "plugins/*/tests/*.test.mjs"
+node scripts/verify-all.mjs
 ```
 
-La misma verificación corre en GitHub Actions (`.github/workflows/verify.yml`, Linux y Windows). `claude plugin validate --strict` y gitleaks se corren a mano.
+La misma verificación corre en GitHub Actions (`.github/workflows/verify.yml`, Linux y Windows). Corre `check-skills`, `check-consistency`, `check-public` (nada privado, de clientes reales ni credenciales), las pruebas, `claude plugin validate --strict` por plugin y gitleaks; las herramientas que falten se omiten y el resultado lo dice. CI suma una búsqueda de secretos con gitleaks.
 
 `check-consistency` comprueba el hash de cada archivo de terceros contra `third-party.manifest.json`, que las licencias sean permitidas y que no se haya modificado nada incorporado.
 
@@ -71,4 +69,8 @@ Límites, formatos y políticas de cada red están en las `references/` de cada 
 
 ## Contribuir
 
-Para sumar material de terceros: solo MIT, Apache-2.0, BSD o ISC; copiarlo sin modificar con `scripts/vendor.mjs`, registrar su commit y su licencia, y correr las tres comprobaciones de arriba. Para skills propias: en español, con descripción de enrutamiento, referencias y casos en `evals/cases.json`. Nada de datos de clientes reales ni credenciales.
+Para sumar material de terceros: solo MIT, Apache-2.0, BSD o ISC; copiarlo sin modificar con `scripts/vendor.mjs`, registrar su commit y su licencia, y correr `node scripts/verify-all.mjs`. Para skills propias: en español, con descripción de enrutamiento, referencias y casos en `evals/cases.json`. Nada de datos de clientes reales ni credenciales.
+
+## Independencia y comunidad
+
+Marketing-Harness es un proyecto público e independiente: no depende de ningún servicio, producto ni repositorio privado, y no incluye planes de servicio ni de monetización. Cualquiera puede consultarlo, descargarlo y usarlo bajo Apache-2.0. Guías: [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) y [docs/MAINTENANCE.md](docs/MAINTENANCE.md).

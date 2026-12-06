@@ -4,7 +4,7 @@ Consulta hecha el **2026-12-06** leyendo las páginas oficiales indicadas. Todo 
 
 ## Resumen para decidir
 
-| Plataforma | Fuente oficial | Qué da | Servicio para un negocio como SentryCM | Entra al MVP |
+| Plataforma | Fuente oficial | Qué da | Uso para un negocio que automatice | Entra al MVP |
 |---|---|---|---|---|
 | YouTube | Data API v3 | Búsqueda y métricas públicas de videos y canales | Sí, con clave gratuita y cuota diaria | **Sí, automático** |
 | Instagram | Graph API (hashtag search y business discovery) | Contenido público de cuentas Business o Creator, con límites fuertes | Solo con revisión de la app, acceso avanzado y verificación del negocio | No. Adaptador futuro |
@@ -51,7 +51,7 @@ Fuentes leídas: `developers.tiktok.com/doc/about-research-api`, `.../research-a
 ## Lo que esto implica para el diseño
 
 1. Solo YouTube tiene una vía oficial, gratuita y de descubrimiento abierto que sirve a un negocio. El MVP se apoya en ella.
-2. Instagram queda como adaptador futuro que depende de que SentryCM tenga la revisión de Meta y el acceso avanzado. Aun así, el hashtag solo ve 24 horas y no da vistas.
+2. Instagram queda como adaptador futuro que depende de que quien opere la cuenta tenga la revisión de Meta y el acceso avanzado. Aun así, el hashtag solo ve 24 horas y no da vistas.
 3. TikTok no tiene una vía oficial de descubrimiento para uso comercial. Se alimenta a mano.
 4. El almacenamiento tiene que soportar **retención por fuente**: 30 días como máximo para los datos de YouTube, con refresco o borrado.
 5. La puntuación es análisis propio, separado de los datos de la plataforma, hasta confirmar la política de métricas derivadas.

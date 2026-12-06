@@ -1,6 +1,6 @@
 # Fase C — Inteligencia de marketing
 
-Especificación. Estado: etapas 0 a 6 implementadas en `plugins/marketing-intel` salvo lo marcado «motor de SentryCM». Proveedores y límites: [INTEL-PROVEEDORES.md](INTEL-PROVEEDORES.md). Decisión: ADR-009 en [DECISIONS.md](DECISIONS.md).
+Especificación. Estado: etapas 0 a 6 implementadas en `plugins/marketing-intel` salvo lo marcado «sistema externo». Proveedores y límites: [INTEL-PROVEEDORES.md](INTEL-PROVEEDORES.md). Decisión: ADR-009 en [DECISIONS.md](DECISIONS.md).
 
 ## Objetivo
 
@@ -13,7 +13,7 @@ Buscar videos que rindieron de forma excepcional en un nicho, entender por qué 
 3. Nada se publica ni se envía sin aprobación humana. Una oportunidad es una propuesta.
 4. No se descargan ni se guardan videos ajenos: se guardan identificador, enlace, métricas y análisis propio.
 5. Cada marca es independiente. El catálogo público por nicho es compartido; el análisis, las oportunidades y las adaptaciones son de cada cliente.
-6. El harness define contratos, esquemas, skills y un adaptador de referencia. La ingesta continua, la base de datos y el seguimiento automático los corre el motor de SentryCM (ADR-002).
+6. El harness define contratos, esquemas, skills y un adaptador de referencia. La ingesta continua, la base de datos y el seguimiento automático los corre un sistema externo de quien use el harness (ADR-002).
 
 ## Arquitectura independiente del proveedor
 
@@ -46,7 +46,7 @@ Agentes: `intel-researcher` (solo lectura: consulta, puntúa y resume; no escrib
 
 - **MVP automático:** YouTube Data API v3 con clave gratuita del operador. Tope de llamadas controlado por el adaptador (cuota diaria leída en la documentación).
 - **MVP manual:** Instagram y TikTok por archivo CSV o JSON con las métricas que una persona ve y anota. Cada dato queda como `real` de origen manual y con su fecha.
-- **Futuro, sin código todavía:** Instagram Graph API (business discovery y búsqueda por hashtag) cuando SentryCM tenga la revisión de Meta y el acceso avanzado. TikTok no tiene vía oficial de descubrimiento para uso comercial.
+- **Futuro, sin código todavía:** Instagram Graph API (business discovery y búsqueda por hashtag) cuando quien opere la cuenta tenga la revisión de Meta y el acceso avanzado. TikTok no tiene vía oficial de descubrimiento para uso comercial.
 - **Fuera del MVP:** proveedores de scraping o de pago.
 
 ## Modelo de datos
@@ -68,7 +68,7 @@ Esquemas JSON en `plugins/marketing-intel/schemas/`.
 - **Por cliente:** `tenants/<id>/intel/` con `profile.json`, `analyses/`, `opportunities/`, `library.json` (etiquetas y estado) y `trends.jsonl`. Protegido por `tenant-isolation`. No se versiona.
 - **Retención por fuente:** cada registro lleva `retention.expiresAt`. Para YouTube es como máximo 30 días desde la extracción (resumen de la política, a confirmar). Pasado ese plazo, el dato se refresca o se borra con `purge`. Lo que persiste es el identificador y el análisis propio.
 - **Historial:** `snapshots.jsonl` agrega una fila por consulta. Está sujeto a la misma retención; el seguimiento más largo requiere conservar solo análisis propios, no métricas de la plataforma.
-- **SentryCM:** carga los mismos archivos en su base. El esquema es el contrato.
+- **Sistema externo:** puede cargar los mismos archivos en su base. El esquema es el contrato.
 
 ## Motor de viralidad (versión de fórmula `v1`, hipótesis a calibrar)
 
@@ -114,7 +114,7 @@ Una señal es **preliminar** hasta que cumple: al menos 5 videos de al menos 3 c
 
 ## Qué no se hace en esta fase
 
-Scraping, descarga de videos, proveedores pagos, publicación, gasto, conexión real a YouTube (la clave la carga el operador desde SentryCM), Instagram y TikTok automáticos, seguimiento histórico continuo, análisis visual automático del video. Regalarte y SOLÍSTICA no se tocan: las pruebas usan los perfiles ficticios de `tenants/examples/`.
+Scraping, descarga de videos, proveedores pagos, publicación, gasto, conexión real a YouTube (la clave la carga quien opera el harness, nunca se guarda en el repositorio), Instagram y TikTok automáticos, seguimiento histórico continuo, análisis visual automático del video. Las pruebas usan los perfiles ficticios de `tenants/examples/`.
 
 ## Riesgos abiertos
 

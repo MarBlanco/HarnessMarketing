@@ -8,9 +8,9 @@
 - **Pendiente:** elegir la licencia propia del harness. Hasta entonces, todos los derechos reservados.
 - **Enmienda (ADR-006):** se permite incorporar texto textual MIT, Apache-2.0, BSD o ISC, sin modificarlo, con su LICENSE junto a los archivos, commit fijado y hash por archivo. Sigue prohibido ELv2, GPL/AGPL, CC-NC y repositorios sin licencia.
 
-## ADR-002 — El harness no es el motor del servicio
+## ADR-002 — El harness no es un servicio en ejecución
 
-- **Contexto:** un harness de Claude Code sirve para diseñar, probar y evaluar; el servicio en internet necesitará su propio motor (API de modelos, cola de aprobación, conexión a redes).
+- **Contexto:** un harness de Claude Code sirve para diseñar, probar y evaluar; un servicio en internet necesitaría su propio motor (API de modelos, cola de aprobación, conexión a redes), que queda fuera de este repositorio.
 - **Decisión:** este repositorio produce contratos, esquemas, gates, evals y skills. el motor de cualquier servicio los consume; no se reescriben allí.
 - **Consecuencias:** los esquemas (`tenants/_schema`, `contracts/`) se mantienen en formatos neutros (JSON y YAML) que cualquier motor pueda leer.
 
@@ -35,11 +35,11 @@
 - **Contexto:** el harness queda dedicado a vender, publicar y gestionar comunidad en redes sociales. Ya existen muchas skills y agentes con licencia permisiva, incluidos los oficiales de Anthropic.
 - **Decisión:** se suma lo que sirve, sin modificarlo, en plugins aparte (`marketing-social-craft`, `marketing-sales`). Las skills propias de `marketing-social` quedan como capa de orquestación (perfil del cliente, contratos, gates, aprobación humana) y apuntan a las skills de oficio. Todo lo incorporado lleva LICENSE, commit fijado y hash por archivo en `third-party.manifest.json`, y lo verifica `scripts/check-consistency.mjs`.
 - **No se incorpora:** archivos `.mcp.json` de terceros (instalarían conectores), SEO web general, CRM, reuniones ni pronóstico de ventas.
-- **Datos de Meta:** un motor de servicio puede operar con Meta en vivo y probar los valores reales; los huecos de documentación de Meta quedan «no verificado aquí».
+- **Datos de Meta:** quien opere una cuenta con acceso en vivo a Meta puede probar los valores reales; los huecos de documentación de Meta quedan «no verificado aquí».
 
 ## ADR-007 — Licencia propia, candidatos del catálogo y M4
 
-- **Licencia del harness:** Apache-2.0 (igual que el harness de SaaS del autor), porque el repositorio será de código abierto y Apache-2.0 da concesión de patentes, exige conservar avisos y es compatible con todo lo incorporado (MIT y Apache-2.0). Archivos `LICENSE` y `NOTICE` en la raíz; el campo `license` de cada `plugin.json` refleja el contenido del plugin.
+- **Licencia del harness:** Apache-2.0 (licencia permisiva y habitual en proyectos abiertos), porque el repositorio será de código abierto y Apache-2.0 da concesión de patentes, exige conservar avisos y es compatible con todo lo incorporado (MIT y Apache-2.0). Archivos `LICENSE` y `NOTICE` en la raíz; el campo `license` de cada `plugin.json` refleja el contenido del plugin.
 - **Candidatos evaluados (2026-12-05, leyendo LICENSE y README):**
   - Marketing Psychology (MIT, licencia del propio plugin): **incorporado** (5 skills de solo Markdown, sin código).
   - Humanize Kit (MIT): **no incorporado.** Trae instalador, scraper, perfil de voz global en el directorio del usuario y una función de registro de correo; choca con el perfil de voz por cliente. Se tomó la idea (puntuar señales por niveles y escalar cuánto reescribir) en una skill propia: `authenticity-review`.
@@ -79,13 +79,13 @@
 ## ADR-009 — Fase C: inteligencia de marketing (2026-12-06)
 
 - **Decisión:** el harness suma `marketing-intel` para buscar contenido viral por nicho, puntuarlo, analizarlo y convertirlo en oportunidades originales por cliente. Especificación en `docs/FASE-C-INTELIGENCIA.md`; proveedores en `docs/INTEL-PROVEEDORES.md`.
-- **Alcance del harness (ADR-002):** esquemas, contratos, adaptadores de referencia, motor de puntuación, skills, agentes y evals. La ingesta continua, la base de datos y el seguimiento automático los corre el motor de SentryCM, que carga los mismos archivos.
+- **Alcance del harness (ADR-002):** esquemas, contratos, adaptadores de referencia, motor de puntuación, skills, agentes y evals. La ingesta continua, la base de datos y el seguimiento automático los corre un sistema externo de quien use el harness, que puede cargar los mismos archivos.
 - **Fuentes, leídas el 2026-12-06 en documentación oficial:** solo YouTube ofrece una vía oficial y gratuita de descubrimiento abierto para un negocio. Instagram exige revisión de la app, acceso avanzado y verificación del negocio, y su búsqueda por hashtag ve solo 24 horas y no da reproducciones. TikTok limita su API de búsqueda a investigadores sin fines de lucro y no tiene vía de descubrimiento comercial. El MVP usa YouTube automático e ingreso manual para Instagram y TikTok.
 - **Proveedores de scraping o de pago:** excluidos del MVP. Riesgo con los términos de las plataformas, inestabilidad y costo. La interfaz de adaptadores permite sumar uno más adelante con sus términos leídos.
 - **Riesgos de licencia que condicionan el diseño:** la política de YouTube limita la retención de datos (30 días, según el resumen leído) y menciona las métricas derivadas. Por eso el catálogo guarda caducidad por registro y la puntuación es un análisis propio separado, que no reemplaza datos de la plataforma. Confirmar ambos puntos en las páginas completas antes de operar.
 - **Datos guardados:** identificadores, enlaces, métricas y análisis propio; nunca los videos.
 - **Gate M8 (originalidad y derechos):** toda pieza que nace de un contenido ajeno pasa por un revisor independiente.
-- **Independencia de clientes:** catálogo público compartido; análisis, oportunidades y adaptaciones por cliente en `tenants/<id>/intel/`, bajo `tenant-isolation`. Regalarte y SOLÍSTICA no se tocan; las pruebas usan los perfiles ficticios de ejemplo.
+- **Independencia de clientes:** catálogo público compartido; análisis, oportunidades y adaptaciones por cliente en `tenants/<id>/intel/`, bajo `tenant-isolation`. Las pruebas usan solo los perfiles ficticios de ejemplo.
 
 ## ADR-010 — Hooks y agentes propios de ventas sociales (2026-12-06)
 
@@ -100,7 +100,7 @@
 - **Límites de plataforma:** los contratos nuevos no fijan longitudes ni formatos. Esos datos requieren una referencia oficial con URL y fecha; no se escribió ninguna para Threads, X, LinkedIn, Pinterest ni Reddit. Pendiente, junto con WhatsApp.
 - **Tope de seguimientos:** por defecto dos, salvo que el cliente defina otro. Es una hipótesis de práctica prudente, no una regla de ninguna plataforma.
 - **CI:** corre las tres verificaciones sin dependencias. `claude plugin validate` y gitleaks quedan fuera por requerir herramientas externas; las acciones de GitHub usan etiquetas de versión, no hashes.
-- **Sin cambio:** el cierre y el cobro son del motor del servicio (ADR-002); nada se envía sin aprobación humana (M6).
+- **Sin cambio:** el cierre y el cobro son de una persona o de un sistema externo (ADR-002); nada se envía sin aprobación humana (M6).
 
 ## ADR-012 — Se quitan las skills y agentes de código; referencias de cinco plataformas; guía de inicio (2026-12-06)
 
@@ -117,7 +117,7 @@
 - **Entrada manual:** el cliente copia los valores del panel a una plantilla CSV propia. No se verificó ningún formato de exportación de Meta ni de TikTok. Una celda vacía es «no disponible»; nada se estima.
 - **Fórmula `own-v1`:** cinco componentes (alcance 35, retención 20, interacción profunda 25, audiencia nueva 10, conversión 10) con escalas logarítmicas. Pesos, escalas y umbrales son hipótesis sin calibrar; la confianza baja con datos faltantes, pocas piezas comparables o piezas de menos de 3 días. «Excepcional» exige puntuación y confianza altas.
 - **Atribución:** una fila por conversación con código opaco, sin nombre, correo ni teléfono (se rechazan en el texto libre). El origen se rotula como confirmado (código o UTM), declarado (pregunta) o inferido; un origen desconocido queda `sin_origen`. No se suman monedas distintas. Los datos van a `tenants/<id>/intel/own/` y `tenants/<id>/leads/` (fuera de git).
-- **Sin cambio:** el cierre y el cobro siguen siendo del motor del servicio (ADR-002); los datos de personas no entran al registro (ADR-010).
+- **Sin cambio:** el cierre y el cobro siguen siendo de una persona o de un sistema externo (ADR-002); los datos de personas no entran al registro (ADR-010).
 
 ## ADR-014 — Estabilización: verificación única, instalación limpia y CI endurecido (2026-12-06)
 
@@ -180,3 +180,12 @@
 - **Privacidad:** una venta rechaza columnas de nombre, correo o teléfono; `lead_ref` y `customer_ref` son códigos opacos que arma el cliente.
 - **Límites declarados en cada informe:** el margen es bruto (sin comisiones, envío ni impuestos); nunca se suman monedas distintas; con menos de 5 ventas atribuidas o 20 ventas totales las cifras son orientativas; el retorno atribuido es un piso porque las ventas sin conversación registrada no cuentan. Números sin coma usan el punto como decimal.
 - **Qué no hace:** no gasta, no publica, no cambia precios ni inventa costos. No integra pasarelas de pago ni tiendas: el cliente aporta la planilla.
+
+
+## ADR-023 — Repositorio público, independiente y con higiene comprobada (2026-12-06)
+
+- **Contexto:** Marketing-Harness es un proyecto abierto que cualquiera puede consultar, descargar y usar. Es independiente de cualquier producto o servicio privado, incluidos sus planes comerciales.
+- **Decisión:** el repositorio no incorpora código, arquitectura, funcionalidades ni documentación de proyectos privados, ni planes de servicio, multiempresa comercial o monetización del harness. Las menciones previas se reemplazaron por referencias neutras («sistema externo»). ADR-002 pasa a decir que el harness no es un servicio en ejecución.
+- **Cómo se hace cumplir:** `scripts/check-public.mjs` (en `verify-all` y en CI) falla si un archivo propio nombra un proyecto privado o un cliente real, si se versiona algo de `tenants/` fuera de `_schema/` y `examples/`, si un ejemplo no declara `"example": true` o si un archivo tiene nombre de credencial. gitleaks corre en CI con binario fijado y verificado por hash.
+- **Comunidad y mantenimiento:** `CODE_OF_CONDUCT.md`, plantillas de PR e issues, `CODEOWNERS` y `docs/MAINTENANCE.md` (rutinas semanales y trimestrales, criterios para fusionar, qué no entra).
+- **Límites:** el chequeo de nombres privados es una lista fija; no detecta un proyecto privado que no esté en ella. Lo incorporado de terceros no se escanea por nombre (se valida por hash). La rama `main` necesita proteger su fusión desde la configuración de GitHub (revisión requerida y CI), que no se puede fijar desde el código.

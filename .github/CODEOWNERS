@@ -1,0 +1,8 @@
+# Todo cambio pasa por la persona que mantiene el repositorio.
+* @MarBlanco
+# Lo que protege al usuario exige revisión explícita.
+/plugins/marketing-core/hooks/ @MarBlanco
+/scripts/ @MarBlanco
+/.github/ @MarBlanco
+/SECURITY.md @MarBlanco
+/third-party.manifest.json @MarBlanco
