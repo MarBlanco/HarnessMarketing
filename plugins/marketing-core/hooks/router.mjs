@@ -40,6 +40,13 @@ export const RULES = [
   { skill: `${S}:postiz-publishing`, why: 'programar en Postiz', re: /\b(postiz|programar (las )?piezas aprobadas|cargar (el )?lote)\b/ },
   { skill: `${V}:ticket-triage`, why: 'soporte al cliente', re: /\b(ticket|reclamo de cliente|escalar (un )?(caso|cliente)|soporte al cliente)\b/ },
   { skill: `${V}:crm-hygiene-check`, why: 'CRM y pipeline', re: /\b(crm|pipeline de ventas|higiene del crm)\b/ },
+  { skill: `marketing-intel:viral-finder`, why: 'buscar contenido viral', re: /(contenido viral|videos? virales?|viral(es)? del nicho|buscar (videos|referencias)|que esta funcionando en (el )?(nicho|rubro))/ },
+  { skill: `marketing-intel:virality-score`, why: 'puntuar viralidad', re: /(puntuacion de viralidad|rendimiento relativo|ranking de videos|que tan viral)/ },
+  { skill: `marketing-intel:video-analysis`, why: 'analizar un video', re: /(analizar (el |este )?video|por que funciono (este|ese) video|desarmar (el |este )?video)/ },
+  { skill: `marketing-intel:competitor-radar`, why: 'radar de competidores', re: /(radar de competidores|publicaciones de (la )?competencia|patrones de (la )?competencia)/ },
+  { skill: `marketing-intel:trend-radar`, why: 'tendencias emergentes', re: /(tendencias? emergentes?|radar de tendencias|que esta creciendo)/ },
+  { skill: `marketing-intel:opportunity-generator`, why: 'oportunidades de contenido', re: /(oportunidades? de contenido|adaptar (este |el )?video|inspirarnos en)/ },
+  { skill: `marketing-intel:content-library`, why: 'biblioteca de referencias', re: /(biblioteca de (contenido|referencias)|guardar (la )?referencia)/ },
   { skill: `${S}:content-review`, why: 'revisión antes de publicar', re: /\b(revisar (el )?(post|contenido|pieza)|antes de publicar|aprobar (el )?(post|contenido))\b/ },
 ];
 

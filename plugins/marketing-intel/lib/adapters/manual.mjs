@@ -29,7 +29,7 @@ export function parseCsv(text) {
   let row = [];
   let cell = '';
   let quoted = false;
-  const src = String(text).replace(/^﻿/, '');
+  const src = String(text).replace(new RegExp('^'+String.fromCharCode(0xfeff)), '');
   for (let i = 0; i < src.length; i += 1) {
     const ch = src[i];
     if (quoted) {

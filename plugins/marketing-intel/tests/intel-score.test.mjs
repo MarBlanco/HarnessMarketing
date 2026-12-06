@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -112,4 +112,12 @@ test('esquemas de análisis y oportunidad: la inferencia no puede pasar por obse
   assert.ok(validate(os, { ...opp, requiresHumanReview: false }).length > 0);
   assert.ok(validate(os, { ...opp, originality: { ...opp.originality, changes: [] } }).length > 0);
   assert.ok(validate(os, { ...opp, tenant: '../x' }).length > 0);
+});
+
+test('los perfiles de ejemplo (ficticios) cumplen el esquema de perfil de inteligencia', () => {
+  const dir = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'examples');
+  const files = readdirSync(dir).filter((f) => f.startsWith('intel-profile.'));
+  assert.ok(files.length >= 2);
+  for (const f of files) assert.deepEqual(validate(load('intel-profile'), JSON.parse(readFileSync(join(dir, f), 'utf8'))), [], f);
+  assert.ok(validate(load('intel-profile'), { tenant: 'x', niche: 'n', platforms: ['myspace'], regions: ['ar'], languages: ['es'] }).length > 0);
 });

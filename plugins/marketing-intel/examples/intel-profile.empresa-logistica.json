@@ -1,0 +1,10 @@
+{
+  "tenant": "empresa-logistica",
+  "niche": "logística y transporte de carga",
+  "subniches": ["última milla", "almacenamiento"],
+  "keywords": ["envíos a todo el país", "seguimiento de carga", "logística para pymes"],
+  "platforms": ["youtube", "instagram"],
+  "regions": ["AR", "CL", "PE", "CO"],
+  "languages": ["es"],
+  "competitors": []
+}

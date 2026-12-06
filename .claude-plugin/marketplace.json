@@ -47,6 +47,12 @@
       "description": "Marketing y venta para pequeños negocios (Anthropic Small Business, Apache-2.0): contenido social, anuncios, captación y seguimiento de leads, reactivación, reputación y reportes. Sin modificar.",
       "source": "./plugins/marketing-smb",
       "category": "productivity"
+    },
+    {
+      "name": "marketing-intel",
+      "description": "Inteligencia de marketing: busca contenido viral por nicho, lo puntúa con datos reales y estimados separados, lo analiza, lleva una biblioteca por cliente y genera oportunidades originales con aprobación humana.",
+      "source": "./plugins/marketing-intel",
+      "category": "productivity"
     }
   ]
 }

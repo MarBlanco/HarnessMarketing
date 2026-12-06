@@ -9,8 +9,9 @@
 | M5 Búsqueda social | ¿Se puede encontrar? (palabras clave en lo visible, texto alternativo, subtítulos) | Lista + lectura | cumple / no cumple |
 | M6 Aprobación | ¿Hay aprobación humana registrada? | Registro | aprobada / pendiente |
 | M7 Medición | ¿Se sabrá si funcionó? (objetivo, métrica, línea base, fecha de lectura) | Lista | cumple / no cumple |
+| M8 Originalidad y derechos | ¿Es una adaptación original de lo que la inspiró? | Revisor independiente (`originality-reviewer`) | aprobado / cambios requeridos / rechazado |
 
-M5 y M7 aplican solo a los formatos que los listan en `gates` del contrato. M5 no es SEO técnico de sitio web.
+M5 y M7 aplican solo a los formatos que los listan en `gates` del contrato. M8 aplica a toda pieza que nace de un contenido ajeno (una oportunidad de `marketing-intel`), tenga o no el contrato el gate listado. M5 no es SEO técnico de sitio web.
 
 ## M5 — búsqueda social
 
@@ -55,3 +56,12 @@ Las normas aplicables dependen del país del cliente (`market.countries`) y de l
 - **Bloqueante:** impide aprobar (afirmación sin fuente, dato inventado, falta de consentimiento, incumple `neverMention`).
 - **Corregir:** se corrige antes de aprobar (estructura, voz, claridad).
 - **Sugerencia:** mejora opcional.
+
+## M8 — originalidad y derechos
+
+- La pieza no reproduce texto, guion ni estructura reconocible del contenido que la inspiró; reutiliza, como mucho, un mecanismo general (una pregunta de apertura, una comparación).
+- Los cambios respecto de la inspiración están declarados y son concretos.
+- No imita la voz, la imagen o la marca de una persona o cuenta real ni sugiere su respaldo.
+- No usa música, imágenes, clips o personajes de terceros sin licencia declarada.
+- Las cifras o promesas del original no se repiten sin fuente propia (M2).
+- Lo revisa el agente `originality-reviewer`, que no escribió la pieza. No reemplaza a una persona calificada.

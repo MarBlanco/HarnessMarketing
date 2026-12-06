@@ -28,3 +28,15 @@ export function detectTrend({ term, platform, niche, region, windowDays = 14, ba
     reason: verified ? `cumple los umbrales: ${last.hits.length} videos, ${last.channels.size} canales, crecimiento frente a la extracción anterior` : `preliminar: ${reasons.join('; ')}`,
   };
 }
+
+// Reconstruye las extracciones por día a partir del historial del catálogo (items.jsonl + snapshots.jsonl).
+export function batchesFromCatalog(items, snapshots) {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const days = new Map();
+  for (const s of snapshots) {
+    const day = String(s.extractedAt).slice(0, 10);
+    if (!days.has(day)) days.set(day, new Set());
+    days.get(day).add(s.id);
+  }
+  return [...days.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([day, ids]) => ({ extractedAt: `${day}T23:59:59.000Z`, items: [...ids].map((id) => byId.get(id)).filter(Boolean) }));
+}

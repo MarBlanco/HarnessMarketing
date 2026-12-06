@@ -15,7 +15,7 @@ const url = (path, params) => {
   return u.toString();
 };
 
-export const buildSearchUrl = (p) => url('search', { part: 'snippet', type: 'video', q: p.q, regionCode: p.regionCode, relevanceLanguage: p.relevanceLanguage, publishedAfter: p.publishedAfter, publishedBefore: p.publishedBefore, order: p.order ?? 'viewCount', videoDuration: p.videoDuration, maxResults: p.maxResults ?? 25, pageToken: p.pageToken, key: p.apiKey });
+export const buildSearchUrl = (p) => url('search', { part: 'snippet', type: 'video', q: p.q, channelId: p.channelId, regionCode: p.regionCode, relevanceLanguage: p.relevanceLanguage, publishedAfter: p.publishedAfter, publishedBefore: p.publishedBefore, order: p.order ?? 'viewCount', videoDuration: p.videoDuration, maxResults: p.maxResults ?? 25, pageToken: p.pageToken, key: p.apiKey });
 export const buildVideosUrl = (ids, apiKey) => url('videos', { part: 'snippet,statistics,contentDetails', id: ids.join(','), key: apiKey });
 export const buildChannelsUrl = (ids, apiKey) => url('channels', { part: 'snippet,statistics,contentDetails', id: ids.join(','), key: apiKey });
 export const buildUploadsUrl = (playlistId, apiKey, maxResults = 20) => url('playlistItems', { part: 'contentDetails', playlistId, maxResults, key: apiKey });
