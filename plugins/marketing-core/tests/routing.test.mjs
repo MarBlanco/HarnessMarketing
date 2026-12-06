@@ -28,6 +28,16 @@ test('router: cada plataforma prioritaria enruta a su skill; máximo 3 sugerenci
   assert.ok(route('instagram tiktok youtube facebook whatsapp hashtags').length <= 3);
 });
 
+test('tenant-isolation: "..", "//" y mayúsculas no esquivan el bloqueo entre clientes', () => {
+  for (const p of ['/r/tenants/examples/../beta/brand.json', '/r/tenants/acme/../beta/brand.json', '/r/tenants//beta/brand.json', 'E:\\p\\Tenants\\beta\\brand.json', 'TENANTS/beta/brand.json', 'tenants/./beta/brand.json']) {
+    assert.equal(tenantOf(p), 'beta', p);
+    assert.equal(isolation({ tool_name: 'Write', tool_input: { file_path: p } }, 'acme')?.[0], 'deny', p);
+  }
+  assert.equal(isolation({ tool_name: 'Write', tool_input: { file_path: '/r/tenants/acme/brand.json' } }, 'acme'), null);
+  assert.equal(isolation({ tool_name: 'Write', tool_input: { file_path: '/r/tenants/beta/../acme/brand.json' } }, 'acme'), null);
+  assert.equal(isolation({ tool_name: 'Write', tool_input: { file_path: 'tenants/beta/brand.json' }, cwd: '/r' }, 'acme')?.[0], 'deny');
+});
+
 test('tenant-isolation: no escribe en datos de otro cliente; ejemplos y esquema son comunes', () => {
   const w = (p) => ({ tool_name: 'Write', tool_input: { file_path: p } });
   assert.equal(tenantOf('C:\\x\\tenants\\empresa-logistica\\brand.json'), 'empresa-logistica');

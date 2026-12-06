@@ -17,6 +17,7 @@ Respuesta esperada: acuse en pocos días y plan de corrección según gravedad. 
 ## Qué no protege
 
 - Los hooks son una red de seguridad, no un sandbox: no reemplazan permisos mínimos en las cuentas conectadas ni revisión humana.
+- El filtro de secretos en Bash busca nombres en todo el texto del comando y pide confirmación en lecturas recursivas, pero un shell se puede armar de formas que ningún filtro de texto cubre (por ejemplo, un nombre construido con variables). Para eso usá reglas `deny` de Claude Code para `Read(.env*)` y un sandbox. `tenant-isolation` resuelve `..`, `//`, mayúsculas y enlaces simbólicos antes de comparar.
 - El gate M4 (cumplimiento) es una lista de revisión, **no asesoramiento legal** y no se auto-certifica.
 - No se verificó el comportamiento de las skills contra un modelo (los evals están definidos, no ejecutados).
 
