@@ -54,3 +54,16 @@ test('continuidad: oculta credenciales en el pedido guardado', () => {
   assert.ok(!scrub('usá el token sk-abcdef123456789 para publicar').includes('sk-abcdef'));
   assert.equal(typeof startNotice, 'function');
 });
+
+test('router: la venta por redes de punta a punta enruta a social-sales-flow', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Quiero avanzar las ventas por redes de este cliente', 'social-sales-flow'));
+  assert.ok(has('Hay que atender los leads que entraron hoy', 'social-sales-flow'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'social-sales-flow'));
+});
+
+test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
+  for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
+    assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);
+  }
+});

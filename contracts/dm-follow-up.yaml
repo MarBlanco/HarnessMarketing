@@ -1,0 +1,36 @@
+format: dm-follow-up
+version: 1
+platform: multi
+risk_tier: high
+description: >
+  Seguimiento o reactivación por mensaje directo a una persona que ya tuvo una conversación con la marca: un solo motivo real, sin presión, con salida clara y con tope de intentos.
+required_inputs:
+  - brand.json del cliente activo
+  - registro de la conversación anterior (fecha, qué se dijo, qué quedó pendiente)
+  - cantidad de seguimientos ya enviados y fecha del último
+  - novedad real que justifica escribir de nuevo (stock, fecha, respuesta pendiente)
+structure:
+  - motivo concreto del mensaje, ligado a algo que consta en la conversación
+  - valor o dato nuevo, no un recordatorio vacío
+  - una sola acción pedida, proporcional
+  - forma clara de decir que no o de dejar de recibir mensajes
+  - regla de parada: sin respuesta tras el tope definido por el cliente, no se escribe más
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill marketing-social-craft:social-selling-and-dm
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia; sin referencia verificada, ningún límite numérico
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - más de dos seguimientos sin respuesta
+  - cualquier mensaje a alguien que pidió no recibir más
+  - precios, cuotas, financiación, garantías o plazos
+  - afirmaciones de salud, seguridad, finanzas o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

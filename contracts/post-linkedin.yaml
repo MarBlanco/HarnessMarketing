@@ -1,0 +1,35 @@
+format: post-linkedin
+version: 1
+platform: linkedin
+risk_tier: medium
+description: >
+  Publicación de LinkedIn para persona o página de empresa: experiencia o idea concreta, tono profesional de la marca y una acción clara.
+required_inputs:
+  - brand.json del cliente activo
+  - quién publica (persona o página) y con qué rol
+  - objetivo de la pieza
+  - datos y casos con permiso para mencionarlos
+structure:
+  - apertura con una situación o dato concreto
+  - desarrollo con una sola idea y ejemplos reales
+  - aprendizaje o postura clara
+  - llamada a la acción única
+  - menciones de personas o empresas solo con su permiso
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill marketing-social-craft:linkedin-post-writer
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia; sin referencia verificada, ningún límite numérico
+gates: [M1, M2, M3, M4, M5, M6, M7]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - menciones de clientes, empleados o competidores
+  - resultados o cifras del negocio
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

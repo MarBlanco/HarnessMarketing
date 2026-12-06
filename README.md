@@ -9,7 +9,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 | Plugin | Para qué | Contenido |
 |---|---|---|
 | `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, control de ventas sociales y de datos de leads, continuidad de sesión y sugerencia de skills; agentes de solo lectura (revisión de contenido, `outreach-reviewer`, `lead-qualifier`, `inbox-triager`); método de planificación |
-| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M8, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes, autopsia de piezas, ciclo de aprendizaje y programación en Postiz con aprobación |
+| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M8, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes, autopsia de piezas, ciclo de aprendizaje, programación en Postiz con aprobación y `social-sales-flow` (venta por redes de punta a punta). Comandos: `/marketing-social:pieza`, `bandeja`, `leads`, `venta`, `reporte` |
 | `marketing-social-craft` | Oficio de redes | 106 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
 | `marketing-sales` | Ventas, CRM y soporte | Todo lo útil de las skills oficiales de Anthropic para ventas, marketing y atención al cliente (outreach, leads, pipeline, CRM, objeciones, campañas, reporte de rendimiento, tickets), voz de marca, revisión de patrones oscuros, precios y evidencia. Conectores oficiales en `.mcp.json` |
 | `marketing-smb` | Pequeños negocios | Skills oficiales de Anthropic Small Business para contenido social, anuncios, captación de leads, reactivación, reputación y reportes |
@@ -20,7 +20,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 ## Cómo funciona
 
 1. Cada cliente es un archivo `tenants/<id>/brand.json` (marca, voz, público, idioma, canales, límites). Ninguna skill fija una marca. Los ejemplos de `tenants/examples/` son ficticios.
-2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana).
+2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana): 17 formatos de Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest y Reddit, más seguimiento, oferta y respuesta a objeciones. Los contratos definen estructura, no límites numéricos: esos solo se usan si están verificados en una referencia oficial con fecha.
 3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento, M5 búsqueda social y M7 medición cuando el contrato los pide), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
 4. El hook `guard-publish` pide confirmación antes de publicar, enviar o gastar, y bloquea archivos de secretos.
 5. En ventas, `sales-lint` avisa de mensajes sin forma de decir que no, con presión o con contacto previo inventado, y `lead-data-guard` pide confirmación al guardar correos o teléfonos de varias personas fuera de `tenants/<id>/leads/`. Los agentes `inbox-triager` (clasifica lo que entra), `lead-qualifier` (prioriza con evidencia) y `outreach-reviewer` (revisa lo que sale) no escriben ni envían.
@@ -48,6 +48,8 @@ node scripts/check-skills.mjs
 node scripts/check-consistency.mjs
 node --test "plugins/*/tests/*.test.mjs"
 ```
+
+La misma verificación corre en GitHub Actions (`.github/workflows/verify.yml`, Linux y Windows). `claude plugin validate --strict` y gitleaks se corren a mano.
 
 `check-consistency` comprueba el hash de cada archivo de terceros contra `third-party.manifest.json`, que las licencias sean permitidas y que no se haya modificado nada incorporado.
 

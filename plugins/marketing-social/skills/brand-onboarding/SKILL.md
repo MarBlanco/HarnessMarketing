@@ -18,7 +18,7 @@ Toda skill de este plugin se apoya en el perfil de marca del cliente. Sin perfil
 2. **Mercado e idioma.** País(es), moneda, idioma y si usa voseo (campo `locale`). Anotá en `regulatoryNotes` solo áreas a revisar con un profesional; no afirmes qué dice la ley.
 3. **Voz.** Tono en 2–4 adjetivos, 3 cosas que sí hace, 3 que nunca hace, palabras prohibidas y frases propias. Pedí 3–5 piezas reales del cliente como muestra; si no hay, dejá `signaturePhrases` vacío y no inventes.
 4. **Público.** Uno a tres segmentos: quién es y en qué canales está. Solo lo que el cliente sabe; lo demás queda como hipótesis y se marca así en `description`.
-5. **Canales.** Para cada una de las cinco plataformas (instagram, facebook, tiktok, youtube, whatsapp): activa o no, usuario si existe (`null` si no), objetivo y frecuencia semanal realista.
+5. **Canales.** Para cada plataforma que el cliente use (instagram, facebook, tiktok, youtube, whatsapp y, si aplica, threads, x, linkedin, pinterest, reddit): activa o no, usuario si existe (`null` si no), objetivo y frecuencia semanal realista.
 6. **Límites.** Qué no se menciona nunca (precios, stock, plazos, temas sensibles) y qué siempre pasa por una persona (promociones, reclamos, cotizaciones).
 7. **Aprobación.** `approval.required` siempre es `true`. Anotá quién aprueba y el contacto de escalamiento.
 

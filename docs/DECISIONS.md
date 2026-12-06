@@ -93,3 +93,11 @@
 - **Criterios:** no se bloquea por palabras (falsos positivos); solo `lead-data-guard` pide confirmación y falla cerrado. Los umbrales (cinco contactos) y las expresiones son hipótesis a ajustar con uso real.
 - **Corrección asociada:** `claims-lint` no detectaba «últimas unidades» al inicio de línea, porque `\b` no reconoce acentos; se usa límite Unicode.
 - **Sin cambio:** nada se envía sin aprobación humana (M6); M4 no se autocertifica; los datos reales de leads viven en `tenants/<id>/` (fuera de git).
+
+## ADR-011 — Flujo de venta, comandos, contratos y CI (2026-12-06)
+
+- **Decisión:** se suma la skill `social-sales-flow` (encadena `inbox-triager`, `lead-qualifier`, `outreach-reviewer` y las skills de oficio, con aprobación humana en cada mensaje y tope de seguimientos), seis comandos (`/marketing-social:pieza|bandeja|leads|venta|reporte`, `/marketing-intel:investigar`), ocho contratos (`dm-follow-up`, `offer-quote`, `objection-reply`, `post-threads`, `post-x`, `post-linkedin`, `pin-pinterest`, `post-reddit`) y la verificación en GitHub Actions.
+- **Límites de plataforma:** los contratos nuevos no fijan longitudes ni formatos. Esos datos requieren una referencia oficial con URL y fecha; no se escribió ninguna para Threads, X, LinkedIn, Pinterest ni Reddit. Pendiente, junto con WhatsApp.
+- **Tope de seguimientos:** por defecto dos, salvo que el cliente defina otro. Es una hipótesis de práctica prudente, no una regla de ninguna plataforma.
+- **CI:** corre las tres verificaciones sin dependencias. `claude plugin validate` y gitleaks quedan fuera por requerir herramientas externas; las acciones de GitHub usan etiquetas de versión, no hashes.
+- **Sin cambio:** el cierre y el cobro son del motor del servicio (ADR-002); nada se envía sin aprobación humana (M6).
