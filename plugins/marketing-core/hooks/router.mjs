@@ -42,6 +42,8 @@ export const RULES = [
   { skill: `${V}:ticket-triage`, why: 'soporte al cliente', re: /\b(ticket|reclamo de cliente|escalar (un )?(caso|cliente)|soporte al cliente)\b/ },
   { skill: `${V}:crm-hygiene-check`, why: 'CRM y pipeline', re: /\b(crm|pipeline de ventas|higiene del crm)\b/ },
   { skill: `marketing-intel:viral-finder`, why: 'buscar contenido viral', re: /\b(contenido viral|videos? virales?|viral(es)? del nicho|buscar (videos|referencias)|que esta funcionando en (el )?(nicho|rubro))\b/ },
+  { skill: `marketing-intel:own-performance`, why: 'medir piezas propias', re: /\b(metricas (de|del) (mi|nuestro|su|la) (cuenta|panel)|que (reel|video|pieza|carrusel)s? (rindio|funciono|anduvo) mejor|rendimiento de (mis|nuestras|sus) (piezas|reels|videos|publicaciones)|medir (mis|nuestras|sus) (piezas|reels|videos))\b/ },
+  { skill: `marketing-intel:sales-attribution`, why: 'atribuir ventas a piezas', re: /\b(atribuci(on|r)|de que (pieza|reel|video|publicacion) (vino|salio)|que (pieza|reel|video)s? (genera|generan|trae|traen) (ventas|consultas|mensajes|leads)|embudo (social|de ventas)|origen de (los |las )?(leads|consultas|conversaciones))\b/ },
   { skill: `marketing-intel:virality-score`, why: 'puntuar viralidad', re: /\b(puntuacion de viralidad|rendimiento relativo|ranking de videos|que tan viral)\b/ },
   { skill: `marketing-intel:video-analysis`, why: 'analizar un video', re: /\b(analizar (el |este )?video|por que funciono (este|ese) video|desarmar (el |este )?video)\b/ },
   { skill: `marketing-intel:competitor-radar`, why: 'radar de competidores', re: /\b(radar de competidores|publicaciones de (la )?competencia|patrones de (la )?competencia)\b/ },

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/attribution-lead",
+  "title": "Conversación de venta y su origen",
+  "description": "Una conversación por código opaco. Sin nombre, correo ni teléfono. El origen se rotula por cómo se supo.",
+  "type": "object",
+  "required": [
+    "leadRef",
+    "platform",
+    "channel",
+    "origin",
+    "firstContactAt"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "leadRef": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{2,40}$"
+    },
+    "platform": {
+      "enum": [
+        "instagram",
+        "tiktok",
+        "whatsapp",
+        "otro"
+      ]
+    },
+    "channel": {
+      "enum": [
+        "dm",
+        "comentario",
+        "whatsapp",
+        "formulario",
+        "enlace"
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "postId",
+        "via"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "postId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(instagram|tiktok):[\\w.-]{2,80}$"
+        },
+        "via": {
+          "enum": [
+            "codigo",
+            "utm",
+            "pregunta",
+            "inferido",
+            "sin_origen"
+          ]
+        }
+      }
+    },
+    "firstContactAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "firstResponseAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "qualifiedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "offerAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "wonAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lostAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lostReason": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    }
+  }
+}

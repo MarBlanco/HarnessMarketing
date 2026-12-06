@@ -1,7 +1,7 @@
 {
   "name": "marketing-intel",
   "version": "0.1.0",
-  "description": "Inteligencia de marketing: busca contenido viral por nicho, lo puntúa con datos reales y estimados separados, lo analiza, lleva una biblioteca por cliente y lo convierte en oportunidades originales con aprobación humana.",
+  "description": "Inteligencia de marketing: busca contenido viral por nicho, lo puntúa con datos reales y estimados separados, lo analiza, lleva una biblioteca por cliente y lo convierte en oportunidades originales con aprobación humana. Mide las piezas propias de Instagram y TikTok frente a la propia cuenta y atribuye conversaciones y ventas a la pieza que las originó.",
   "author": {
     "name": "Martin Blanco"
   },

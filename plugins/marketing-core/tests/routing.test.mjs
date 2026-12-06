@@ -62,6 +62,16 @@ test('router: la venta por redes de punta a punta enruta a social-sales-flow', (
   assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'social-sales-flow'));
 });
 
+test('router: medición propia y atribución enrutan a sus skills de marketing-intel', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Quiero ver qué reel rindió mejor este mes', 'own-performance'));
+  assert.ok(has('Cargo las métricas de mi cuenta de TikTok', 'own-performance'));
+  assert.ok(has('¿De qué pieza vino esta venta?', 'sales-attribution'));
+  assert.ok(has('Armame el embudo de ventas social del mes', 'sales-attribution'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'own-performance'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'sales-attribution'));
+});
+
 test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
   for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
     assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);

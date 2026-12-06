@@ -5,7 +5,7 @@ description: Buscar contenido que rindió de forma excepcional en un nicho - por
 
 # Viral finder
 
-Encuentra candidatos. No decide qué es viral: eso lo calcula `virality-score` con datos rotulados.
+Encuentra candidatos. No decide qué es viral: eso lo calcula `virality-score` con datos rotulados. Para medir las piezas de la propia cuenta de Instagram o TikTok del cliente usá `own-performance`.
 
 ## Antes de empezar
 

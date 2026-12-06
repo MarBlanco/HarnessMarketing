@@ -109,3 +109,12 @@
 - **Consecuencia conocida:** `marketing-web` (`web-qa`, `qa-explore`) cita el catálogo de gates y el agente `qa-verifier` de `harness-core`. Sin ese harness instalado, esas dos skills no tienen el catálogo. No se corrigió: están incorporadas sin modificar.
 - **Referencias de plataforma:** nuevas para Threads, X, LinkedIn, Pinterest y Reddit en `post-writer/references/`, leídas el 2026-12-06 en documentación oficial por un agente lector. Reddit no se pudo leer (403 y bloqueo del proxy). X (políticas de automatización y manipulación), Pinterest (página de la API) y el largo del texto de LinkedIn no figuran. `post-writer` pasa a cubrir esas plataformas con sus contratos.
 - **Guía de inicio:** `docs/INICIO.md`. README suma estado y lista de plugins opcionales.
+
+## ADR-013 — Medición de la cuenta propia y atribución de ventas (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma `own-performance` (puntuación de cada pieza propia de Instagram o TikTok frente a la mediana de la misma cuenta, plataforma y formato) y `sales-attribution` (embudo de conversaciones y ventas por pieza de origen), con los comandos `/marketing-intel:medir` y `/marketing-intel:atribucion` y los subcomandos `own-import`, `own-rank`, `own-summary`, `leads-import` y `funnel`.
+- **Motivo:** Instagram y TikTok no tienen vía oficial para leer cuentas ajenas; lo medible con honestidad son las piezas propias del cliente, con los datos de su panel. Y la viralidad sin ventas no responde a la pregunta comercial.
+- **Entrada manual:** el cliente copia los valores del panel a una plantilla CSV propia. No se verificó ningún formato de exportación de Meta ni de TikTok. Una celda vacía es «no disponible»; nada se estima.
+- **Fórmula `own-v1`:** cinco componentes (alcance 35, retención 20, interacción profunda 25, audiencia nueva 10, conversión 10) con escalas logarítmicas. Pesos, escalas y umbrales son hipótesis sin calibrar; la confianza baja con datos faltantes, pocas piezas comparables o piezas de menos de 3 días. «Excepcional» exige puntuación y confianza altas.
+- **Atribución:** una fila por conversación con código opaco, sin nombre, correo ni teléfono (se rechazan en el texto libre). El origen se rotula como confirmado (código o UTM), declarado (pregunta) o inferido; un origen desconocido queda `sin_origen`. No se suman monedas distintas. Los datos van a `tenants/<id>/intel/own/` y `tenants/<id>/leads/` (fuera de git).
+- **Sin cambio:** el cierre y el cobro siguen siendo del motor del servicio (ADR-002); los datos de personas no entran al registro (ADR-010).
