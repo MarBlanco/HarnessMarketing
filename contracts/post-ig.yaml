@@ -1,0 +1,36 @@
+format: post-ig
+version: 1
+platform: instagram
+risk_tier: medium
+description: >
+  Publicación de feed de Instagram (imagen única o carrusel): idea central, texto, llamada a la acción y brief visual.
+required_inputs:
+  - brand.json del cliente activo
+  - objetivo de la pieza (descubrimiento, tráfico, comunidad, venta)
+  - producto, tema o mensaje central
+  - activos disponibles (fotos, videos) o brief visual a pedir
+structure:
+  - gancho (primera línea que se ve sin expandir)
+  - cuerpo con una sola idea
+  - llamada a la acción única
+  - hashtags según la referencia verificada de la plataforma
+  - brief visual (qué se ve, formato, texto en pantalla)
+  - texto alternativo
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - afirmaciones de salud, seguridad o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+  - menciones a personas, menores o terceros
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

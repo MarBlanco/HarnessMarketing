@@ -1,0 +1,37 @@
+format: whatsapp-msg
+version: 1
+platform: whatsapp
+risk_tier: high
+description: >
+  Mensaje de WhatsApp Business: plantilla iniciada por la empresa o respuesta dentro de la ventana de atención.
+required_inputs:
+  - brand.json del cliente activo
+  - tipo de mensaje (plantilla, respuesta a consulta, seguimiento)
+  - prueba de consentimiento (opt-in) del destinatario y su origen
+  - ventana de atención vigente o plantilla aprobada por la plataforma
+  - dato del cliente para cualquier precio, stock o plazo
+structure:
+  - saludo breve con el nombre de la marca
+  - cuerpo con una sola acción esperada
+  - variables de la plantilla identificadas
+  - opción visible de baja o de hablar con una persona
+  - cierre sin presión
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - cualquier mensaje a una lista o difusión
+  - mensajes sin consentimiento verificable
+  - cotizaciones, precios, stock o plazos
+  - reclamos, devoluciones o datos personales
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

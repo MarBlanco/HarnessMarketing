@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { RULES, route } from '../hooks/router.mjs';
+import { evaluate as isolation, tenantOf } from '../hooks/tenant-isolation.mjs';
+import { scrub, startNotice } from '../hooks/continuity.mjs';
+
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+test('router: toda skill sugerida existe en algún plugin', () => {
+  for (const r of RULES) {
+    const [plugin, skill] = r.skill.split(':');
+    assert.ok(existsSync(join(repo, 'plugins', plugin, 'skills', skill, 'SKILL.md')), r.skill);
+  }
+});
+
+test('router: cada plataforma prioritaria enruta a su skill; máximo 3 sugerencias', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Armá un reel para Instagram', 'instagram-growth'));
+  assert.ok(has('Guion para TikTok de 30 segundos', 'tiktok-script'));
+  assert.ok(has('Título y miniatura para YouTube', 'youtube-publishing-and-metadata'));
+  assert.ok(has('Post para la página de Facebook', 'facebook-strategy'));
+  assert.ok(has('Plantilla de WhatsApp para recordatorio', 'whatsapp-messages'));
+  assert.ok(has('Cómo respondo a una objeción: es caro', 'handle-objection'));
+  assert.equal(route('hola, ¿cómo estás?').length, 0);
+  assert.ok(route('instagram tiktok youtube facebook whatsapp hashtags').length <= 3);
+});
+
+test('tenant-isolation: no escribe en datos de otro cliente; ejemplos y esquema son comunes', () => {
+  const w = (p) => ({ tool_name: 'Write', tool_input: { file_path: p } });
+  assert.equal(tenantOf('C:\\x\\tenants\\empresa-logistica\\brand.json'), 'empresa-logistica');
+  assert.equal(isolation(w('tenants/empresa-logistica/brand.json'), 'tienda-regalos')?.[0], 'deny');
+  assert.equal(isolation(w('tenants/tienda-regalos/brand.json'), 'tienda-regalos'), null);
+  assert.equal(isolation(w('tenants/examples/empresa-logistica.json'), 'tienda-regalos'), null);
+  assert.equal(isolation(w('tenants/_schema/brand.schema.json'), 'tienda-regalos'), null);
+  assert.equal(isolation(w('tenants/empresa-logistica/brand.json'), undefined), null);
+  assert.equal(isolation({ tool_name: 'Read', tool_input: { file_path: 'tenants/empresa-logistica/brand.json' } }, 'tienda-regalos'), null);
+  assert.equal(isolation(w('tenants/empresa-logistica/brand.json'), '../x'), null);
+});
+
+test('continuidad: oculta credenciales en el pedido guardado', () => {
+  assert.ok(!scrub('usá el token sk-abcdef123456789 para publicar').includes('sk-abcdef'));
+  assert.equal(typeof startNotice, 'function');
+});

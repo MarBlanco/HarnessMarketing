@@ -1,0 +1,15 @@
+{
+  "name": "marketing-core",
+  "version": "0.1.0",
+  "description": "Núcleo del Marketing-Harness: método de trabajo, agentes de revisión de solo lectura, gates de calidad y hooks de protección.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "harness",
+    "gates",
+    "community-manager"
+  ],
+  "license": "Apache-2.0"
+}

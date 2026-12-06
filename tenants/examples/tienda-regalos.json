@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "tienda-regalos",
+  "displayName": "Tienda de Regalos (ejemplo)",
+  "example": true,
+  "status": "borrador",
+  "locale": {
+    "language": "es",
+    "region": "AR",
+    "voseo": true
+  },
+  "market": {
+    "countries": [
+      "AR"
+    ],
+    "currency": "ARS",
+    "regulatoryNotes": [
+      "Publicidad y promociones",
+      "Datos personales y mensajes comerciales",
+      "Reglas de cada plataforma"
+    ]
+  },
+  "description": "Plataforma de descubrimiento de regalos para consumidores finales (B2C minorista). Datos de ejemplo: validar con el cliente.",
+  "voice": {
+    "tone": [
+      "cercano",
+      "inspirador"
+    ],
+    "dos": [
+      "Ayudar a elegir un regalo según la persona y la ocasión",
+      "Dar una sola idea clara por pieza"
+    ],
+    "donts": [
+      "Prometer plazos o precios sin confirmarlos",
+      "Inventar reseñas o testimonios"
+    ],
+    "bannedWords": [],
+    "signaturePhrases": []
+  },
+  "audience": {
+    "segments": [
+      {
+        "name": "Quien busca un regalo",
+        "description": "Persona que necesita elegir un regalo para una ocasión y no sabe qué dar",
+        "channels": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "whatsapp"
+        ]
+      }
+    ]
+  },
+  "channels": [
+    {
+      "platform": "instagram",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "descubrimiento",
+        "tráfico al sitio"
+      ],
+      "cadencePerWeek": 4
+    },
+    {
+      "platform": "facebook",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "comunidad"
+      ],
+      "cadencePerWeek": 3
+    },
+    {
+      "platform": "tiktok",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "descubrimiento"
+      ],
+      "cadencePerWeek": 3
+    },
+    {
+      "platform": "youtube",
+      "handle": null,
+      "enabled": false,
+      "goals": [],
+      "cadencePerWeek": 0
+    },
+    {
+      "platform": "whatsapp",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "atención",
+        "consultas de compra"
+      ],
+      "cadencePerWeek": 0
+    }
+  ],
+  "limits": {
+    "neverMention": [
+      "Precios, stock o plazos de entrega sin confirmación del cliente"
+    ],
+    "requiresHumanReview": [
+      "Promociones y descuentos",
+      "Reclamos y quejas"
+    ],
+    "escalationContact": null
+  },
+  "approval": {
+    "required": true,
+    "approvers": []
+  }
+}

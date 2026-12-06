@@ -1,0 +1,50 @@
+# Decisiones (ADR)
+
+## ADR-001 — Licencias estrictas y procedencia
+
+- **Contexto:** el harness es de código abierto y de uso general, y puede sostener servicios comerciales de terceros. Todo lo que contenga debe poder usarse y venderse.
+- **Decisión:** solo se incorpora contenido con licencia MIT, Apache-2.0, BSD o ISC, con aviso conservado en `THIRD_PARTY.md` y commit fijado en `harness.lock.json`. Se excluyen ELv2, GPL/AGPL, CC-NC y repositorios sin licencia. Las skills se escriben de cero en español; de los repositorios existentes se toman patrones (estructura, ideas de control), no texto.
+- **Consecuencias:** más trabajo de redacción, pero el resultado es 100 % propio y se puede vender. Los repositorios estudiados (social-media-skills, everything-claude-marketing, marketing-skill, kai-cmo-harness) son referencia de ideas. De kai-cmo-harness solo se podría tomar lo MIT, y se evita por su relicenciamiento reciente.
+- **Pendiente:** elegir la licencia propia del harness. Hasta entonces, todos los derechos reservados.
+- **Enmienda (ADR-006):** se permite incorporar texto textual MIT, Apache-2.0, BSD o ISC, sin modificarlo, con su LICENSE junto a los archivos, commit fijado y hash por archivo. Sigue prohibido ELv2, GPL/AGPL, CC-NC y repositorios sin licencia.
+
+## ADR-002 — El harness no es el motor del servicio
+
+- **Contexto:** un harness de Claude Code sirve para diseñar, probar y evaluar; el servicio en internet necesitará su propio motor (API de modelos, cola de aprobación, conexión a redes).
+- **Decisión:** este repositorio produce contratos, esquemas, gates, evals y skills. el motor de cualquier servicio los consume; no se reescriben allí.
+- **Consecuencias:** los esquemas (`tenants/_schema`, `contracts/`) se mantienen en formatos neutros (JSON y YAML) que cualquier motor pueda leer.
+
+## ADR-003 — Datos por cliente
+
+- **Decisión:** ninguna skill fija una marca. Cada cliente se describe en `tenants/<id>/brand.json` (marca, voz, público, mercado, idioma y voseo, canales, límites, reglas de cumplimiento). Los perfiles de `tenants/examples/` son ficticios y generales (rubros, países e idiomas distintos).
+- **Consecuencias:** el mismo harness sirve a cualquier persona que contrate el servicio; el perfil activo lo carga el hook de inicio de sesión.
+
+## ADR-004 — Aprobación humana preventiva
+
+- **Decisión:** publicar, enviar mensajes y gastar requieren confirmación explícita, aplicada por un hook de PreToolUse (preventivo), no solo por instrucciones.
+- **Límite conocido:** el hook cubre herramientas y comandos que reconoce; no sustituye los permisos de las cuentas conectadas. Las credenciales de redes nunca viven en el harness.
+
+## ADR-005 — Datos de plataformas
+
+- **Decisión:** límites, formatos y políticas de Instagram, Facebook, TikTok, YouTube y WhatsApp se toman solo de documentación oficial, con URL y fecha de consulta, y se marcan «verificar cada trimestre». Lo no confirmado se declara como no confirmado.
+- **Primera verificación (2026-12-05):** parcial. Quedan registrados solo los datos leídos en la página oficial; las contradicciones entre páginas de Meta (límite diario de Instagram 50 o 100; ventana de programación de Facebook 30 o 75 días) se anotan sin elegir. Las páginas largas se leyeron textualmente solo en parte. Lo no leído figura como «pendiente», «no encontrado» o «no se pudo leer» en cada `references/`.
+- **Segunda verificación (2026-12-05):** se completaron YouTube (contenido de marca, contenido alterado, Shorts, costo de `videos.insert` = 1), WhatsApp (componentes, rechazos, límites de envío) y TikTok (música y normas de IA, en parte). Siguen abiertos: contradicciones de Meta confirmadas (Instagram 50/100; Facebook 30/75 días, se usa el valor más estricto), video de feed de Instagram sin especificaciones en la página, políticas de contenido de marca de Meta y TikTok (páginas vacías o 404), reglas de promociones de Instagram, calidad del número de WhatsApp y política de WhatsApp en inglés.
+
+## ADR-006 — Alcance exclusivo de redes sociales y sumar en vez de reescribir
+
+- **Contexto:** el harness queda dedicado a vender, publicar y gestionar comunidad en redes sociales. Ya existen muchas skills y agentes con licencia permisiva, incluidos los oficiales de Anthropic.
+- **Decisión:** se suma lo que sirve, sin modificarlo, en plugins aparte (`marketing-social-craft`, `marketing-sales`). Las skills propias de `marketing-social` quedan como capa de orquestación (perfil del cliente, contratos, gates, aprobación humana) y apuntan a las skills de oficio. Todo lo incorporado lleva LICENSE, commit fijado y hash por archivo en `third-party.manifest.json`, y lo verifica `scripts/check-consistency.mjs`.
+- **No se incorpora:** archivos `.mcp.json` de terceros (instalarían conectores), SEO web general, CRM, reuniones ni pronóstico de ventas.
+- **Datos de Meta:** un motor de servicio puede operar con Meta en vivo y probar los valores reales; los huecos de documentación de Meta quedan «no verificado aquí».
+
+## ADR-007 — Licencia propia, candidatos del catálogo y M4
+
+- **Licencia del harness:** Apache-2.0 (igual que el harness de SaaS del autor), porque el repositorio será de código abierto y Apache-2.0 da concesión de patentes, exige conservar avisos y es compatible con todo lo incorporado (MIT y Apache-2.0). Archivos `LICENSE` y `NOTICE` en la raíz; el campo `license` de cada `plugin.json` refleja el contenido del plugin.
+- **Candidatos evaluados (2026-12-05, leyendo LICENSE y README):**
+  - Marketing Psychology (MIT, licencia del propio plugin): **incorporado** (5 skills de solo Markdown, sin código).
+  - Humanize Kit (MIT): **no incorporado.** Trae instalador, scraper, perfil de voz global en el directorio del usuario y una función de registro de correo; choca con el perfil de voz por cliente. Se tomó la idea (puntuar señales por niveles y escalar cuánto reescribir) en una skill propia: `authenticity-review`.
+  - Slop Stopper (MIT con Commons Clause): **no incorporable**, la cláusula restringe vender un servicio derivado. Se tomó la idea (revisor que no vio cómo se escribió y pide los datos que faltan) en `authenticity-review` y `content-pipeline`, sin copiar texto.
+  - Posty (AGPL-3.0): **excluido** por licencia. Es además un conector a un servicio alojado con cuenta de pago.
+  - Adspirer (MIT), vidIQ (Apache-2.0), Creative Claw (Apache-2.0): **no incorporados.** Son conectores a servicios alojados que requieren cuenta y envían datos a terceros; las skills solo funcionan con ese servicio. Gastar en anuncios queda fuera de alcance. Pueden usarse como conectores aparte, siempre bajo `guard-publish`.
+- **M4:** sigue sin autocertificarse. Se agregó `content-review/references/compliance.md` (fuentes oficiales leídas: FTC y Ley 24.240 de Argentina; lo no leído, marcado) y `docs/COMPLIANCE.md` con lo que el harness hace y no hace y qué revisar antes de ofrecer un servicio a terceros. La revisión legal calificada por país queda como paso obligatorio de quien opere el servicio, no como algo que el harness pueda dar.
+- **Flujo de contenido:** `content-pipeline` adapta el flujo de `harness-work` y `harness-review` (código) a piezas de contenido. Las skills de código se conservan sin modificar y no se usan para contenido.

@@ -1,0 +1,18 @@
+{
+  "name": "marketing-social",
+  "version": "0.1.0",
+  "description": "Skills de community manager para Instagram, Facebook, TikTok, YouTube y WhatsApp: marca, estrategia, calendario, redacción, guiones, respuestas, revisión y reportes.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "community-manager",
+    "instagram",
+    "facebook",
+    "tiktok",
+    "youtube",
+    "whatsapp"
+  ],
+  "license": "Apache-2.0"
+}

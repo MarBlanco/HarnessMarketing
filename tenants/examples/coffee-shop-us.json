@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "coffee-shop-us",
+  "displayName": "Neighborhood Coffee Shop (example)",
+  "example": true,
+  "status": "borrador",
+  "locale": {
+    "language": "en",
+    "region": "US",
+    "voseo": false
+  },
+  "market": {
+    "countries": [
+      "US"
+    ],
+    "currency": "USD",
+    "regulatoryNotes": [
+      "Advertising and endorsements (FTC)",
+      "Promotions and contests",
+      "Platform rules"
+    ]
+  },
+  "description": "Local coffee shop with one location and a loyal neighborhood audience. Example data: validate with the owner.",
+  "voice": {
+    "tone": [
+      "warm",
+      "friendly"
+    ],
+    "dos": [
+      "Show the product and the people behind it",
+      "One clear idea per post"
+    ],
+    "donts": [
+      "Promise prices or hours without confirming them",
+      "Invent reviews or testimonials"
+    ],
+    "bannedWords": [],
+    "signaturePhrases": []
+  },
+  "audience": {
+    "segments": [
+      {
+        "name": "Neighbors",
+        "description": "People who live or work near the shop",
+        "channels": [
+          "instagram",
+          "facebook",
+          "tiktok"
+        ]
+      }
+    ]
+  },
+  "channels": [
+    {
+      "platform": "instagram",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "awareness",
+        "foot traffic"
+      ],
+      "cadencePerWeek": 4
+    },
+    {
+      "platform": "facebook",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "community"
+      ],
+      "cadencePerWeek": 2
+    },
+    {
+      "platform": "tiktok",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "awareness"
+      ],
+      "cadencePerWeek": 2
+    },
+    {
+      "platform": "youtube",
+      "handle": null,
+      "enabled": false,
+      "goals": [],
+      "cadencePerWeek": 0
+    },
+    {
+      "platform": "whatsapp",
+      "handle": null,
+      "enabled": false,
+      "goals": [],
+      "cadencePerWeek": 0
+    }
+  ],
+  "limits": {
+    "neverMention": [
+      "Prices, hours or stock without owner confirmation"
+    ],
+    "requiresHumanReview": [
+      "Promotions and giveaways",
+      "Complaints"
+    ],
+    "escalationContact": null
+  },
+  "approval": {
+    "required": true,
+    "approvers": []
+  }
+}

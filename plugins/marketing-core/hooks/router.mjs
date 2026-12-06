@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+// marketing-core · UserPromptSubmit: sugiere skills de redes sociales según el pedido (adaptado del enrutador del
+// harness de SaaS, código propio). Determinista, sin modelo. No fuerza nada: el modelo decide si aplica.
+import { readStdinJson } from './lib.mjs';
+
+const C = 'marketing-social-craft';
+const S = 'marketing-social';
+const V = 'marketing-sales';
+const R = 'marketing-research';
+
+export const RULES = [
+  { skill: `${S}:brand-onboarding`, why: 'perfil del cliente', re: /\b(nuevo cliente|alta de cliente|perfil de marca|onboarding de marca|brand\.json)\b/ },
+  { skill: `${S}:content-calendar`, why: 'calendario de contenido', re: /\b(calendario (de contenido|editorial)|grilla de contenido|plan semanal de posts)\b/ },
+  { skill: `${C}:instagram-growth`, why: 'Instagram', re: /\b(instagram|reels?|stories|historias de ig)\b/ },
+  { skill: `${C}:tiktok-script`, why: 'TikTok', re: /\b(tiktok|tik tok)\b/ },
+  { skill: `${C}:youtube-publishing-and-metadata`, why: 'YouTube', re: /\b(youtube|shorts|miniatura|thumbnail)\b/ },
+  { skill: `${C}:facebook-strategy`, why: 'Facebook', re: /\b(facebook|fan ?page|pagina de facebook)\b/ },
+  { skill: `${S}:whatsapp-messages`, why: 'WhatsApp', re: /\b(whatsapp|plantilla de whatsapp|mensaje masivo)\b/ },
+  { skill: `${C}:hook-writer`, why: 'ganchos', re: /\b(gancho|ganchos|hook|hooks|primeros segundos)\b/ },
+  { skill: `${C}:hashtag-strategy`, why: 'hashtags', re: /\b(hashtags?|etiquetas de busqueda)\b/ },
+  { skill: `${C}:carousel-writer`, why: 'carruseles', re: /\b(carrusel(es)?|carousel)\b/ },
+  { skill: `${C}:crisis-and-moderation`, why: 'crisis y moderación', re: /\b(crisis|comentario(s)? (ofensivo|negativo|toxico)|queja publica|troll|moderacion)\b/ },
+  { skill: `${S}:community-replies`, why: 'respuestas a la comunidad', re: /\b(responder (comentarios|mensajes)|respuestas? a (comentarios|clientes|dm)|bandeja de (entrada|mensajes))\b/ },
+  { skill: `${C}:social-selling-and-dm`, why: 'venta por mensaje directo', re: /\b(vender por (dm|mensaje)|social selling|venta social|prospectar|mensaje directo de venta)\b/ },
+  { skill: `${V}:handle-objection`, why: 'objeciones de venta', re: /\b(objecion(es)?|me dicen que es caro|no me convence)\b/ },
+  { skill: `${V}:draft-outreach`, why: 'primer contacto de venta', re: /\b(primer contacto|outreach|mensaje frio|seguimiento de venta)\b/ },
+  { skill: `${V}:lead-triage`, why: 'calificar leads', re: /\b(calificar leads?|puntuar leads?|leads? entrantes)\b/ },
+  { skill: `${C}:lead-magnets-and-funnels`, why: 'embudos y captación', re: /\b(embudo|funnel|lead magnet|captacion de leads|captar clientes)\b/ },
+  { skill: `${C}:ugc-and-influencer`, why: 'UGC e influencers', re: /\b(ugc|influencers?|creadores de contenido|colaboracion paga)\b/ },
+  { skill: `${C}:analytics-and-reporting`, why: 'métricas', re: /\b(metricas|reporte (mensual|semanal)|alcance|engagement|rendimiento de (posts|contenido))\b/ },
+  { skill: `${C}:experimentation-and-ab-testing`, why: 'pruebas A/B', re: /\b(prueba a\/b|a\/b test|test a\/b|experimento de contenido)\b/ },
+  { skill: `${C}:competitor-analysis`, why: 'competencia', re: /\b(competencia|competidores|que hace la competencia|benchmark de redes)\b/ },
+  { skill: `${R}:market-research`, why: 'investigación de mercado', re: /\b(investigacion de mercado|demanda|tendencias de mercado|publico objetivo)\b/ },
+  { skill: `${V}:campaign-plan`, why: 'plan de campaña', re: /\b(campana|lanzamiento de producto|plan de campana)\b/ },
+  { skill: `${S}:content-pipeline`, why: 'flujo completo de una pieza', re: /(preparar (la )?pieza|dejar lista (la )?pieza|de principio a fin|flujo completo de (la )?pieza|pieza lista para aprobar)/ },
+  { skill: `${S}:authenticity-review`, why: 'tono genérico o de plantilla', re: /(suena a ia|suena a robot|suena generic[oa]|texto generic[oa]|humanizar|sin alma)/ },
+  { skill: `marketing-sales:dark-pattern-check`, why: 'contadores, urgencia y precios', re: /(ultimas unidades|cuenta regresiva|contador|solo por hoy|oferta por tiempo limitado|escasez)/ },
+  { skill: `${S}:content-review`, why: 'revisión antes de publicar', re: /\b(revisar (el )?(post|contenido|pieza)|antes de publicar|aprobar (el )?(post|contenido))\b/ },
+];
+
+const normalize = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+
+export function route(prompt) {
+  const text = normalize(prompt);
+  return RULES.filter((r) => r.re.test(text)).slice(0, 3);
+}
+
+async function main() {
+  try {
+    const input = await readStdinJson();
+    const hits = route(input.prompt);
+    if (hits.length) {
+      const list = hits.map((h) => `${h.skill} (${h.why})`).join('; ');
+      process.stdout.write(`[marketing] Capacidades relevantes para este pedido: ${list}. Si vas a escribir, planificar o revisar contenido en esa área, invocalas con la herramienta Skill; si el pedido no lo requiere, ignorá esta sugerencia. Nada se publica ni se envía sin aprobación humana.\n`);
+    }
+  } catch (err) {
+    process.stderr.write(`marketing router: ${err.message}\n`);
+  }
+}
+
+if (process.argv[1]?.endsWith('router.mjs')) await main();

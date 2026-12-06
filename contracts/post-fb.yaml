@@ -1,0 +1,34 @@
+format: post-fb
+version: 1
+platform: facebook
+risk_tier: medium
+description: >
+  Publicación de página o grupo de Facebook: texto, enlace opcional, llamada a la acción y brief visual.
+required_inputs:
+  - brand.json del cliente activo
+  - objetivo de la pieza
+  - mensaje central y enlace de destino si corresponde
+structure:
+  - apertura clara
+  - cuerpo breve con una sola idea
+  - llamada a la acción única
+  - enlace de destino verificado (si hay)
+  - brief visual
+  - texto alternativo
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - sorteos o concursos (requieren bases y revisión)
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

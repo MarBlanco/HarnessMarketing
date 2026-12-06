@@ -1,0 +1,14 @@
+{
+  "name": "marketing-research",
+  "version": "0.1.0",
+  "description": "Investigación de mercado y competencia con evidencia: market-research, web-research, product-brainstorming, estadística y validación de datos, transcripción de YouTube. Del harness propio.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "redes-sociales",
+    "research"
+  ],
+  "license": "Apache-2.0"
+}

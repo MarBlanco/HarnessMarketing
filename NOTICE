@@ -1,0 +1,9 @@
+Marketing-Harness
+Copyright 2026 Martin Blanco
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Este repositorio incorpora, sin modificar, material de terceros bajo sus licencias
+originales (MIT / Apache-2.0). Fuentes, commits, licencias y hash de cada archivo:
+THIRD_PARTY.md y third-party.manifest.json. Cada plugin conserva el texto de esas
+licencias en su LICENSE o en su carpeta licenses/.

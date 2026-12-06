@@ -1,0 +1,63 @@
+# Marketing-Harness
+
+Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes sociales: **vender, publicar y gestionar comunidad** en Instagram, Facebook, TikTok, YouTube y WhatsApp. Reúne skills, agentes y hooks propios y de terceros con licencia permisiva, todo con procedencia verificable.
+
+> **Aviso:** el harness prepara, revisa y deja listas las piezas. No publica ni envía nada sin aprobación humana y **no es asesoramiento legal** (ver [docs/COMPLIANCE.md](docs/COMPLIANCE.md)).
+
+## Qué trae
+
+| Plugin | Para qué | Contenido |
+|---|---|---|
+| `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, continuidad de sesión y sugerencia de skills; agentes de revisión de solo lectura; método de planificación |
+| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M6, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes |
+| `marketing-social-craft` | Oficio de redes | 106 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
+| `marketing-sales` | Ventas y persuasión honesta | Outreach, calificación de leads, objeciones, campañas, correos, voz de marca, revisión de patrones oscuros, precios y evidencia |
+| `marketing-research` | Investigación | Mercado, competencia, estadística y validación de datos |
+| `marketing-web` | Páginas y creatividades | Diseño, SEO, QA con navegador |
+
+## Cómo funciona
+
+1. Cada cliente es un archivo `tenants/<id>/brand.json` (marca, voz, público, idioma, canales, límites). Ninguna skill fija una marca. Los ejemplos de `tenants/examples/` son ficticios.
+2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana).
+3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
+4. El hook `guard-publish` pide confirmación antes de publicar, enviar o gastar, y bloquea archivos de secretos.
+
+## Instalar
+
+Requiere Claude Code y Node 22 o superior.
+
+```powershell
+claude plugin marketplace add <ruta-o-url-de-este-repositorio>
+claude plugin install marketing-core@marketing-harness
+claude plugin install marketing-social@marketing-harness
+claude plugin install marketing-social-craft@marketing-harness
+claude plugin install marketing-sales@marketing-harness
+```
+
+Si ya tenés instalada otra copia de las mismas skills de redes sociales, desactivala para no cargarlas dos veces.
+
+Elegí el cliente activo con la variable `MARKETING_TENANT=<id>`.
+
+## Verificar
+
+```powershell
+node scripts/check-skills.mjs
+node scripts/check-consistency.mjs
+node --test "plugins/*/tests/*.test.mjs"
+```
+
+`check-consistency` comprueba el hash de cada archivo de terceros contra `third-party.manifest.json`, que las licencias sean permitidas y que no se haya modificado nada incorporado.
+
+## Licencias y procedencia
+
+- Código y skills propias: Apache-2.0 (ver [LICENSE](LICENSE) y [NOTICE](NOTICE)).
+- Material de terceros (MIT o Apache-2.0), incorporado sin modificar y con commit fijado: [THIRD_PARTY.md](THIRD_PARTY.md).
+- Se excluye todo lo que sea GPL, AGPL, ELv2, CC-NC o sin licencia. Decisiones: [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Datos de plataformas
+
+Límites, formatos y políticas de cada red están en las `references/` de cada skill, con URL, fecha de lectura y la etiqueta «verificar cada trimestre». Lo que no se pudo leer está marcado como tal. Meta puede tener huecos: verificá contra la documentación oficial antes de depender de un valor.
+
+## Contribuir
+
+Para sumar material de terceros: solo MIT, Apache-2.0, BSD o ISC; copiarlo sin modificar con `scripts/vendor.mjs`, registrar su commit y su licencia, y correr las tres comprobaciones de arriba. Para skills propias: en español, con descripción de enrutamiento, referencias y casos en `evals/cases.json`. Nada de datos de clientes reales ni credenciales.

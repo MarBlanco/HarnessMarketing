@@ -1,0 +1,16 @@
+# Secretos y credenciales de redes: nunca se versionan
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client_secret*.json
+*credentials*.json
+tokens*.json
+
+# Perfiles reales de clientes y evidencias de trabajo
+tenants/*
+!tenants/_schema/
+!tenants/examples/
+.marketing/
+node_modules/

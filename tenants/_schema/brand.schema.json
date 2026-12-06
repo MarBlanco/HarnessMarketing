@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "marketing-harness/brand.schema.json",
+  "title": "Perfil de marca de un cliente",
+  "type": "object",
+  "required": ["schemaVersion", "id", "displayName", "locale", "market", "voice", "audience", "channels", "limits", "approval"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "displayName": { "type": "string", "minLength": 1 },
+    "example": { "type": "boolean", "description": "true si son datos de ejemplo, no de un cliente real" },
+    "status": { "enum": ["borrador", "validado-por-cliente"] },
+    "locale": {
+      "type": "object",
+      "required": ["language", "region", "voseo"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "type": "string", "pattern": "^[a-z]{2}$" },
+        "region": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "voseo": { "type": "boolean" }
+      }
+    },
+    "market": {
+      "type": "object",
+      "required": ["countries", "currency"],
+      "additionalProperties": false,
+      "properties": {
+        "countries": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" }, "minItems": 1 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "regulatoryNotes": { "type": "array", "items": { "type": "string" }, "description": "Áreas a revisar con un profesional; no son asesoramiento legal" }
+      }
+    },
+    "description": { "type": "string" },
+    "voice": {
+      "type": "object",
+      "required": ["tone", "dos", "donts"],
+      "additionalProperties": false,
+      "properties": {
+        "tone": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "dos": { "type": "array", "items": { "type": "string" } },
+        "donts": { "type": "array", "items": { "type": "string" } },
+        "bannedWords": { "type": "array", "items": { "type": "string" } },
+        "signaturePhrases": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "required": ["segments"],
+      "additionalProperties": false,
+      "properties": {
+        "segments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "description"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "channels": { "type": "array", "items": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp"] } }
+            }
+          }
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["platform", "enabled"],
+        "additionalProperties": false,
+        "properties": {
+          "platform": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp"] },
+          "handle": { "type": ["string", "null"] },
+          "enabled": { "type": "boolean" },
+          "goals": { "type": "array", "items": { "type": "string" } },
+          "cadencePerWeek": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": ["neverMention", "requiresHumanReview"],
+      "additionalProperties": false,
+      "properties": {
+        "neverMention": { "type": "array", "items": { "type": "string" } },
+        "requiresHumanReview": { "type": "array", "items": { "type": "string" }, "description": "Temas o tipos de pieza que siempre pasan por una persona" },
+        "escalationContact": { "type": ["string", "null"] }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["required"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "const": true, "description": "Siempre verdadero: nada se publica ni envía sin aprobación humana" },
+        "approvers": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

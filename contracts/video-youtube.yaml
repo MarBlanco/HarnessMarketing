@@ -1,0 +1,37 @@
+format: video-youtube
+version: 1
+platform: youtube
+risk_tier: high
+description: >
+  Metadatos y guion base de un video de YouTube: título, descripción, capítulos, etiquetas y miniatura.
+required_inputs:
+  - brand.json del cliente activo
+  - tema y promesa real del video
+  - guion o resumen del contenido del video
+  - palabras clave investigadas (con fuente) si se usan
+structure:
+  - título fiel al contenido (sin engaño)
+  - descripción con resumen, enlaces y llamada a la acción
+  - capítulos con marcas de tiempo reales
+  - etiquetas y categoría
+  - brief de miniatura sin afirmaciones que el video no cumpla
+  - declaración de contenido patrocinado o alterado si aplica
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - contenido patrocinado o con colaboración
+  - uso de música, imágenes o material de terceros
+  - contenido dirigido a menores
+  - afirmaciones de salud, finanzas o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

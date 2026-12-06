@@ -1,0 +1,14 @@
+{
+  "name": "marketing-sales",
+  "version": "0.1.0",
+  "description": "Ventas desde redes sociales y voz de marca: outreach, calificación de leads, objeciones, inteligencia competitiva, planes de campaña, contenido, secuencias de correo y voz de marca (Anthropic Apache-2.0 y Tribe AI MIT). Sin modificar.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "redes-sociales",
+    "sales"
+  ],
+  "license": "Apache-2.0 AND MIT"
+}

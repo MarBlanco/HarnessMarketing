@@ -1,0 +1,215 @@
+{
+  "$comment": "Inventario y procedencia de los componentes. Todo lo que no sea 'original' debe tener fuente, commit y licencia.",
+  "version": "0.1.0",
+  "plugins": {
+    "marketing-core": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "agent",
+          "name": "content-reviewer",
+          "origin": "original"
+        },
+        {
+          "type": "agent",
+          "name": "evidence-collector",
+          "origin": "original"
+        },
+        {
+          "type": "hook",
+          "name": "guard-publish",
+          "origin": "original (lib derivada del harness de SaaS, código propio)"
+        },
+        {
+          "type": "hook",
+          "name": "claims-lint",
+          "origin": "original"
+        },
+        {
+          "type": "hook",
+          "name": "session-start",
+          "origin": "original"
+        },
+        {
+          "type": "hook",
+          "name": "router",
+          "origin": "original (patrón del enrutador del harness de SaaS, reglas nuevas)"
+        },
+        {
+          "type": "hook",
+          "name": "tenant-isolation",
+          "origin": "original"
+        },
+        {
+          "type": "hook",
+          "name": "continuity",
+          "origin": "copiado del harness de SaaS (código propio) con cambios de ruta y mensajes"
+        },
+        {
+          "type": "note",
+          "name": "incorporado",
+          "origin": "skills y agentes del harness de SaaS: ver third-party.manifest.json"
+        }
+      ]
+    },
+    "marketing-social": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "skill",
+          "name": "brand-onboarding",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "content-strategy",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "content-calendar",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "post-writer",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "short-video-script",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "youtube-metadata",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "whatsapp-messages",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "community-replies",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "content-review",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "performance-report",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "content-pipeline",
+          "origin": "original (adapta el flujo de harness-work a contenido)"
+        },
+        {
+          "type": "skill",
+          "name": "authenticity-review",
+          "origin": "original (ideas de varios proyectos estudiados; sin texto copiado)"
+        }
+      ]
+    },
+    "marketing-social-craft": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "vendored",
+          "origin": "ver third-party.manifest.json"
+        }
+      ]
+    },
+    "marketing-sales": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "vendored",
+          "origin": "ver third-party.manifest.json"
+        }
+      ]
+    },
+    "marketing-research": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "vendored",
+          "origin": "ver third-party.manifest.json"
+        }
+      ]
+    },
+    "marketing-web": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "vendored",
+          "origin": "ver third-party.manifest.json"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "copied-from-own-harness": [
+      {
+        "file": "scripts/check-skills.mjs",
+        "from": "Claude Code Agentes-Skills/scripts/check-skills.mjs",
+        "license": "propio"
+      },
+      {
+        "file": "plugins/marketing-core/hooks/lib.mjs",
+        "from": "Claude Code Agentes-Skills/plugins/harness-core/hooks/lib.mjs (funciones isSecretPath y readStdinJson, reescritas)",
+        "license": "propio"
+      },
+      {
+        "file": "plugins/marketing-core/hooks/continuity.mjs",
+        "from": "Claude Code Agentes-Skills/plugins/harness-core/hooks/continuity.mjs (variable de entorno, carpeta de estado y prefijo de mensajes cambiados)",
+        "license": "propio"
+      }
+    ],
+    "third-party-vendored": [
+      {
+        "source": "third-party.manifest.json",
+        "license": "MIT / Apache-2.0",
+        "commit": "ver manifiesto (commit por fuente)"
+      }
+    ],
+    "pattern-references": [
+      {
+        "source": "social-media-skills/skills",
+        "license": "MIT",
+        "use": "patrones (marca y voz antes de escribir; evals por skill); sin texto copiado"
+      },
+      {
+        "source": "marcosmodly/marketing-skill",
+        "license": "MIT",
+        "use": "patrones (evals de honestidad y de disparo; --dry-run/--confirmed); sin texto copiado"
+      },
+      {
+        "source": "cgallic/kai-cmo-harness (solo subárbol MIT)",
+        "license": "MIT parcial; resto ELv2",
+        "use": "ideas (contratos por formato, finalización con evidencia); sin texto ni código copiado"
+      },
+      {
+        "source": "brainbytes-dev/everything-claude-marketing",
+        "license": "MIT",
+        "use": "mapa de roles; sin texto copiado; defectos conocidos"
+      },
+      {
+        "source": "branded-mayhem-collective-llc/humanize-kit",
+        "license": "MIT",
+        "use": "idea: puntuar señales por niveles y escalar cuánto reescribir; sin texto ni código copiado; no se incorporó por requerir un perfil de voz global y un registro de correo"
+      },
+      {
+        "source": "killclickie/happyinternet (Slop Stopper)",
+        "license": "MIT con Commons Clause (restringe la venta)",
+        "use": "idea: revisor que no vio cómo se escribió y pide los datos que faltan en vez de inventarlos; sin texto ni código copiado; no incorporable por la cláusula"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+format: reel-tiktok
+version: 1
+platform: tiktok
+risk_tier: high
+description: >
+  Guion de video corto vertical para TikTok, Reels o Shorts: gancho, desarrollo, cierre, texto en pantalla y brief de audio.
+required_inputs:
+  - brand.json del cliente activo
+  - objetivo y público de la pieza
+  - idea central y qué se puede mostrar o grabar de verdad
+  - restricciones de producción (quién habla, dónde, cuánto tiempo)
+structure:
+  - gancho de los primeros segundos
+  - desarrollo en escenas con qué se ve y qué se dice
+  - cierre con llamada a la acción única
+  - texto en pantalla
+  - brief de audio (voz, música: solo audio con derechos o biblioteca de la plataforma)
+  - descripción, hashtags y portada
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - uso de la imagen o la voz de personas
+  - contenido patrocinado o con colaboración (requiere aviso de publicidad)
+  - música o material de terceros
+  - afirmaciones de salud o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

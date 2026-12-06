@@ -1,0 +1,14 @@
+{
+  "name": "marketing-social-craft",
+  "version": "0.1.0",
+  "description": "Oficio de redes sociales: 106 skills MIT (estrategia, guiones, ganchos, hashtags, carruseles, miniaturas, crisis, UGC, social selling, SEO social, publicación por plataforma, herramientas de imagen y video). Sin modificar.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "redes-sociales",
+    "social-media"
+  ],
+  "license": "MIT"
+}

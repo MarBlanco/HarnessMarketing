@@ -1,0 +1,46 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "marketing-harness",
+  "description": "Harness exclusivo de redes sociales: vender, publicar y gestionar comunidad. Método, gates, skills de oficio, ventas, investigación y hooks de aprobación humana.",
+  "owner": {
+    "name": "Martin Blanco"
+  },
+  "plugins": [
+    {
+      "name": "marketing-core",
+      "description": "Método, agentes de revisión de solo lectura, gates de calidad y hooks de protección (aprobación humana antes de publicar, enviar o gastar).",
+      "source": "./plugins/marketing-core",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-social",
+      "description": "Skills de community manager: marca, estrategia, calendario, posts, video corto, YouTube, WhatsApp, respuestas, revisión y reportes.",
+      "source": "./plugins/marketing-social",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-social-craft",
+      "description": "Oficio de redes sociales: 106 skills MIT (estrategia, guiones, ganchos, hashtags, carruseles, miniaturas, crisis, UGC, social selling, SEO social, publicación por plataforma, herramientas de imagen y video). Sin modificar.",
+      "source": "./plugins/marketing-social-craft",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-sales",
+      "description": "Ventas desde redes sociales y voz de marca: outreach, calificación de leads, objeciones, inteligencia competitiva, planes de campaña, contenido, secuencias de correo y voz de marca (Anthropic Apache-2.0 y Tribe AI MIT). Sin modificar.",
+      "source": "./plugins/marketing-sales",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-research",
+      "description": "Investigación de mercado y competencia con evidencia: market-research, web-research, product-brainstorming, estadística y validación de datos, transcripción de YouTube. Del harness propio.",
+      "source": "./plugins/marketing-research",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-web",
+      "description": "Páginas de destino y creatividades: design-loop, frontend-design, guías de diseño web, SEO, QA con navegador y agente qa-explorer. Del harness propio.",
+      "source": "./plugins/marketing-web",
+      "category": "productivity"
+    }
+  ]
+}

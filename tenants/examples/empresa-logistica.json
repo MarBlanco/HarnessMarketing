@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "empresa-logistica",
+  "displayName": "Empresa de Logística (ejemplo)",
+  "example": true,
+  "status": "borrador",
+  "locale": {
+    "language": "es",
+    "region": "AR",
+    "voseo": true
+  },
+  "market": {
+    "countries": [
+      "AR"
+    ],
+    "currency": "ARS",
+    "regulatoryNotes": [
+      "Publicidad y promociones",
+      "Datos personales y mensajes comerciales",
+      "Reglas de cada plataforma"
+    ]
+  },
+  "description": "Universo mayorista (B2B) de regalos para comercios y empresas. Datos de ejemplo: validar con el cliente.",
+  "voice": {
+    "tone": [
+      "profesional",
+      "claro",
+      "cercano"
+    ],
+    "dos": [
+      "Hablar de beneficios para el comercio o la empresa",
+      "Invitar a una consulta concreta"
+    ],
+    "donts": [
+      "Prometer márgenes, mínimos o plazos sin confirmarlos",
+      "Inventar casos de clientes"
+    ],
+    "bannedWords": [],
+    "signaturePhrases": []
+  },
+  "audience": {
+    "segments": [
+      {
+        "name": "Comercios que revenden",
+        "description": "Negocios que compran por mayor para revender regalos",
+        "channels": [
+          "instagram",
+          "facebook",
+          "whatsapp"
+        ]
+      },
+      {
+        "name": "Empresas",
+        "description": "Empresas que compran regalos corporativos o para eventos",
+        "channels": [
+          "instagram",
+          "youtube",
+          "whatsapp"
+        ]
+      }
+    ]
+  },
+  "channels": [
+    {
+      "platform": "instagram",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "captación de comercios"
+      ],
+      "cadencePerWeek": 3
+    },
+    {
+      "platform": "facebook",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "comunidad de comercios"
+      ],
+      "cadencePerWeek": 2
+    },
+    {
+      "platform": "tiktok",
+      "handle": null,
+      "enabled": false,
+      "goals": [],
+      "cadencePerWeek": 0
+    },
+    {
+      "platform": "youtube",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "demostración de productos"
+      ],
+      "cadencePerWeek": 1
+    },
+    {
+      "platform": "whatsapp",
+      "handle": null,
+      "enabled": true,
+      "goals": [
+        "consultas mayoristas"
+      ],
+      "cadencePerWeek": 0
+    }
+  ],
+  "limits": {
+    "neverMention": [
+      "Listas de precios, mínimos de compra o condiciones comerciales sin confirmación del cliente"
+    ],
+    "requiresHumanReview": [
+      "Cotizaciones",
+      "Condiciones comerciales",
+      "Reclamos"
+    ],
+    "escalationContact": null
+  },
+  "approval": {
+    "required": true,
+    "approvers": []
+  }
+}
