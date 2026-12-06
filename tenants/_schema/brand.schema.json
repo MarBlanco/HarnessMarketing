@@ -59,7 +59,7 @@
             "properties": {
               "name": { "type": "string" },
               "description": { "type": "string" },
-              "channels": { "type": "array", "items": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp"] } }
+              "channels": { "type": "array", "items": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp", "threads", "x", "linkedin", "pinterest", "reddit"] } }
             }
           }
         }
@@ -73,7 +73,7 @@
         "required": ["platform", "enabled"],
         "additionalProperties": false,
         "properties": {
-          "platform": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp"] },
+          "platform": { "enum": ["instagram", "facebook", "tiktok", "youtube", "whatsapp", "threads", "x", "linkedin", "pinterest", "reddit"] },
           "handle": { "type": ["string", "null"] },
           "enabled": { "type": "boolean" },
           "goals": { "type": "array", "items": { "type": "string" } },

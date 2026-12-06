@@ -1,0 +1,35 @@
+format: objection-reply
+version: 1
+platform: multi
+risk_tier: medium
+description: >
+  Respuesta a una objeción de compra («es caro», «lo voy a pensar», «no sé si funciona») por mensaje directo o comentario: reconoce, aclara con datos reales y deja decidir, sin presión.
+required_inputs:
+  - brand.json del cliente activo
+  - la objeción tal como la dijo la persona
+  - respuestas aprobadas del cliente a las objeciones frecuentes
+  - datos del cliente que respaldan la respuesta (garantía, materiales, opiniones reales)
+structure:
+  - reconocimiento de la objeción sin discutirla
+  - respuesta con un dato real o una pregunta que aclare
+  - alternativa honesta si corresponde (otra opción, otro momento)
+  - una sola acción o ninguna, si la persona necesita tiempo
+  - forma clara de dejar la conversación
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill marketing-social-craft:social-selling-and-dm
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia; sin referencia verificada, ningún límite numérico
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - respuestas con precio, garantía o resultados
+  - objeciones sobre seguridad, salud o finanzas
+  - reclamos o enojo de la persona
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

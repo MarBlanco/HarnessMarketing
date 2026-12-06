@@ -1,0 +1,36 @@
+format: offer-quote
+version: 1
+platform: multi
+risk_tier: high
+description: >
+  Oferta o cotización enviada por mensaje a una persona interesada: qué incluye, cuánto cuesta, hasta cuándo vale y cómo seguir, con todo dato confirmado por el cliente.
+required_inputs:
+  - brand.json del cliente activo
+  - pedido concreto de la persona y su origen
+  - precio, moneda, impuestos, plazo de entrega y vigencia confirmados por el cliente
+  - condiciones de pago, cambios y devoluciones confirmadas por el cliente
+structure:
+  - resumen de lo que pidió la persona, con sus palabras
+  - qué incluye y qué no incluye
+  - precio con moneda y qué cubre
+  - plazo de entrega y vigencia de la oferta, solo si son reales
+  - siguiente paso único (confirmar, preguntar, hablar con una persona)
+  - forma clara de decir que no
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill marketing-social-craft:social-selling-and-dm
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia; sin referencia verificada, ningún límite numérico
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - todo precio, cuota, financiación, garantía o plazo
+  - descuentos o condiciones especiales
+  - pedidos que superen el monto que el cliente defina como revisión humana
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita
