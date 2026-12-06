@@ -1,6 +1,6 @@
 # Marketing-Harness
 
-Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes sociales: **vender, publicar y gestionar comunidad** en Instagram, Facebook, TikTok, YouTube y WhatsApp. Reúne skills, agentes y hooks propios y de terceros con licencia permisiva, todo con procedencia verificable.
+Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes sociales: **vender, publicar y gestionar comunidad** en Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest y Reddit. Reúne skills, agentes y hooks propios y de terceros con licencia permisiva, todo con procedencia verificable.
 
 > **Aviso:** el harness prepara, revisa y deja listas las piezas. No publica ni envía nada sin aprobación humana y **no es asesoramiento legal** (ver [docs/COMPLIANCE.md](docs/COMPLIANCE.md)).
 
@@ -37,6 +37,8 @@ claude plugin install marketing-social-craft@marketing-harness
 claude plugin install marketing-sales@marketing-harness
 ```
 
+Opcionales: `marketing-smb`, `marketing-research`, `marketing-intel` y `marketing-web`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
+
 Si ya tenés instalada otra copia de las mismas skills de redes sociales, desactivala para no cargarlas dos veces.
 
 Elegí el cliente activo con la variable `MARKETING_TENANT=<id>`.
@@ -52,6 +54,10 @@ node --test "plugins/*/tests/*.test.mjs"
 La misma verificación corre en GitHub Actions (`.github/workflows/verify.yml`, Linux y Windows). `claude plugin validate --strict` y gitleaks se corren a mano.
 
 `check-consistency` comprueba el hash de cada archivo de terceros contra `third-party.manifest.json`, que las licencias sean permitidas y que no se haya modificado nada incorporado.
+
+## Estado
+
+Probado con validadores, pruebas de hooks y de estructura (en CI, Linux y Windows) y revisado por escaneo de seguridad. **No** se corrieron todavía los casos de `evals/cases.json` contra un modelo, y las 225 skills no tuvieron lectura humana completa. Los umbrales de puntuación y de seguimiento son hipótesis sin calibrar. Para qué sirve cada garantía y qué no cubre: [SECURITY.md](SECURITY.md) y [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## Licencias y procedencia
 

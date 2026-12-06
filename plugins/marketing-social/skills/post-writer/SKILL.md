@@ -1,6 +1,6 @@
 ---
 name: post-writer
-description: Redactar publicaciones de feed para Instagram (imagen o carrusel) y Facebook (página o grupo) en la voz del cliente - gancho, cuerpo con una sola idea, llamada a la acción única, brief visual y texto alternativo, según los contratos post-ig y post-fb. Usar cuando hay una fila del calendario en estado idea o borrador, o se pide un post concreto. No escribe guiones de video (short-video-script), metadatos de YouTube (youtube-metadata) ni mensajes de WhatsApp (whatsapp-messages); no publica ni programa.
+description: Redactar publicaciones de feed para Instagram (imagen o carrusel), Facebook (página o grupo), Threads, X, LinkedIn, Pinterest y Reddit en la voz del cliente - gancho, cuerpo con una sola idea, llamada a la acción única, brief visual y texto alternativo, según los contratos post-ig, post-fb, post-threads, post-x, post-linkedin, pin-pinterest y post-reddit. Usar cuando hay una fila del calendario en estado idea o borrador, o se pide un post concreto. No escribe guiones de video (short-video-script), metadatos de YouTube (youtube-metadata) ni mensajes de WhatsApp (whatsapp-messages); no publica ni programa.
 ---
 
 # Post writer
@@ -10,9 +10,9 @@ Un post, una idea, una acción. Escrito para esa plataforma y esa marca, nunca c
 ## Antes de empezar
 
 1. `tenants/<cliente>/brand.json`: voz, `locale` (idioma y voseo), `limits`. Sin perfil validado, `brand-onboarding` primero.
-2. El contrato: `contracts/post-ig.yaml` o `contracts/post-fb.yaml`.
+2. El contrato de la plataforma: `contracts/post-ig.yaml`, `post-fb.yaml`, `post-threads.yaml`, `post-x.yaml`, `post-linkedin.yaml`, `pin-pinterest.yaml` o `post-reddit.yaml`.
 3. La fila del calendario (pilar, objetivo, material). Sin material real no se escribe.
-4. Las reglas verificadas de la plataforma en [references/instagram.md](references/instagram.md) o [references/facebook.md](references/facebook.md). Si dicen «PENDIENTE», no uses ningún límite numérico.
+4. Las reglas verificadas de la plataforma en `references/`: [instagram](references/instagram.md), [facebook](references/facebook.md), [threads](references/threads.md), [x](references/x.md), [linkedin](references/linkedin.md), [pinterest](references/pinterest.md) o [reddit](references/reddit.md). Si dicen «PENDIENTE», «no figura» o «no se pudo leer», no uses ningún límite numérico ni asumas la regla. Reddit no se pudo leer: sus reglas se leen a mano el día de publicar.
 5. Principios de redacción: [references/copy-principles.md](references/copy-principles.md).
 
 ## Proceso
@@ -48,3 +48,4 @@ Esta skill pone el perfil del cliente, el contrato y los gates. Para el oficio, 
 - `marketing-social-craft:hashtag-strategy`
 - `marketing-social-craft:instagram-growth`
 - `marketing-social-craft:facebook-strategy`
+- Otras plataformas: `marketing-social-craft:threads-post`, `x-growth`, `linkedin-post-writer`, `pinterest-pin-design`, `reddit-marketing`

@@ -68,8 +68,8 @@ own('plugins/harness-research', 'plugins/marketing-research', { exclude: ['.clau
 for (const n of ['design-loop', 'frontend-design', 'web-design-guidelines', 'seo', 'playwright-cli', 'chrome-devtools', 'web-qa', 'qa-explore']) own('plugins/harness-web/skills/' + n, 'plugins/marketing-web/skills/' + n);
 own('plugins/harness-web/agents/qa-explorer.md', 'plugins/marketing-web/agents/qa-explorer.md', { file: true });
 own('plugins/harness-web/scripts', 'plugins/marketing-web/scripts');
-for (const n of ['harness-plan', 'harness-work', 'harness-review', 'memory-policy', 'product-spec', 'tech-docs']) own('plugins/harness-core/skills/' + n, 'plugins/marketing-core/skills/' + n);
-for (const f of ['code-reviewer.md', 'qa-verifier.md']) own('plugins/harness-core/agents/' + f, 'plugins/marketing-core/agents/' + f, { file: true });
+// ADR-012: las skills y agentes de código (plan, work, review, spec, docs, code-reviewer, qa-verifier) no se incorporan; viven en harness-core.
+for (const n of ['memory-policy']) own('plugins/harness-core/skills/' + n, 'plugins/marketing-core/skills/' + n);
 
 // Datos de Anthropic: después del bloque propio, que reemplaza la carpeta entera de marketing-research.
 for (const n of ['analyze', 'explore-data', 'create-viz', 'data-visualization', 'build-dashboard']) ANTH('data/skills/' + n, 'plugins/marketing-research/skills/' + n, 'data');

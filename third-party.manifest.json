@@ -6191,66 +6191,6 @@
     {
       "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/skills/harness-plan",
-      "to": "plugins/marketing-core/skills/harness-plan",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/skills/harness-plan/references/capabilities.md",
-          "sha256": "1f90517c578bfa73c4442b7e70d87f126a6dce0b0fdfd19252d9da50403bed7c"
-        },
-        {
-          "path": "plugins/marketing-core/skills/harness-plan/SKILL.md",
-          "sha256": "114733ad888d4424b2e56d4537523fa4912ab66d3fa72a7515d31804877fe100"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/skills/harness-work",
-      "to": "plugins/marketing-core/skills/harness-work",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/skills/harness-work/references/model-routing.md",
-          "sha256": "7a138b0f0f91192e3a0abd30921bdc2117b9675c6927e5050a0e033f8dd2573d"
-        },
-        {
-          "path": "plugins/marketing-core/skills/harness-work/SKILL.md",
-          "sha256": "d1fe4a7cf68e7d1659f426f53d210bbe8f56844029e43888049be7e4845e3a5b"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/skills/harness-review",
-      "to": "plugins/marketing-core/skills/harness-review",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/skills/harness-review/references/gates.md",
-          "sha256": "0a66687394e7f2f5329bc22869676b58c43dfa65aa052afd66fe73f117a37462"
-        },
-        {
-          "path": "plugins/marketing-core/skills/harness-review/SKILL.md",
-          "sha256": "9ad9d6561d480d6a846b640391e7452251d7199c3f5ddf23657fc75a3b5dfeff"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
       "from": "plugins/harness-core/skills/memory-policy",
       "to": "plugins/marketing-core/skills/memory-policy",
       "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
@@ -6261,70 +6201,6 @@
         {
           "path": "plugins/marketing-core/skills/memory-policy/SKILL.md",
           "sha256": "09a61a13c62e75cdfd722edbfaa33ab5ba7b5f8ce4623efc43908da6b61b0170"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/skills/product-spec",
-      "to": "plugins/marketing-core/skills/product-spec",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/skills/product-spec/SKILL.md",
-          "sha256": "613e4be9f93f5a2f0f314423973cb94b0b06bfdcb52b2b5016272bdd36496a9b"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/skills/tech-docs",
-      "to": "plugins/marketing-core/skills/tech-docs",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/skills/tech-docs/SKILL.md",
-          "sha256": "89b9abd264c898c0543552521c5b9e5d3ac4592b2956c38f360f4428bc1b14f8"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/agents/code-reviewer.md",
-      "to": "plugins/marketing-core/agents/code-reviewer.md",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/agents/code-reviewer.md",
-          "sha256": "ecca3b1e49126027fa5c6184ee32ae2d276a7acc442fcf23ad374fb6307bbe54"
-        }
-      ]
-    },
-    {
-      "source": "harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)",
-      "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c",
-      "from": "plugins/harness-core/agents/qa-verifier.md",
-      "to": "plugins/marketing-core/agents/qa-verifier.md",
-      "license": "Apache-2.0 (propio; terceros internos con su licencia en el árbol)",
-      "copyright": "Martin Blanco",
-      "licenseFile": "plugins/marketing-core/licenses/apache-2.0-harness-propio.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-core/agents/qa-verifier.md",
-          "sha256": "f055235071010bb8475f11c9036db548404bb1469f30234f6a49bc6a8b12cf21"
         }
       ]
     },

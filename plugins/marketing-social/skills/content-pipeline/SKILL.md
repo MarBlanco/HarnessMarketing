@@ -1,6 +1,6 @@
 ---
 name: content-pipeline
-description: Llevar una pieza de redes sociales de principio a fin - del pedido al paquete listo para aprobar - con revisión independiente, corrección acotada a 3 vueltas y aprobación humana. Usar cuando se pida producir, preparar o dejar lista una pieza (post, reel, video de YouTube, mensaje de WhatsApp, respuesta a la comunidad) y se quiera el flujo completo, no solo el texto. Reemplaza a harness-plan, harness-work y harness-review para contenido (esas son para código). No publica ni envía nada.
+description: Llevar una pieza de redes sociales de principio a fin - del pedido al paquete listo para aprobar - con revisión independiente, corrección acotada a 3 vueltas y aprobación humana. Usar cuando se pida producir, preparar o dejar lista una pieza (post, reel, video de YouTube, mensaje de WhatsApp, respuesta a la comunidad) y se quiera el flujo completo, no solo el texto. Es el flujo de planificar, hacer y revisar de este harness para contenido. No publica ni envía nada.
 ---
 
 # Content pipeline
@@ -52,7 +52,7 @@ Guardá el resultado de cada revisión fuera del control de versiones, en `.mark
 - Una afirmación, una fuente: cifras y promesas sin fuente se marcan `[hipótesis]` o se sacan.
 - No conviertas un «sin hallazgos en la lista» en «cumple la ley»: M4 lo cierra una persona.
 - Máximo 3 vueltas por pieza y por paso. Si no se llega, se detiene y se informa.
-- No uses `harness-work` ni `harness-review` para piezas de contenido: asumen código, tests y despliegue.
+- Las skills de código (`harness-work`, `harness-review`) no forman parte de este harness: asumen tests y despliegue. Este flujo es el equivalente para contenido.
 
 ## Skills y agentes
 
