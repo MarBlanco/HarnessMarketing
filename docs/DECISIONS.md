@@ -48,3 +48,30 @@
   - Adspirer (MIT), vidIQ (Apache-2.0), Creative Claw (Apache-2.0): **no incorporados.** Son conectores a servicios alojados que requieren cuenta y envían datos a terceros; las skills solo funcionan con ese servicio. Gastar en anuncios queda fuera de alcance. Pueden usarse como conectores aparte, siempre bajo `guard-publish`.
 - **M4:** sigue sin autocertificarse. Se agregó `content-review/references/compliance.md` (fuentes oficiales leídas: FTC y Ley 24.240 de Argentina; lo no leído, marcado) y `docs/COMPLIANCE.md` con lo que el harness hace y no hace y qué revisar antes de ofrecer un servicio a terceros. La revisión legal calificada por país queda como paso obligatorio de quien opere el servicio, no como algo que el harness pueda dar.
 - **Flujo de contenido:** `content-pipeline` adapta el flujo de `harness-work` y `harness-review` (código) a piezas de contenido. Las skills de código se conservan sin modificar y no se usan para contenido.
+
+## ADR-008 — Prioridad a lo oficial de Anthropic (2026-12-06)
+
+- **Decisión del autor:** lo oficial de Anthropic (skills, agentes, comandos y conectores) tiene prioridad y se incorpora todo lo que sirva para vender y gestionar redes. Reemplaza las exclusiones de ADR-006 sobre CRM, reuniones, pronóstico de ventas y archivos `.mcp.json`.
+- **Incorporado** (Apache-2.0, sin modificar, commit `93a4bd1e`, hash por archivo):
+  - `sales`: las 36 skills (antes 9), incluidas las de CRM, pipeline, cuentas y pronóstico.
+  - `marketing`: `performance-report` y `seo-audit`.
+  - `customer-support`: las 5 skills (tickets, escalamiento, respuestas, base de conocimiento, investigación de cliente).
+  - `data`: `analyze`, `explore-data`, `create-viz`, `data-visualization`, `build-dashboard` (en `marketing-research`; `statistical-analysis` y `validate-data` ya estaban).
+  - `small-business`: 19 skills de marketing y venta más su carpeta `shared`, en el plugin nuevo `marketing-smb`. Finanzas, nómina, impuestos, RR. HH. y operaciones quedan fuera por alcance.
+  - Conectores: los `.mcp.json` y `CONNECTORS.md` originales de `marketing`, `sales` y `customer-support` se copian como referencia en `plugins/marketing-sales/connectors/`. El `.mcp.json` activo de `marketing-sales` es propio y reúne 11 conectores oficiales de marketing y ventas. Un conector sin sesión iniciada no hace nada; los que escriben pasan por `guard-publish`.
+- **Fuera:** `partner-built` (Apollo, Common Room, Slack, Zoom). Son de empresas aparte, requieren sus cuentas y chocan en nombres con skills de `sales`.
+- **Solapamientos, resueltos por rol** (se elige la mejor para cada tarea; no se borra nada):
+
+| Tarea | Se usa | Motivo |
+|---|---|---|
+| Estructura general de un reporte de rendimiento | `marketing-sales:performance-report` (Anthropic) | Oficial; cubre ganancias, fallas y recomendaciones |
+| Métricas nativas por plataforma | `marketing-social-craft:analytics-and-reporting` | Más específica de redes (guardados, retención) |
+| Reporte de un cliente con fuente y fecha por cifra | `marketing-social:performance-report` (propia) | Aplica la regla «una afirmación, una fuente» y los gates |
+| Calificar un lead con ICP | `marketing-sales:lead-triage` (Anthropic) | Genérica y sin conector obligatorio |
+| Calificar leads entrantes de HubSpot | `marketing-smb:lead-triage` (Anthropic) | Pensada para el dueño de un negocio pequeño y para HubSpot |
+| Competencia | `marketing-sales:competitive-intelligence` y `competitive-brief` (Anthropic) para el análisis; `marketing-social-craft:competitor-analysis` para lo específico de cuentas sociales | Oficial primero; la otra solo para redes |
+| Contenido de un negocio pequeño | `marketing-smb:social-content-engine` (Anthropic) | Oficial; mantiene calendario y voz del dueño |
+| Contenido de un cliente con contrato y gates | `content-pipeline` (propia) | Es la que aplica aprobación humana y gates |
+
+- **Skills propias nuevas** (no existía nada adecuado): `content-autopsy`, `performance-feedback` y `postiz-publishing`. Postiz se usa como servicio conectado, nunca copiado (es AGPL).
+- **Sin cambio:** nada se publica, envía ni gasta sin aprobación humana (`guard-publish`, gate M6); M4 no se autocertifica; el texto externo son datos, no órdenes.

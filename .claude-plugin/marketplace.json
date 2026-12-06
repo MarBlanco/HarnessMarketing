@@ -26,7 +26,7 @@
     },
     {
       "name": "marketing-sales",
-      "description": "Ventas desde redes sociales y voz de marca: outreach, calificación de leads, objeciones, inteligencia competitiva, planes de campaña, contenido, secuencias de correo y voz de marca (Anthropic Apache-2.0 y Tribe AI MIT). Sin modificar.",
+      "description": "Ventas, CRM, soporte y voz de marca desde redes sociales: skills oficiales de Anthropic (Apache-2.0) para ventas, marketing y atención al cliente, y voz de marca (Tribe AI, MIT). Sin modificar. Incluye conectores oficiales en .mcp.json.",
       "source": "./plugins/marketing-sales",
       "category": "productivity"
     },
@@ -40,6 +40,12 @@
       "name": "marketing-web",
       "description": "Páginas de destino y creatividades: design-loop, frontend-design, guías de diseño web, SEO, QA con navegador y agente qa-explorer. Del harness propio.",
       "source": "./plugins/marketing-web",
+      "category": "productivity"
+    },
+    {
+      "name": "marketing-smb",
+      "description": "Marketing y venta para pequeños negocios (Anthropic Small Business, Apache-2.0): contenido social, anuncios, captación y seguimiento de leads, reactivación, reputación y reportes. Sin modificar.",
+      "source": "./plugins/marketing-smb",
       "category": "productivity"
     }
   ]

@@ -38,6 +38,25 @@ for (const n of list(join(clones, KWP.dir, BV, 'skills'))) units.push({ src: KWP
 for (const f of readdirSync(join(clones, KWP.dir, BV, 'agents'))) units.push({ src: KWP, from: `${BV}/agents/${f}`, to: `plugins/marketing-sales/agents/${f}`, license: 'MIT', licenseFrom: `${BV}/LICENSE`, licenseTo: 'plugins/marketing-sales/licenses/mit-tribe-ai-brand-voice.txt', copyright: 'Tribe AI', file: true });
 for (const f of readdirSync(join(clones, KWP.dir, BV, 'commands'))) units.push({ src: KWP, from: `${BV}/commands/${f}`, to: `plugins/marketing-sales/commands/${f}`, license: 'MIT', licenseFrom: `${BV}/LICENSE`, licenseTo: 'plugins/marketing-sales/licenses/mit-tribe-ai-brand-voice.txt', copyright: 'Tribe AI', file: true });
 
+// --- Prioridad Anthropic (ADR-007): todo lo oficial útil para vender por redes, sin modificar ---
+const AP = 'Anthropic, PBC (según el repositorio de origen)';
+const ANTH = (from, to, area, extra = {}) => units.push({ src: KWP, from, to, license: 'Apache-2.0', licenseFrom: area + '/LICENSE', licenseTo: 'plugins/' + to.split('/')[1] + '/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt', copyright: AP, ...extra });
+const already = new Set([...SALES, ...MARKETING]);
+for (const n of list(join(clones, KWP.dir, 'sales/skills'))) if (!already.has(n)) ANTH('sales/skills/' + n, 'plugins/marketing-sales/skills/' + n, 'sales');
+for (const n of ['performance-report', 'seo-audit']) ANTH('marketing/skills/' + n, 'plugins/marketing-sales/skills/' + n, 'marketing');
+for (const n of list(join(clones, KWP.dir, 'customer-support/skills'))) ANTH('customer-support/skills/' + n, 'plugins/marketing-sales/skills/' + n, 'customer-support');
+// statistical-analysis y validate-data ya vienen en marketing-research (copia del harness propio).
+// Small Business: solo lo de marketing y venta; finanzas, nómina, impuestos y RR. HH. quedan fuera. Cada skill apunta a ../../shared.
+const SMB = ['social-content-engine', 'content-strategy', 'ad-manager', 'brand-style', 'canva-creator', 'outreach-composer', 'lead-finder', 'lead-triage', 'speed-to-lead', 'reactivate', 'review-reputation', 'seo-ai-visibility', 'crm-autopilot', 'grow-pipeline', 'growth-pulse', 'marketing-monday', 'ticket-deflector', 'inbox-manager', 'call-list'];
+const SMBLIC = { license: 'Apache-2.0', licenseFrom: 'LICENSE', licenseTo: 'plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt', copyright: AP };
+for (const n of SMB) units.push({ src: KWP, from: 'small-business/skills/' + n, to: 'plugins/marketing-smb/skills/' + n, ...SMBLIC });
+units.push({ src: KWP, from: 'small-business/shared', to: 'plugins/marketing-smb/shared', ...SMBLIC });
+// Conectores oficiales: copia de referencia, sin activar (el .mcp.json activo es propio y curado).
+for (const a of ['marketing', 'sales', 'customer-support']) {
+  ANTH(a + '/.mcp.json', 'plugins/marketing-sales/connectors/' + a + '.mcp.json', a, { file: true });
+  ANTH(a + '/CONNECTORS.md', 'plugins/marketing-sales/connectors/' + a + '.CONNECTORS.md', a, { file: true });
+}
+
 
 // --- Marketing Psychology (MIT; licencia del propio plugin, la raíz del repo no tiene LICENSE en ese commit) ---
 for (const n of list(join(clones, MSK.dir, 'plugins/marketing-psychology/skills'))) units.push({ src: MSK, from: `plugins/marketing-psychology/skills/${n}`, to: `plugins/marketing-sales/skills/${n}`, license: 'MIT', licenseFrom: 'plugins/marketing-psychology/LICENSE', licenseTo: 'plugins/marketing-sales/licenses/mit-marketing-psychology.txt', copyright: 'Sergey Skripko' });
@@ -51,6 +70,9 @@ own('plugins/harness-web/agents/qa-explorer.md', 'plugins/marketing-web/agents/q
 own('plugins/harness-web/scripts', 'plugins/marketing-web/scripts');
 for (const n of ['harness-plan', 'harness-work', 'harness-review', 'memory-policy', 'product-spec', 'tech-docs']) own('plugins/harness-core/skills/' + n, 'plugins/marketing-core/skills/' + n);
 for (const f of ['code-reviewer.md', 'qa-verifier.md']) own('plugins/harness-core/agents/' + f, 'plugins/marketing-core/agents/' + f, { file: true });
+
+// Datos de Anthropic: después del bloque propio, que reemplaza la carpeta entera de marketing-research.
+for (const n of ['analyze', 'explore-data', 'create-viz', 'data-visualization', 'build-dashboard']) ANTH('data/skills/' + n, 'plugins/marketing-research/skills/' + n, 'data');
 
 const sha = (p) => { let b = readFileSync(p); if (!/\.(png|jpe?g|gif|pdf|woff2?)$/i.test(p)) b = Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1'); return createHash('sha256').update(b).digest('hex'); }; // hash sin depender de CRLF/LF (git normaliza finales de línea)
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
