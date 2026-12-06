@@ -150,3 +150,11 @@
 - **Qué se mide con herramientas:** subtítulos SRT o VTT (estándares de formato) y, con ffmpeg local, la duración y los cortes (filtro de escena con showinfo). La prueba usa un video sintético de tres colores y pasa con ffmpeg; si falta ffmpeg se omite y se dice.
 - **Qué es heurístico y se rotula así:** el tipo de gancho y el llamado a la acción, por reglas simples sobre el texto en español e inglés. El tipo de gancho anotado por la persona manda.
 - **Límites:** no hay reconocimiento de voz (la transcripción la aporta la persona); no se descarga ningún video; los cortes dependen del umbral de escena; texto en pantalla, música y planos no se miden. La biblioteca de patrones exige 3 piezas por grupo y reporta correlaciones, no causas.
+
+## ADR-019 — Inteligencia de audiencia con datos depurados y sin autor (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma la skill `audience-insights`, el comando `/marketing-intel:audiencia`, `audience-import` y `audience-report`, y el esquema `audience-message`. Los datos van a `tenants/<id>/intel/audience/` (fuera de git).
+- **Privacidad por diseño:** no existe columna de autor (un archivo que la trae se rechaza); antes de guardar se quitan correos, teléfonos, enlaces y menciones y el texto se recorta a 300 caracteres; las repeticiones no se duplican.
+- **Clasificación:** por reglas simples en español e inglés (precio, envío, stock, pago, ubicación, personalización, intención de compra, pedido de información, objeciones de precio, confianza y tiempo, queja, elogio), rotuladas como heurística. Se espera ironía y jerga local mal clasificadas: el informe pide revisión humana.
+- **Oportunidades:** solo para temas con 3 o más menciones, como hipótesis con evidencia y revisión humana obligatoria. No se perfila a personas ni se infiere edad, género o ubicación.
+- **Mensajes privados:** son datos de terceros; solo se cargan con permiso del cliente.

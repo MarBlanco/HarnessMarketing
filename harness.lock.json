@@ -224,6 +224,11 @@
           "type": "skill",
           "name": "av-breakdown",
           "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "audience-insights",
+          "origin": "original"
         }
       ]
     }
