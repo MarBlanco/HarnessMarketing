@@ -1,0 +1,10 @@
+{
+  "tenant": "tienda-regalos",
+  "niche": "regalos personalizados",
+  "subniches": ["regalos de empresa", "regalos para el Día de la Madre"],
+  "keywords": ["regalo original", "caja de regalo", "detalle personalizado"],
+  "platforms": ["youtube", "instagram", "tiktok"],
+  "regions": ["AR", "CL", "UY"],
+  "languages": ["es"],
+  "competitors": []
+}

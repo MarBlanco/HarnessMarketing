@@ -23,7 +23,8 @@ Los gates, su método y los niveles de severidad están en [references/gates.md]
 4. **M4 — Cumplimiento.** Recorré la lista de `references/gates.md`. Marcá lo que **requiere una persona** (condiciones de `human_review_required_when` del contrato y de `limits.requiresHumanReview`). No declares «cumple»: decí «sin hallazgos en la lista» o «requiere revisión humana».
 5. **M5 — Búsqueda social** (solo si el contrato lo lista). Palabra clave en lo visible, texto alternativo o subtítulos, etiquetas según la referencia verificada; sin promesas de alcance.
 6. **M7 — Medición** (solo si el contrato lo lista). Objetivo, una métrica principal, línea base y fecha de lectura; metas etiquetadas `[hipótesis]`.
-7. **M6 — Paquete para aprobar.** Pieza final, resumen de hallazgos y su estado, lo que se pide aprobar, y qué ocurrirá al aprobar.
+7. **M8 — Originalidad y derechos** (solo si la pieza nace de un contenido ajeno, por ejemplo una oportunidad de `marketing-intel`). Pasala al agente `originality-reviewer`; sin su aprobación no avanza.
+8. **M6 — Paquete para aprobar.** Pieza final, resumen de hallazgos y su estado, lo que se pide aprobar, y qué ocurrirá al aprobar.
 
 ## Salida
 

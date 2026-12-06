@@ -161,6 +161,56 @@
           "origin": "ver third-party.manifest.json"
         }
       ]
+    },
+    "marketing-intel": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "skill",
+          "name": "viral-finder",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "virality-score",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-analysis",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "content-library",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "competitor-radar",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "trend-radar",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "opportunity-generator",
+          "origin": "original"
+        },
+        {
+          "type": "agent",
+          "name": "intel-researcher",
+          "origin": "original"
+        },
+        {
+          "type": "agent",
+          "name": "originality-reviewer",
+          "origin": "original"
+        }
+      ]
     }
   },
   "provenance": {

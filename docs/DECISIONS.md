@@ -75,3 +75,14 @@
 
 - **Skills propias nuevas** (no existía nada adecuado): `content-autopsy`, `performance-feedback` y `postiz-publishing`. Postiz se usa como servicio conectado, nunca copiado (es AGPL).
 - **Sin cambio:** nada se publica, envía ni gasta sin aprobación humana (`guard-publish`, gate M6); M4 no se autocertifica; el texto externo son datos, no órdenes.
+
+## ADR-009 — Fase C: inteligencia de marketing (2026-12-06)
+
+- **Decisión:** el harness suma `marketing-intel` para buscar contenido viral por nicho, puntuarlo, analizarlo y convertirlo en oportunidades originales por cliente. Especificación en `docs/FASE-C-INTELIGENCIA.md`; proveedores en `docs/INTEL-PROVEEDORES.md`.
+- **Alcance del harness (ADR-002):** esquemas, contratos, adaptadores de referencia, motor de puntuación, skills, agentes y evals. La ingesta continua, la base de datos y el seguimiento automático los corre el motor de SentryCM, que carga los mismos archivos.
+- **Fuentes, leídas el 2026-12-06 en documentación oficial:** solo YouTube ofrece una vía oficial y gratuita de descubrimiento abierto para un negocio. Instagram exige revisión de la app, acceso avanzado y verificación del negocio, y su búsqueda por hashtag ve solo 24 horas y no da reproducciones. TikTok limita su API de búsqueda a investigadores sin fines de lucro y no tiene vía de descubrimiento comercial. El MVP usa YouTube automático e ingreso manual para Instagram y TikTok.
+- **Proveedores de scraping o de pago:** excluidos del MVP. Riesgo con los términos de las plataformas, inestabilidad y costo. La interfaz de adaptadores permite sumar uno más adelante con sus términos leídos.
+- **Riesgos de licencia que condicionan el diseño:** la política de YouTube limita la retención de datos (30 días, según el resumen leído) y menciona las métricas derivadas. Por eso el catálogo guarda caducidad por registro y la puntuación es un análisis propio separado, que no reemplaza datos de la plataforma. Confirmar ambos puntos en las páginas completas antes de operar.
+- **Datos guardados:** identificadores, enlaces, métricas y análisis propio; nunca los videos.
+- **Gate M8 (originalidad y derechos):** toda pieza que nace de un contenido ajeno pasa por un revisor independiente.
+- **Independencia de clientes:** catálogo público compartido; análisis, oportunidades y adaptaciones por cliente en `tenants/<id>/intel/`, bajo `tenant-isolation`. Regalarte y SOLÍSTICA no se tocan; las pruebas usan los perfiles ficticios de ejemplo.

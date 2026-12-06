@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "marketing-intel/trend-signal",
+  "title": "Señal de tendencia",
+  "type": "object",
+  "required": [
+    "id",
+    "platform",
+    "niche",
+    "region",
+    "term",
+    "windowDays",
+    "evidence",
+    "status",
+    "reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "tiktok"
+      ]
+    },
+    "niche": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "term": {
+      "type": "string",
+      "minLength": 1
+    },
+    "windowDays": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "videoId",
+          "channelId",
+          "extractedAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "videoId": {
+            "type": "string"
+          },
+          "channelId": {
+            "type": "string"
+          },
+          "extractedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "views": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "preliminar",
+        "verificada"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

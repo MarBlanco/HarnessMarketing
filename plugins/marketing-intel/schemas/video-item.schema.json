@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "marketing-intel/video-item",
+  "title": "Video o pieza de contenido de una plataforma",
+  "type": "object",
+  "required": [
+    "id",
+    "platform",
+    "platformVideoId",
+    "url",
+    "publishedAt",
+    "metrics",
+    "source",
+    "retention"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": [
+        "value",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "real",
+            "estimado",
+            "no_disponible"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(youtube|instagram|tiktok):.+$"
+    },
+    "platform": {
+      "enum": [
+        "youtube",
+        "instagram",
+        "tiktok"
+      ]
+    },
+    "platformVideoId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "handle": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subscribers": {
+          "$ref": "#/$defs/metric"
+        }
+      }
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "durationSec": {
+      "$ref": "#/$defs/metric"
+    },
+    "format": {
+      "enum": [
+        "corto",
+        "largo",
+        "reel",
+        "otro"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "regionCode": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "views"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "views": {
+          "$ref": "#/$defs/metric"
+        },
+        "likes": {
+          "$ref": "#/$defs/metric"
+        },
+        "comments": {
+          "$ref": "#/$defs/metric"
+        },
+        "shares": {
+          "$ref": "#/$defs/metric"
+        },
+        "saves": {
+          "$ref": "#/$defs/metric"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "adapter",
+        "method",
+        "extractedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "api",
+            "manual",
+            "import"
+          ]
+        },
+        "extractedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "required": [
+        "expiresAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "expiresAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy": {
+          "type": "string"
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
