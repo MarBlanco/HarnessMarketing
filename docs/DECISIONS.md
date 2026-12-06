@@ -158,3 +158,10 @@
 - **Clasificación:** por reglas simples en español e inglés (precio, envío, stock, pago, ubicación, personalización, intención de compra, pedido de información, objeciones de precio, confianza y tiempo, queja, elogio), rotuladas como heurística. Se espera ironía y jerga local mal clasificadas: el informe pide revisión humana.
 - **Oportunidades:** solo para temas con 3 o más menciones, como hipótesis con evidencia y revisión humana obligatoria. No se perfila a personas ni se infiere edad, género o ubicación.
 - **Mensajes privados:** son datos de terceros; solo se cargan con permiso del cliente.
+
+## ADR-020 — Inteligencia competitiva con observaciones públicas anotadas a mano (2026-12-06)
+
+- **Decisión:** `competitor-radar` suma una vía para Instagram y TikTok: observaciones manuales de publicaciones públicas (`competitors-import`) y un informe (`competitors-report`) con cadencia observada, formatos, temas, llamados a la acción, ofertas y brechas frente a los pilares de las piezas propias. Esquema `competitor-observation`; datos en `tenants/<id>/intel/competitors/` (fuera de git).
+- **Motivo:** no hay vía oficial para leer cuentas ajenas de estas plataformas; se evita el raspado y las cuentas falsas.
+- **Límites declarados en cada informe:** la muestra la elige una persona (sesgo de selección); solo hay conteos públicos visibles el día de la observación, no comparables entre piezas de distinta antigüedad; los temas se comparan por texto exacto (una diferencia de vocabulario aparece como brecha falsa); un competidor con menos de 10 observaciones es orientativo; no se infiere la salud del negocio de nadie.
+- **Brechas y oportunidades:** siempre hipótesis con revisión humana; no se copian ofertas ni precios.
