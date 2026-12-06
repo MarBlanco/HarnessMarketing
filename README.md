@@ -9,7 +9,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 | Plugin | Para qué | Contenido |
 |---|---|---|
 | `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, continuidad de sesión y sugerencia de skills; agentes de revisión de solo lectura; método de planificación |
-| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M6, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes |
+| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M7, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes |
 | `marketing-social-craft` | Oficio de redes | 106 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
 | `marketing-sales` | Ventas y persuasión honesta | Outreach, calificación de leads, objeciones, campañas, correos, voz de marca, revisión de patrones oscuros, precios y evidencia |
 | `marketing-research` | Investigación | Mercado, competencia, estadística y validación de datos |
@@ -19,7 +19,7 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 
 1. Cada cliente es un archivo `tenants/<id>/brand.json` (marca, voz, público, idioma, canales, límites). Ninguna skill fija una marca. Los ejemplos de `tenants/examples/` son ficticios.
 2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana).
-3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
+3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento, M5 búsqueda social y M7 medición cuando el contrato los pide), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
 4. El hook `guard-publish` pide confirmación antes de publicar, enviar o gastar, y bloquea archivos de secretos.
 
 ## Instalar

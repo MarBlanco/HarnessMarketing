@@ -55,7 +55,7 @@ export function validate(schema, value, path = '$') {
 // --- Material incorporado: manifiesto, hashes y licencias ---
 const manifest = readJson(join(repo, 'third-party.manifest.json'));
 const vendored = new Set();
-const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+const sha = (p) => { let b = readFileSync(p); if (!/\.(png|jpe?g|gif|pdf|woff2?)$/i.test(p)) b = Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1'); return createHash('sha256').update(b).digest('hex'); }; // hash sin depender de CRLF/LF (git normaliza finales de línea)
 const ALLOWED = /^(MIT|Apache-2.0|BSD|ISC)/;
 const BANNED_TEXT = /(GNU (Affero )?General Public License|Elastic License|Attribution-NonCommercial|PolyForm Noncommercial)/i;
 for (const item of manifest?.items ?? []) {

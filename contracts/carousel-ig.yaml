@@ -1,0 +1,37 @@
+format: carousel-ig
+version: 1
+platform: instagram
+risk_tier: medium
+description: >
+  Carrusel de feed (Instagram o Facebook): portada que promete algo concreto, una idea por lámina, cierre con llamada a la acción y texto de acompañamiento.
+required_inputs:
+  - brand.json del cliente activo
+  - objetivo y público de la pieza
+  - tema y datos con su fuente
+  - formato visual disponible (plantilla, colores, tipografía del cliente)
+structure:
+  - portada con promesa concreta y verificable
+  - láminas numeradas, una idea por lámina, con texto en pantalla y brief visual
+  - lámina final con llamada a la acción única
+  - texto de acompañamiento (gancho en la primera línea)
+  - hashtags según la referencia verificada de la plataforma
+  - texto alternativo por lámina
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M5, M6]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - afirmaciones de salud, seguridad o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+  - menciones a personas, menores o terceros
+  - datos o estadísticas de terceros
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita
