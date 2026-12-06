@@ -1,0 +1,35 @@
+format: sales-sequence-dm
+version: 1
+platform: multi
+risk_tier: high
+description: >
+  Secuencia corta de mensajes directos de venta o seguimiento a personas que ya mostraron interés o dieron su consentimiento: honesta, sin presión falsa y con baja fácil.
+required_inputs:
+  - brand.json del cliente activo
+  - origen del contacto y prueba de consentimiento o interés previo
+  - oferta, precio y condiciones confirmadas por el cliente
+  - objeciones frecuentes y respuestas aprobadas
+structure:
+  - mensaje 1: contexto de por qué se escribe y valor concreto
+  - mensajes siguientes con intervalo y motivo de cada uno
+  - respuesta a cada objeción frecuente, sin presión ni escasez falsa
+  - cierre con una sola acción
+  - forma clara de dejar de recibir mensajes
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - cualquier mensaje a alguien sin consentimiento o interés previo comprobado
+  - precios, cuotas, financiación, garantías o plazos
+  - afirmaciones de salud, seguridad, finanzas o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita

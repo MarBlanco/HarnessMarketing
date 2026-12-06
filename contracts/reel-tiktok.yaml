@@ -25,7 +25,7 @@ claims_policy:
 platform_facts:
   source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
   rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
-gates: [M1, M2, M3, M4, M6]
+gates: [M1, M2, M3, M4, M5, M6, M7]
 human_review_required_when:
   - promociones, descuentos o precios
   - uso de la imagen o la voz de personas

@@ -52,7 +52,7 @@ own('plugins/harness-web/scripts', 'plugins/marketing-web/scripts');
 for (const n of ['harness-plan', 'harness-work', 'harness-review', 'memory-policy', 'product-spec', 'tech-docs']) own('plugins/harness-core/skills/' + n, 'plugins/marketing-core/skills/' + n);
 for (const f of ['code-reviewer.md', 'qa-verifier.md']) own('plugins/harness-core/agents/' + f, 'plugins/marketing-core/agents/' + f, { file: true });
 
-const sha = (p) => createHash('sha256').update(readFileSync(p)).digest('hex');
+const sha = (p) => { let b = readFileSync(p); if (!/\.(png|jpe?g|gif|pdf|woff2?)$/i.test(p)) b = Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1'); return createHash('sha256').update(b).digest('hex'); }; // hash sin depender de CRLF/LF (git normaliza finales de línea)
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 
 const manifest = { $comment: 'Generado por scripts/vendor.mjs. Todo lo listado es copia byte a byte del commit fijado. Lo verifica scripts/check-consistency.mjs.', schema: 1, sources: { [KWP.name]: { url: KWP.url, commit: KWP.commit }, [SMS.name]: { url: SMS.url, commit: SMS.commit }, [MSK.name]: { url: MSK.url, commit: MSK.commit }, [OWN.name]: { url: OWN.url, commit: OWN.commit } }, items: [] };

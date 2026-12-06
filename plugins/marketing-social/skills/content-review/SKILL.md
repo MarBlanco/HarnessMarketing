@@ -21,7 +21,9 @@ Los gates, su método y los niveles de severidad están en [references/gates.md]
 2. **M2 — Afirmaciones.** Listá cada cifra, precio, plazo, promesa, comparación y respaldo. Cada una con `[fuente: …]`, `[dato del cliente]` o `[hipótesis]` y, si es hipótesis, sin presentarse como hecho. Corré también el aviso automático del hook `claims-lint`.
 3. **M3 — Voz.** Contrastá con `voice` (tono, `dos`, `donts`, `bannedWords`) y `locale` (idioma y voseo).
 4. **M4 — Cumplimiento.** Recorré la lista de `references/gates.md`. Marcá lo que **requiere una persona** (condiciones de `human_review_required_when` del contrato y de `limits.requiresHumanReview`). No declares «cumple»: decí «sin hallazgos en la lista» o «requiere revisión humana».
-5. **M6 — Paquete para aprobar.** Pieza final, resumen de hallazgos y su estado, lo que se pide aprobar, y qué ocurrirá al aprobar.
+5. **M5 — Búsqueda social** (solo si el contrato lo lista). Palabra clave en lo visible, texto alternativo o subtítulos, etiquetas según la referencia verificada; sin promesas de alcance.
+6. **M7 — Medición** (solo si el contrato lo lista). Objetivo, una métrica principal, línea base y fecha de lectura; metas etiquetadas `[hipótesis]`.
+7. **M6 — Paquete para aprobar.** Pieza final, resumen de hallazgos y su estado, lo que se pide aprobar, y qué ocurrirá al aprobar.
 
 ## Salida
 

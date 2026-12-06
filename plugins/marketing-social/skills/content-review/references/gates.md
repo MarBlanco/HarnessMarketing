@@ -6,9 +6,27 @@
 | M2 Afirmaciones | ¿Cada afirmación tiene fuente o etiqueta? | Determinista + lectura | cumple / no cumple |
 | M3 Voz | ¿Suena a la marca y respeta idioma y voseo? | Lectura contra `brand.json` | cumple / no cumple |
 | M4 Cumplimiento | ¿Hay algo que deba ver una persona calificada? | Lista + persona | sin hallazgos en la lista / requiere persona |
+| M5 Búsqueda social | ¿Se puede encontrar? (palabras clave en lo visible, texto alternativo, subtítulos) | Lista + lectura | cumple / no cumple |
 | M6 Aprobación | ¿Hay aprobación humana registrada? | Registro | aprobada / pendiente |
+| M7 Medición | ¿Se sabrá si funcionó? (objetivo, métrica, línea base, fecha de lectura) | Lista | cumple / no cumple |
 
-M5 (SEO técnico) y M7 (medición) quedan para una fase posterior.
+M5 y M7 aplican solo a los formatos que los listan en `gates` del contrato. M5 no es SEO técnico de sitio web.
+
+## M5 — búsqueda social
+
+- La palabra o frase que la gente usaría para buscar el tema aparece en lo que se ve primero (primera línea, título o texto en pantalla), de forma natural y sin repetirla en exceso.
+- Hay texto alternativo o subtítulos cuando la pieza lleva imagen o video.
+- Los hashtags y etiquetas siguen la referencia verificada de la plataforma; sin límites ni reglas que no estén en esa referencia.
+- No se promete posicionamiento, alcance ni «el algoritmo» como hecho. Lo que haga la plataforma con una pieza no es verificable por el redactor.
+- Apoyo de oficio: `marketing-social-craft:social-seo`, `instagram-seo`, `ai-search-optimization`.
+
+## M7 — medición
+
+- La pieza declara el objetivo (descubrimiento, tráfico, comunidad, venta) y **una** métrica principal.
+- Tiene línea base (valor anterior propio) o dice «sin línea base: es la primera medición».
+- Define cuándo se lee el resultado y dónde (panel oficial de la plataforma, enlace con parámetros, código de descuento).
+- Nunca se inventan metas como si fueran datos: una meta es una hipótesis y se etiqueta `[hipótesis]`.
+- Apoyo de oficio: `marketing-social-craft:analytics-and-reporting`, `goals-and-kpis`, y la skill `performance-report`.
 
 ## M2 — qué cuenta como afirmación
 

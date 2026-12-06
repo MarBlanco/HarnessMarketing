@@ -107,6 +107,15 @@ test('session-start: carga un cliente de ejemplo marcado como tal; rechaza ids i
   assert.equal(isTenantId('A/b'), false);
 });
 
+test('secretos en Bash: sustitución, globs, comillas partidas, intérpretes y redirecciones se deniegan', () => {
+  const dot = '.' + 'env';
+  for (const c of ['echo `cat ' + dot + '`', 'echo $(<' + dot + ')', 'cat .e*', 'cat ' + dot + '*', 'cat .en?', "cat .e''nv", "cat '.e'nv", 'cat ' + dot + '>/dev/stdout', `python3 -c "print(open('${dot}').read())"`, `node -e "require('fs').readFileSync('${dot}')"`, 'git show HEAD:' + dot, 'type C:\\proy\\' + dot + '.local', 'cat id_rsa']) {
+    assert.equal(kind(evaluateBash(c)), 'deny', c);
+  }
+  for (const c of ['cat ' + dot + '.example', 'node -e "console.log(process.env.HOME)"', 'node scripts/check-skills.mjs', 'git status']) assert.equal(evaluateBash(c), null, c);
+  for (const c of ['grep -r KEY .', 'tar czf - .']) assert.equal(kind(evaluateBash(c)), 'ask', c);
+});
+
 test('rutas con espacios y Unicode no rompen los hooks', () => {
   const r = run('guard-publish.mjs', JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'node "E:/Proyectos propios/Harness marketing/scripts/check-skills.mjs"' } }));
   assert.equal(r.status, 0);

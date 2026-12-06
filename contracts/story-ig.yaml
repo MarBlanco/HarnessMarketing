@@ -1,0 +1,35 @@
+format: story-ig
+version: 1
+platform: instagram
+risk_tier: medium
+description: >
+  Secuencia de historias de Instagram (efímeras): una idea por secuencia, texto en pantalla, interacción y llamada a la acción.
+required_inputs:
+  - brand.json del cliente activo
+  - objetivo de la secuencia (comunidad, tráfico, venta, recordatorio)
+  - mensaje central y activos disponibles
+structure:
+  - primera pantalla que explique el tema sin sonido
+  - pantallas numeradas con qué se ve y qué texto lleva cada una
+  - elemento interactivo opcional (encuesta, pregunta) con su motivo
+  - llamada a la acción única en la última pantalla
+  - texto alternativo o subtítulos si hay video
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+platform_facts:
+  source: documentación oficial de la plataforma, con URL y fecha en references/ de la skill
+  rule: no usar límites, formatos ni políticas que no estén verificados en esa referencia
+gates: [M1, M2, M3, M4, M6]
+human_review_required_when:
+  - promociones, descuentos o precios
+  - afirmaciones de salud, seguridad o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+  - menciones a personas, menores o terceros
+  - uso de música o contenido de terceros
+approval:
+  required: true
+  note: nada se publica ni envía sin aprobación humana explícita
