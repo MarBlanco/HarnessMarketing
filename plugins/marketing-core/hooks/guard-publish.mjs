@@ -34,7 +34,30 @@ export function evaluateMcp(tool) {
   return hit ? ['ask', `La herramienta ${suffix} puede publicar, enviar, generar o borrar ("${hit}"). Requiere confirmación humana.`] : null;
 }
 
+// Nombres de secretos buscados en todo el texto del comando (no solo por palabra): cubre `cat .env`, $(<.env),
+// .env>/dev/stdout, HEAD:.env, python -c "open('.env')" y comillas partidas (.e''nv).
+const SECRET_IN_TEXT = [
+  /(?<![\w.-])\.env(?:\.[\w.-]*)?(?![\w-])/gi,
+  /(?<![\w.-])id_(?:rsa|dsa|ecdsa|ed25519)(?![\w-])/gi,
+  /(?<![\w-])\.(?:netrc|pgpass|credentials\.json)(?![\w-])/gi,
+  /(?<![\w.-])[\w.-]*(?:client_secret|credentials?|tokens?|secrets?)[\w.-]*\.json(?![\w-])/gi,
+];
+const GLOB_TO_SECRET = /(?<![\w.-])\.(?:e|en|env)[*?[]|(?<![\w.-])\.\[/i;
+const RECURSIVE_READ = /\b(?:grep|egrep|fgrep)\b[^|;&\n]*\s(?:-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\b|\bfindstr\b[^|;&\n]*\s\/s\b|\b(?:tar|zip|7z|robocopy|xcopy)\b/i;
+
+function secretInText(cmd) {
+  const flat = cmd.replace(/[`'"]/g, '');
+  for (const variant of [flat.replace(/\\/g, '/'), flat.replace(/\\/g, '')]) {
+    for (const re of SECRET_IN_TEXT) for (const m of variant.matchAll(re)) if (isSecretPath(m[0])) return m[0];
+    if (GLOB_TO_SECRET.test(variant)) return 'patrón que puede resolver a .env';
+  }
+  return null;
+}
+
 export function evaluateBash(cmd) {
+  const hidden = secretInText(cmd);
+  if (hidden) return ['deny', `El comando referencia un archivo de secretos o credenciales (${hidden}). No se leen ni copian.`];
+  if (RECURSIVE_READ.test(cmd)) return ['ask', 'Lectura recursiva o empaquetado: puede incluir archivos de secretos sin nombrarlos. Requiere confirmación humana.'];
   for (const seg of splitSegments(cmd)) {
     for (const raw of seg.split(/\s+/)) {
       const w = words(raw)[0];
