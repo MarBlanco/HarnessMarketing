@@ -11,13 +11,15 @@
 //   node bin/video.mjs timeline new --project <nombre> --platform reels|tiktok|shorts|stories|feed|horizontal --out <timeline.json>
 //   node bin/video.mjs timeline validate <timeline.json>
 //   node bin/video.mjs timeline stats <timeline.json>
-//   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run]
+//   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run] [--final] [--width 720] [--threads 2]
+//        por defecto liviano (720 px, 24 fps, 2 hilos, prioridad baja); --final = resolución del timeline
 //   node bin/video.mjs qc <video> [--platform reels]
 //   node bin/video.mjs sounds                                          efectos disponibles y dónde buscar música con licencia
 //   node bin/video.mjs sfx <whoosh|pop|click|hit|riser> --out <archivo.wav>
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { constants, setPriority } from 'node:os';
 import { catalog, extractFrames } from '../lib/catalog.mjs';
 import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib/captions.mjs';
 import { qcVideo } from '../lib/qc.mjs';
@@ -33,7 +35,7 @@ const flag = (n) => argv.includes(n);
 const positional = (skip = 0) => {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) { if (!['--json', '--run'].includes(argv[i])) i++; continue; }
+    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final'].includes(argv[i])) i++; continue; }
     out.push(argv[i]);
   }
   return out.slice(skip);
@@ -42,7 +44,7 @@ const readJson = (p) => JSON.parse(readFileSync(safeLocalFile(p), 'utf8'));
 const writeOut = (p, text) => { mkdirSync(dirname(resolve(p)), { recursive: true }); writeFileSync(p, text); };
 const die = (m, code = 1) => { console.error(m); process.exit(code); };
 
-function main() {
+async function main() {
   const [cmd, sub] = positional();
   if (!cmd) die('Uso: video.mjs <catalog|frames|transcribe|captions|timeline|render|qc|sounds|sfx> ... (ver el encabezado del archivo)', 2);
   if (['catalog', 'frames', 'render', 'qc', 'sfx'].includes(cmd) && !hasBinary('ffmpeg')) die('Falta ffmpeg (gratis, de código abierto): instalalo y volvé a intentar. Nada se ejecutó.', 2);
@@ -124,17 +126,25 @@ function main() {
     if (errs.length) die(`timeline inválido:\n- ${errs.join('\n- ')}`);
     const baseDir = dirname(resolve(file));
     const out = opt('--out', `${basename(file).replace(/\.json$/i, '')}.mp4`);
+    // Por defecto render liviano (720 px, 24 fps, 2 hilos, prioridad baja) para no saturar la PC; --final = resolución completa.
+    const lite = flag('--final') ? null : { width: Number(opt('--width', 720)), fps: 24, threads: Number(opt('--threads', 2)) };
+    const dims = lite ? { width: lite.width, height: Math.round((lite.width * t.height) / t.width / 2) * 2 } : { width: t.width, height: t.height };
     let ass = null;
     if (t.captions?.length) {
       ass = 'captions.ass';
-      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: t.width, height: t.height, font: opt('--font', 'Arial') }));
+      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: opt('--font', 'Arial') }));
     }
-    const r = buildRender(t, { baseDir, out, ass });
+    const r = buildRender(t, { baseDir, out, ass, lite });
     const line = `ffmpeg ${quoteForShell(r.args)}`;
     console.log(`Carpeta de trabajo: ${baseDir}\nDuración prevista: ${r.duration} s\n\n${line}\n`);
     if (flag('--run')) {
-      const p = spawnSync('ffmpeg', r.args, { cwd: baseDir, stdio: 'inherit' });
-      if (p.status !== 0) die(`ffmpeg terminó con código ${p.status}`, p.status ?? 1);
+      const code = await new Promise((res) => {
+        const c = spawn('ffmpeg', r.args, { cwd: baseDir, stdio: 'inherit' });
+        try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso: sigue con prioridad normal */ }
+        c.on('close', (k) => res(k ?? 1));
+        c.on('error', () => res(1));
+      });
+      if (code !== 0) die(`ffmpeg terminó con código ${code}`, code);
       console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
     } else console.log('No se ejecutó nada: corré el comando desde esa carpeta, o repetí con --run.');
     return;
@@ -160,4 +170,4 @@ function main() {
   die(`comando desconocido: ${cmd}`, 2);
 }
 
-try { main(); } catch (e) { die(`Error: ${e.message}`); }
+try { await main(); } catch (e) { die(`Error: ${e.message}`); }

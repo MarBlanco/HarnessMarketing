@@ -126,7 +126,7 @@ test('integración real: material sintético -> render con ffmpeg -> QC', { skip
   t.clips[0].out = 2; t.clips[2].in = 0; t.clips[2].out = 2;
   t.captions = fromScript('Prueba de subtítulos con palabras resaltadas', { start: 0, end: 4 });
   writeFileSync(join(d, 'tl.json'), JSON.stringify(t));
-  const r = spawnSync(process.execPath, [cli, 'render', join(d, 'tl.json'), '--out', 'out.mp4', '--run'], { encoding: 'utf8' });
+  const r = spawnSync(process.execPath, [cli, 'render', join(d, 'tl.json'), '--out', 'out.mp4', '--run', '--final'], { encoding: 'utf8' });
   assert.equal(r.status, 0, `${r.stdout.slice(-300)}\n${r.stderr.slice(-1200)}`);
   assert.ok(existsSync(join(d, 'out.mp4')));
   assert.ok(existsSync(join(d, 'captions.ass')));
@@ -157,4 +157,19 @@ test('entradas: se rechazan listas de reproducción y formatos que leen otros ar
 
 test('quoteForShell: PowerShell duplica también las comillas simples tipográficas', () => {
   assert.equal(quoteForShell(['a\u2019b'], 'powershell'), "'a\u2019\u2019b'");
+});
+
+test('modo liviano: baja resolución, pocos hilos, preset rápido, búsqueda en la entrada y sin ampliar a 2x', () => {
+  const t = sample();
+  t.width = 1080; t.height = 1920; t.clips[0].fx = { zoom: 'in', punch: true };
+  const r = buildRender(t, { baseDir: '.', out: 'o.mp4', verifyFiles: false, lite: { width: 720, fps: 24, threads: 2 } });
+  const a = r.args.join(' ');
+  assert.match(a, /-threads 2 -filter_threads 1 -filter_complex_threads 1/);
+  assert.match(a, /-preset veryfast -crf 28/);
+  assert.match(a, /-ss 0 -t 3 -protocol_whitelist file -i/);
+  assert.match(r.filter, /s=720x1280/);
+  assert.ok(!r.filter.includes('2160') && !r.filter.includes('3840'), 'sin ampliar a 2x');
+  assert.ok(!r.filter.includes('atrim=start'), 'sin atrim: ya se busca en la entrada');
+  const full = buildRender(t, { baseDir: '.', out: 'o.mp4', verifyFiles: false });
+  assert.ok(!full.args.includes('-threads') && full.args.includes('medium'));
 });

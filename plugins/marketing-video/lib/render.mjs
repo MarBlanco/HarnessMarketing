@@ -21,17 +21,26 @@ function videoFit(W, H, fit) {
 }
 
 // Devuelve { args, cwd, filter, duration, inputs }. baseDir resuelve rutas relativas de los clips.
-export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, preset = 'medium', crf = 18 } = {}) {
-  const { width: W, height: H, fps } = t;
+// Modo liviano (por defecto en el CLI): baja la resolución de salida, usa pocos hilos y un preset rápido para no saturar la PC.
+// `lite: { width: 720 }` recalcula el alto con la proporción del timeline; `lite: null` renderiza a la resolución completa.
+const even = (n) => Math.max(2, Math.round(n / 2) * 2);
+
+export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, lite = null, preset, crf } = {}) {
+  const fps = lite?.fps ?? t.fps;
+  const W = lite ? even(lite.width) : t.width;
+  const H = lite ? even((lite.width * t.height) / t.width) : t.height;
+  const pr = preset ?? (lite ? 'veryfast' : 'medium');
+  const q = crf ?? (lite ? 28 : 18);
   const abs = (p) => (verifyFiles ? probe(resolve(baseDir, p)).path : resolve(baseDir, p));
-  const args = ['-hide_banner', '-y'];
+  const args = ['-hide_banner', '-y', ...(lite ? ['-threads', String(lite.threads ?? 2), '-filter_threads', '1', '-filter_complex_threads', '1'] : [])];
   const inputs = [];
   const f = [];
 
   t.clips.forEach((c, i) => {
     const d = clipDuration(c);
-    if (c.type === 'image') args.push('-protocol_whitelist', 'file', '-i', abs(c.src));
-    else args.push('-protocol_whitelist', 'file', '-i', abs(c.src));
+    // Los videos se leen con búsqueda en la entrada (-ss/-t): no se decodifica lo que se descarta.
+    if (c.type === 'video') args.push('-ss', String(c.in), '-t', String(round(c.out - c.in)));
+    args.push('-protocol_whitelist', 'file', '-i', abs(c.src));
     inputs.push(c.src);
     const fx = c.fx ?? {};
     const chain = [];
@@ -39,19 +48,21 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
       const N = Math.max(1, Math.round(d * fps));
       const z = fx.zoom ?? 'in';
       const zexpr = z === 'out' ? `1.2-0.2*on/${N}` : z === 'none' ? '1' : `1+0.2*on/${N}`;
-      chain.push(`scale=${W * 2}:${H * 2}:force_original_aspect_ratio=increase,crop=${W * 2}:${H * 2}`);
+      const BW = even(W * 1.5), BH = even(H * 1.5);
+      chain.push(`scale=${BW}:${BH}:force_original_aspect_ratio=increase,crop=${BW}:${BH}`);
       chain.push(`zoompan=z='${zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${N}:s=${W}x${H}:fps=${fps}`);
     } else {
-      chain.push(`trim=start=${c.in}:end=${c.out}`, 'setpts=PTS-STARTPTS');
+      chain.push('setpts=PTS-STARTPTS');
       if (c.speed && c.speed !== 1) chain.push(`setpts=PTS/${c.speed}`);
       chain.push(...videoFit(W, H, fx.fit));
       if (fx.zoom && fx.zoom !== 'none') {
-        // movimiento suave sobre video: recorte progresivo centrado
+        // acercamiento o alejamiento suave sobre el tamaño de salida, sin ampliar antes a 2x (lo que agotaba la memoria)
         const N = Math.max(1, Math.round(d * fps));
-        const g = fx.zoom === 'out' ? `1.15-0.15*on/${N}` : `1+0.15*on/${N}`;
-        chain.push(`scale=${W * 2}:${H * 2}`, `zoompan=z='${g}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${fps}`);
+        const g = fx.zoom === 'out' ? `1.12-0.12*on/${N}` : `1+0.12*on/${N}`;
+        chain.push(`zoompan=z='${g}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${fps}`);
       }
     }
+    if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
     if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
     chain.push('setsar=1', `fps=${fps}`, 'format=yuv420p');
@@ -59,7 +70,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     f.push(`[${i}:v]${chain.join(',')}[v${i}]`);
     const hasAudio = c.type === 'video' && c.hasAudio !== false && !c.mute;
     if (hasAudio) {
-      const a = [`atrim=start=${c.in}:end=${c.out}`, 'asetpts=PTS-STARTPTS'];
+      const a = ['asetpts=PTS-STARTPTS'];
       if (c.speed && c.speed !== 1) a.push(`atempo=${c.speed}`);
       a.push('aresample=48000', 'aformat=channel_layouts=stereo');
       f.push(`[${i}:a]${a.join(',')}[a${i}]`);
@@ -117,7 +128,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
 
   const filter = f.join(';\n');
   args.push('-filter_complex', filter, '-map', `[${vlabel}]`, '-map', '[aout]',
-    '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(fps),
+    '-c:v', 'libx264', '-preset', pr, '-crf', String(q), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(fps),
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', String(round(total)), out);
   return { args, filter, duration: total, inputs };
 }

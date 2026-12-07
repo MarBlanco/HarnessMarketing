@@ -3,7 +3,7 @@
 import { getProfile } from './profiles.mjs';
 import { round } from './util.mjs';
 
-export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'wipeleft', 'wiperight', 'slideleft', 'slideright', 'circleopen', 'fadeblack'];
+export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'wipeleft', 'wiperight', 'slideleft', 'slideright', 'circleopen', 'fadeblack', 'smoothleft', 'smoothright', 'slideup', 'wipeup', 'zoomin', 'radial', 'squeezev', 'circleclose'];
 export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono'];
 export const ZOOMS = ['none', 'in', 'out'];
 export const FITS = ['fill', 'blur'];
