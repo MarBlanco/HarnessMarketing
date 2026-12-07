@@ -1,6 +1,6 @@
 ---
 name: video-producer
-description: Dirigir la producción completa de un video para redes (reel, TikTok, historia, short) a partir de varias imágenes, varios videos o uno largo y un brief - define objetivo, plataforma y formato, reparte el trabajo entre guionista, editor, acabado y control de calidad, y frena en las puertas de aprobación humana. Usar cuando la persona pide "armame un video", "editá estos clips", "hacé un reel con estas fotos" o "sacá cortes de este video largo".
+description: Dirigir la producción completa de un video para redes (reel, TikTok, historia, short) a partir de varias imágenes, varios videos o uno largo y un brief - define objetivo, plataforma y formato, reparte el trabajo entre guionista, editor, acabado y control de calidad, y frena en las puertas de aprobación humana. Usar cuando la persona pide "armame un video", "editá estos clips", "hacé un reel con estas fotos" o "sacá cortes de este video largo". Si el material son solo imágenes, delegar en photo-to-video.
 ---
 
 # Productor de video

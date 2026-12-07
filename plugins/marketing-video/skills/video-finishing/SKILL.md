@@ -18,6 +18,7 @@ Todo gratis y local; nada de servicios de pago ni descargas automáticas.
 ## Sonido
 
 - **Efectos:** `video.mjs sounds` lista los sintetizados (`whoosh`, `pop`, `click`, `hit`, `riser`); se declaran en `audio.sfx` con `at` (segundos). Son simples y sin licencia que cumplir. Para más calidad, la persona puede usar efectos de Freesound u otra biblioteca con licencia libre (anotarla).
+- **Música de terceros (canción conocida, "bajala de internet"):** negarse a descargarla; explicar que hay que usar música propia o con licencia; ofrecer los efectos sintetizados gratuitos y buscar pistas con licencia libre leyendo cada licencia.
 - **Música:** el harness no la genera. La persona aporta un archivo **con licencia**; se anota en `audio.music.license` y su fuente (el validador lo exige). `video.mjs sounds` lista dónde buscar; la licencia vigente de cada sitio **no está verificada aquí**: leerla pista por pista, y revisar atribución y uso comercial. En TikTok e Instagram las reglas para cuentas de empresa pueden limitar el uso de música: no asumir.
 - **Mezcla:** voz primero; música 0,15–0,3 con *ducking* automático; `loudnorm` a −14 LUFS de referencia. Sin voz, subir la música a 0,5–0,7 y dejar `duck: false`.
 

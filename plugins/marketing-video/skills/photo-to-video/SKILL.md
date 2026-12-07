@@ -1,6 +1,6 @@
 ---
 name: photo-to-video
-description: Convertir varias imágenes en un video profesional para redes - orden narrativo, duración por foto, movimiento (zoom), transiciones, texto, música y subtítulos - sin generar imágenes con IA. Usar cuando la persona adjunta fotos y pide "un video con estas fotos", "slideshow profesional", "reel de producto con imágenes" o "historia con fotos".
+description: Cuando el material son solo imágenes (sin clips de video), convertir varias imágenes en un video profesional para redes - orden narrativo, duración por foto, movimiento (zoom), transiciones, texto, música y subtítulos - sin generar imágenes con IA. Usar cuando la persona adjunta fotos y pide "un video con estas fotos", "slideshow profesional", "reel de producto con imágenes" o "historia con fotos".
 ---
 
 # Fotos a video
