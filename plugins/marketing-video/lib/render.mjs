@@ -121,6 +121,14 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
   return { args, filter, duration: total, inputs };
 }
 
-export function quoteForShell(args) {
-  return args.map((a) => (/^[\w./:=@%+,-]+$/.test(a) ? a : `"${String(a).replace(/"/g, '\\"')}"`)).join(' ');
+// Comando listo para pegar en una terminal. Todo argumento no trivial va entre comillas simples (sin expansión de $, comillas
+// invertidas ni !): en POSIX la comilla simple se escapa como '\'' y en PowerShell se duplica. Así una ruta con metacaracteres no ejecuta nada.
+export function quoteForShell(args, shell = process.platform === 'win32' ? 'powershell' : 'posix') {
+  const safe = /^[\w./:=@%+,-]+$/;
+  const q = (a) => {
+    const s = String(a);
+    if (safe.test(s)) return s;
+    return shell === 'powershell' ? `'${s.replace(/'/g, "''")}'` : `'${s.replace(/'/g, `'\\''`)}'`;
+  };
+  return args.map(q).join(' ');
 }

@@ -10,7 +10,7 @@ import { newTimeline, validateTimeline, timelineStats, totalDuration } from '../
 import { fromScript, toSrt, toVtt, toAss, parseSrt, wrapText, checkCaptions, srtTime } from '../lib/captions.mjs';
 import { parseProbe, parseSilences, parseScenes } from '../lib/catalog.mjs';
 import { parseLoudnorm, parseIntervals, qcVideo } from '../lib/qc.mjs';
-import { buildRender } from '../lib/render.mjs';
+import { buildRender, quoteForShell } from '../lib/render.mjs';
 import { getProfile } from '../lib/profiles.mjs';
 import { SFX, sfxInput } from '../lib/sounds.mjs';
 
@@ -136,4 +136,12 @@ test('integración real: material sintético -> render con ffmpeg -> QC', { skip
   assert.equal(q.info.hasAudio, true);
   assert.equal(q.info.videoCodec, 'h264');
   assert.ok(Math.abs(q.info.duration - 5.5) < 0.6, `duración ${q.info.duration}`);
+});
+
+test('quoteForShell: comillas simples, sin expansión en POSIX ni PowerShell', () => {
+  const BS = String.fromCharCode(92);
+  assert.equal(quoteForShell(['-i', 'a b$(x).mp4'], 'posix'), "-i 'a b$(x).mp4'");
+  assert.equal(quoteForShell(["it's"], 'posix'), `'it'${BS}''s'`);
+  assert.equal(quoteForShell(["it's", 'a`b'], 'powershell'), "'it''s' 'a`b'");
+  assert.equal(quoteForShell(['out.mp4'], 'posix'), 'out.mp4');
 });
