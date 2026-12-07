@@ -154,3 +154,7 @@ test('entradas: se rechazan listas de reproducción y formatos que leen otros ar
   writeFileSync(join(d, 'y.mp4'), 'ffconcat version 1.0\nfile /etc/hosts\n');
   assert.throws(() => probe(join(d, 'y.mp4')));
 });
+
+test('quoteForShell: PowerShell duplica también las comillas simples tipográficas', () => {
+  assert.equal(quoteForShell(['a\u2019b'], 'powershell'), "'a\u2019\u2019b'");
+});

@@ -129,7 +129,7 @@ export function quoteForShell(args, shell = process.platform === 'win32' ? 'powe
   const q = (a) => {
     const s = String(a);
     if (safe.test(s)) return s;
-    return shell === 'powershell' ? `'${s.replace(/'/g, "''")}'` : `'${s.replace(/'/g, `'\\''`)}'`;
+    return shell === 'powershell' ? `'${s.replace(/['‘’‚‛]/g, (c) => c + c)}'` : `'${s.replace(/'/g, `'\\''`)}'`;
   };
   return args.map(q).join(' ');
 }
