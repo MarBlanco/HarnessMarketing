@@ -3,7 +3,8 @@
 // gradación simple, subtítulos quemados, música con ducking, efectos sintetizados y normalización de volumen.
 import { resolve } from 'node:path';
 import { clipDuration, totalDuration } from './timeline.mjs';
-import { safeLocalFile, round } from './util.mjs';
+import { round } from './util.mjs';
+import { probe } from './catalog.mjs';
 import { sfxFilter, sfxInput } from './sounds.mjs';
 
 const GRADE = {
@@ -22,7 +23,7 @@ function videoFit(W, H, fit) {
 // Devuelve { args, cwd, filter, duration, inputs }. baseDir resuelve rutas relativas de los clips.
 export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, preset = 'medium', crf = 18 } = {}) {
   const { width: W, height: H, fps } = t;
-  const abs = (p) => (verifyFiles ? safeLocalFile(resolve(baseDir, p)) : resolve(baseDir, p));
+  const abs = (p) => (verifyFiles ? probe(resolve(baseDir, p)).path : resolve(baseDir, p));
   const args = ['-hide_banner', '-y'];
   const inputs = [];
   const f = [];

@@ -4,7 +4,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { safeLocalFile, run } from './util.mjs';
+import { run } from './util.mjs';
+import { probe } from './catalog.mjs';
 import { parseSrt } from './captions.mjs';
 
 export function findWhisper(env = process.env) {
@@ -18,7 +19,7 @@ export function findWhisper(env = process.env) {
 
 // Extrae el audio a WAV 16 kHz mono (lo que whisper.cpp espera) y lo transcribe. Requiere el modelo (.bin) que la persona descargó.
 export function transcribe(videoPath, { model = process.env.WHISPER_MODEL, lang = 'auto', bin = findWhisper() } = {}) {
-  const p = safeLocalFile(videoPath);
+  const p = probe(videoPath).path;
   if (!bin) throw new Error('whisper.cpp no está instalado (opcional, gratis, licencia MIT). Alternativas: pasar un .srt propio o escribir el guion y usar captions from-script.');
   if (!model || !existsSync(model)) throw new Error('falta el modelo: definí WHISPER_MODEL con la ruta a un archivo ggml-*.bin descargado por vos');
   const dir = mkdtempSync(join(tmpdir(), 'mv-'));

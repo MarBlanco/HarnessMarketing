@@ -2,7 +2,7 @@
 // Todo local y gratis. Claude no "oye" ni "ve" el archivo: trabaja con estas mediciones y con los fotogramas que se le muestren.
 import { basename, extname, join } from 'node:path';
 import { mkdirSync } from 'node:fs';
-import { safeLocalFile, run, round } from './util.mjs';
+import { safeMediaFile, run, round } from './util.mjs';
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.bmp', '.gif', '.tif', '.tiff']);
 
@@ -29,11 +29,16 @@ export function parseProbe(json, path) {
   };
 }
 
+// Formatos que leen otros archivos o recursos a través de ffmpeg: nunca se aceptan, aunque la extensión parezca un medio.
+const FORBIDDEN_FORMATS = /(^|,)(hls|applehttp|concat|ffconcat|sdp|rtsp|dash|webvtt|srt|ass|lavfi|image2pipe)(,|$)/i;
+
 export function probe(path) {
-  const p = safeLocalFile(path);
+  const p = safeMediaFile(path);
   const r = run('ffprobe', ['-v', 'error', '-protocol_whitelist', 'file', '-print_format', 'json', '-show_format', '-show_streams', '-i', p]);
   if (r.status !== 0) throw new Error(`ffprobe falló: ${r.stderr.trim().split('\n').pop()}`);
-  return parseProbe(JSON.parse(r.stdout), p);
+  const json = JSON.parse(r.stdout);
+  if (FORBIDDEN_FORMATS.test(json.format?.format_name ?? '')) throw new Error(`formato no admitido (${json.format.format_name}): podría leer otros archivos`);
+  return parseProbe(json, p);
 }
 
 export function parseSilences(stderr) {
@@ -58,20 +63,20 @@ export function parseScenes(stderr) {
 }
 
 export function detectSilences(path, { noise = '-35dB', minDur = 0.5 } = {}) {
-  const p = safeLocalFile(path);
+  const p = probe(path).path;
   const r = run('ffmpeg', ['-hide_banner', '-nostats', '-protocol_whitelist', 'file', '-i', p, '-vn', '-af', `silencedetect=n=${noise}:d=${minDur}`, '-f', 'null', '-']);
   return parseSilences(r.stderr);
 }
 
 export function detectScenes(path, { threshold = 0.3 } = {}) {
-  const p = safeLocalFile(path);
+  const p = probe(path).path;
   const r = run('ffmpeg', ['-hide_banner', '-nostats', '-protocol_whitelist', 'file', '-i', p, '-an', '-vf', `select='gt(scene,${threshold})',showinfo`, '-f', 'null', '-']);
   return parseScenes(r.stderr);
 }
 
 // Fotogramas de muestra (uno cada `every` segundos) para que Claude los mire con su visión; devuelve el patrón de archivos.
 export function extractFrames(path, outDir, { every = 2, maxFrames = 24, width = 480 } = {}) {
-  const p = safeLocalFile(path);
+  const p = probe(path).path;
   mkdirSync(outDir, { recursive: true });
   const base = basename(p, extname(p)).replace(/[^\w-]+/g, '_');
   const pattern = join(outDir, `${base}_%03d.jpg`);

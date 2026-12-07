@@ -145,3 +145,12 @@ test('quoteForShell: comillas simples, sin expansión en POSIX ni PowerShell', (
   assert.equal(quoteForShell(["it's", 'a`b'], 'powershell'), "'it''s' 'a`b'");
   assert.equal(quoteForShell(['out.mp4'], 'posix'), 'out.mp4');
 });
+
+test('entradas: se rechazan listas de reproducción y formatos que leen otros archivos', { skip: !ff }, async () => {
+  const { probe } = await import('../lib/catalog.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'mvs-'));
+  writeFileSync(join(d, 'x.m3u8'), '#EXTM3U\n#EXTINF:1,\nfile:///etc/hosts\n');
+  assert.throws(() => probe(join(d, 'x.m3u8')), /extensión no admitida/);
+  writeFileSync(join(d, 'y.mp4'), 'ffconcat version 1.0\nfile /etc/hosts\n');
+  assert.throws(() => probe(join(d, 'y.mp4')));
+});

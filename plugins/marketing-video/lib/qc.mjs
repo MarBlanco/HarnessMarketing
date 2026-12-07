@@ -1,6 +1,6 @@
 // Control de calidad del video terminado: mediciones objetivas con ffmpeg + reglas sobre el formato.
 // No reemplaza ver el video completo ni la revisión humana: detecta lo medible (volumen, negros, congelados, formato).
-import { safeLocalFile, run, round } from './util.mjs';
+import { run, round } from './util.mjs';
 import { probe } from './catalog.mjs';
 import { getProfile } from './profiles.mjs';
 
@@ -26,8 +26,8 @@ export function parseIntervals(stderr, startKey, endKey) {
 }
 
 export function qcVideo(path, { platform = 'reels', target = -14 } = {}) {
-  const p = safeLocalFile(path);
-  const info = probe(p);
+  const info = probe(path);
+  const p = info.path;
   const prof = getProfile(platform);
   const issues = [];
   const add = (level, msg) => issues.push({ level, msg });

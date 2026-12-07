@@ -25,3 +25,13 @@ export function hasBinary(cmd) {
   const r = spawnSync(cmd, ['-version'], { encoding: 'utf8' });
   return !r.error && r.status === 0;
 }
+
+// Extensiones de medios admitidas como entrada de ffmpeg. Listas de reproducción (m3u8, ffconcat, sdp...) y texto quedan fuera:
+// podrían hacer que ffmpeg lea otros archivos locales a través de sus demuxers.
+export const MEDIA_EXT = new Set(['.mp4', '.m4v', '.mov', '.mkv', '.webm', '.avi', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.tif', '.tiff', '.wav', '.mp3', '.m4a', '.aac', '.flac', '.ogg', '.opus']);
+export function safeMediaFile(p) {
+  safeLocalFile(p);
+  const ext = p.slice(p.lastIndexOf('.')).toLowerCase();
+  if (!MEDIA_EXT.has(ext)) throw new Error(`extensión no admitida como medio: ${ext}`);
+  return p;
+}
