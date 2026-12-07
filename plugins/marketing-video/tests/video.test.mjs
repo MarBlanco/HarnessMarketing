@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { safeLocalFile, hasBinary } from '../lib/util.mjs';
+import { newTimeline, validateTimeline, timelineStats, totalDuration } from '../lib/timeline.mjs';
+import { fromScript, toSrt, toVtt, toAss, parseSrt, wrapText, checkCaptions, srtTime } from '../lib/captions.mjs';
+import { parseProbe, parseSilences, parseScenes } from '../lib/catalog.mjs';
+import { parseLoudnorm, parseIntervals, qcVideo } from '../lib/qc.mjs';
+import { buildRender } from '../lib/render.mjs';
+import { getProfile } from '../lib/profiles.mjs';
+import { SFX, sfxInput } from '../lib/sounds.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const cli = join(here, '..', 'bin', 'video.mjs');
+const ff = hasBinary('ffmpeg');
+
+function sample() {
+  const t = newTimeline({ project: 'demo', platform: 'reels' });
+  t.clips = [
+    { id: 'a', type: 'video', src: 'a.mp4', in: 0, out: 3, fx: { punch: true, grade: 'warm' } },
+    { id: 'b', type: 'image', src: 'b.png', duration: 2, fx: { zoom: 'in' }, transition: { type: 'fade', dur: 0.5 } },
+    { id: 'c', type: 'video', src: 'a.mp4', in: 1, out: 3, speed: 1, transition: { type: 'cut' } },
+  ];
+  t.captions = fromScript('Esto es una prueba de subtítulos con palabras resaltadas para redes', { start: 0, end: 5 });
+  t.audio = { music: { src: 'm.wav', volume: 0.2, license: 'propia, sintetizada' }, sfx: [{ at: 2.5, kind: 'whoosh' }, { at: 0.2, kind: 'pop' }], loudness: -14 };
+  return t;
+}
+
+test('safeLocalFile rechaza URL, protocolos y opciones', () => {
+  for (const bad of ['http://x/y.mp4', 'concat:a|b', 'lavfi:testsrc', '-i', '', 'no-existe.mp4']) assert.throws(() => safeLocalFile(bad), undefined, bad);
+  const d = mkdtempSync(join(tmpdir(), 'mvt-'));
+  const f = join(d, 'x.txt');
+  writeFileSync(f, 'x');
+  assert.equal(safeLocalFile(f), f);
+});
+
+test('timeline: válido y duración con solape de transición', () => {
+  const t = sample();
+  assert.deepEqual(validateTimeline(t), []);
+  assert.equal(totalDuration(t), 3 + 2 - 0.5 + 2);
+  assert.equal(timelineStats(t).cuts, 2);
+});
+
+test('timeline: errores claros', () => {
+  const t = sample();
+  t.clips[0].out = 0; t.clips[1].transition = { type: 'magia' }; t.clips[2].id = 'a'; t.audio.music.license = '';
+  const e = validateTimeline(t).join('|');
+  assert.match(e, /in\/out inválidos/); assert.match(e, /transición desconocida/); assert.match(e, /id repetido/); assert.match(e, /license/);
+  assert.ok(validateTimeline({ version: 1, platform: 'x', width: 1081, height: 1920, fps: 30, clips: [] }).length >= 3);
+});
+
+test('timeline stats avisa gancho lento, sin subtítulos ni sonido y plataforma verificada', () => {
+  const t = newTimeline({ project: 'p', platform: 'tiktok' });
+  t.clips = [{ id: 'a', type: 'video', src: 'a.mp4', in: 0, out: 200 }];
+  const w = timelineStats(t).warnings.join('|');
+  assert.match(w, /primeros 3 s/); assert.match(w, /sin subtítulos/); assert.match(w, /sin música/); assert.match(w, /máximo conocido de tiktok es 180/);
+  assert.equal(getProfile('tiktok').verificado, true);
+  assert.equal(getProfile('reels').verificado, false);
+  assert.throws(() => getProfile('x'));
+});
+
+test('subtítulos: fromScript respeta 2 líneas y reparte el tiempo; SRT/VTT/ASS', () => {
+  const caps = fromScript('uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos', { start: 0, end: 12 });
+  assert.ok(caps.length >= 2);
+  for (const c of caps) assert.ok(wrapText(c.text).length <= 2);
+  assert.equal(caps.at(-1).end, 12);
+  assert.equal(srtTime(3661.5), '01:01:01,500');
+  assert.match(toSrt(caps), /^1\n00:00:00,000 --> /);
+  assert.match(toVtt(caps), /^WEBVTT/);
+  const ass = toAss(caps, { width: 1080, height: 1920 });
+  assert.match(ass, /PlayResY: 1920/); assert.match(ass, /\{\\k\d+\}uno/); assert.match(ass, /Dialogue: 0,0:00:00\.00,/);
+  assert.deepEqual(parseSrt(toSrt(caps)).map((c) => c.text), caps.map((c) => wrapText(c.text).join(' ')));
+  assert.match(checkCaptions([{ start: 0, end: 0.3, text: 'texto bastante largo para leer' }]).join(), /poco para leerlo/);
+});
+
+test('parsers de ffprobe, silencios, escenas, loudnorm', () => {
+  const p = parseProbe({ streams: [{ codec_type: 'video', width: 1080, height: 1920, r_frame_rate: '30000/1001', codec_name: 'h264' }, { codec_type: 'audio', codec_name: 'aac' }], format: { duration: '12.5' } }, 'x.mp4');
+  assert.deepEqual([p.kind, p.duration, p.fps, p.hasAudio, p.orientation], ['video', 12.5, 29.97, true, 'vertical']);
+  const rot = parseProbe({ streams: [{ codec_type: 'video', width: 1920, height: 1080, r_frame_rate: '30/1', side_data_list: [{ rotation: -90 }] }], format: { duration: '3' } }, 'y.mov');
+  assert.equal(rot.orientation, 'vertical');
+  assert.equal(parseProbe({ streams: [{ codec_type: 'video', width: 10, height: 10, r_frame_rate: '25/1' }], format: {} }, 'a.png').kind, 'image');
+  assert.deepEqual(parseSilences('[silencedetect] silence_start: 1.5\n[silencedetect] silence_end: 3.25 | silence_duration: 1.75'), [{ start: 1.5, end: 3.25 }]);
+  assert.deepEqual(parseScenes('[Parsed_showinfo_1 @ 0x1] n: 0 pts: 1 pts_time:2.5 pos'), [2.5]);
+  assert.deepEqual(parseLoudnorm('x {\n "input_i" : "-20.1",\n "input_tp" : "-3.0",\n "input_lra" : "5" }'), { integrated: -20.1, truePeak: -3, range: 5 });
+  assert.deepEqual(parseIntervals('black_start:1 black_end:2.5', 'black_start', 'black_end'), [{ start: 1, end: 2.5 }]);
+});
+
+test('render: arma filtros con cortes, transición, punch, ken burns, subtítulos, música con ducking y efectos', () => {
+  const r = buildRender(sample(), { baseDir: '.', out: 'o.mp4', ass: 'captions.ass', verifyFiles: false });
+  const f = r.filter;
+  for (const s of ['zoompan', 'xfade=transition=fade', 'acrossfade', 'concat=n=2', 'crop=iw/1.15', 'ass=captions.ass', 'sidechaincompress', 'adelay=2500|2500', 'loudnorm=I=-14', 'colorbalance']) assert.ok(f.includes(s), s);
+  assert.ok(r.args.includes('+faststart') && r.args.includes('yuv420p'));
+  assert.equal(r.duration, 6.5);
+  assert.equal(r.args.filter((x) => x === '-protocol_whitelist').length >= 4, true);
+});
+
+test('efectos: todos tienen receta', () => {
+  for (const k of Object.keys(SFX)) assert.match(sfxInput(k), /=/);
+  assert.throws(() => sfxInput('nada'));
+});
+
+test('CLI: sin ffmpeg-dependientes — timeline new/validate/stats y captions', { skip: !ff }, () => {
+  const d = mkdtempSync(join(tmpdir(), 'mvc-'));
+  const tl = join(d, 'tl.json');
+  const run = (...a) => spawnSync(process.execPath, [cli, ...a], { encoding: 'utf8' });
+  assert.equal(run('timeline', 'new', '--project', 'x', '--platform', 'tiktok', '--out', tl).status, 0);
+  assert.equal(run('timeline', 'validate', tl).status, 1);
+  const c = join(d, 'c.json');
+  assert.equal(run('captions', 'from-script', '--text', 'hola mundo esto es una prueba', '--out', c).status, 0);
+  assert.equal(JSON.parse(readFileSync(c, 'utf8'))[0].words.length > 0, true);
+  assert.match(run('sounds').stdout, /whoosh/);
+});
+
+test('integración real: material sintético -> render con ffmpeg -> QC', { skip: !ff, timeout: 240000 }, () => {
+  const d = mkdtempSync(join(tmpdir(), 'mvr-'));
+  const ffm = (...a) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-y', ...a], { cwd: d, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr.slice(-400)); };
+  ffm('-f', 'lavfi', '-i', 'testsrc2=s=1280x720:r=30:d=4', '-f', 'lavfi', '-i', 'sine=f=440:d=4', '-shortest', '-pix_fmt', 'yuv420p', 'a.mp4');
+  ffm('-f', 'lavfi', '-i', 'color=c=0x2255aa:s=1600x1200:d=1', '-frames:v', '1', 'b.png');
+  ffm('-f', 'lavfi', '-i', 'sine=f=220:d=10', 'm.wav');
+  const t = sample();
+  t.width = 540; t.height = 960; t.fps = 24;
+  t.clips[0].out = 2; t.clips[2].in = 0; t.clips[2].out = 2;
+  t.captions = fromScript('Prueba de subtítulos con palabras resaltadas', { start: 0, end: 4 });
+  writeFileSync(join(d, 'tl.json'), JSON.stringify(t));
+  const r = spawnSync(process.execPath, [cli, 'render', join(d, 'tl.json'), '--out', 'out.mp4', '--run'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, `${r.stdout.slice(-300)}\n${r.stderr.slice(-1200)}`);
+  assert.ok(existsSync(join(d, 'out.mp4')));
+  assert.ok(existsSync(join(d, 'captions.ass')));
+  const q = qcVideo(join(d, 'out.mp4'), { platform: 'reels' });
+  assert.equal(q.info.kind, 'video');
+  assert.equal(q.info.width, 540);
+  assert.equal(q.info.hasAudio, true);
+  assert.equal(q.info.videoCodec, 'h264');
+  assert.ok(Math.abs(q.info.duration - 5.5) < 0.6, `duración ${q.info.duration}`);
+});

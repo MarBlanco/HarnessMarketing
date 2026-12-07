@@ -1,0 +1,38 @@
+format: video-edit
+version: 1
+platform: reels|tiktok|shorts|stories
+risk_tier: medium
+description: >
+  Video editado a partir de imágenes o videos de la persona (no generado con IA): guion, línea de tiempo neutra, subtítulos, sonido y control de calidad, con aprobación humana antes del render y antes de publicar.
+required_inputs:
+  - brand.json del cliente activo
+  - archivos locales de imagen o video con derechos confirmados
+  - objetivo, plataforma, duración y llamado a la acción
+  - licencia y origen de cada pista de música o efecto que no sea sintetizado
+structure:
+  - gancho claro en los primeros 3 segundos
+  - guion por escenas con lo que se ve, lo que se dice y el texto en pantalla
+  - timeline.json válido (version 1) con clips, subtítulos y audio
+  - subtítulos de máx. 2 líneas, dentro de la zona segura
+  - llamado a la acción único y sostenido al cierre
+  - informe de control de calidad con lo medido y lo no comprobado
+claims_policy:
+  source_required_for: [cifras, porcentajes, precios, plazos, promesas, comparaciones, respaldo científico]
+  source_marker: "[fuente: ...] | [dato del cliente] | [hipótesis]"
+  no_fabricated_testimonials: true
+  no_invented_metrics: true
+  urgency_must_be_real: true
+  no_ai_generated_people_or_scenes_presented_as_real: true
+platform_facts:
+  source: perfiles de plugins/marketing-video/lib/profiles.mjs y references de short-video-script, con URL y fecha
+  rule: lo no verificado se marca «no verificado»; no prometer duraciones ni formatos que no estén ahí
+gates: [M1, M2, M3, M4]
+human_review_required_when:
+  - personas identificables, menores o terceros en imagen o voz
+  - música, imágenes o clips de terceros
+  - promociones, descuentos o precios
+  - afirmaciones de salud, seguridad o resultados
+  - temas listados en limits.requiresHumanReview del cliente
+approval:
+  required: true
+  note: nada se renderiza para publicar ni se publica sin aprobación humana explícita en las puertas 1, 2 y 3

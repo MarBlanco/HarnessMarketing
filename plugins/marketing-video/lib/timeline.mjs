@@ -1,0 +1,103 @@
+// timeline.json: contrato neutro de edición. Cualquier app (o ffmpeg vía render.mjs) lo puede consumir.
+// Tiempos en segundos. Los clips se encadenan en orden; la transición de un clip une con el anterior.
+import { getProfile } from './profiles.mjs';
+import { round } from './util.mjs';
+
+export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'wipeleft', 'wiperight', 'slideleft', 'slideright', 'circleopen', 'fadeblack'];
+export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono'];
+export const ZOOMS = ['none', 'in', 'out'];
+export const FITS = ['fill', 'blur'];
+export const SFX_KINDS = ['whoosh', 'pop', 'riser', 'hit', 'click'];
+
+export function newTimeline({ project, platform = 'reels' } = {}) {
+  const p = getProfile(platform);
+  return { version: 1, project: project ?? 'proyecto', platform, width: p.width, height: p.height, fps: p.fps, clips: [], captions: [], audio: { music: null, sfx: [], loudness: -14 } };
+}
+
+const num = (x) => typeof x === 'number' && Number.isFinite(x);
+
+export function clipDuration(c) {
+  if (c.type === 'image') return c.duration;
+  return (c.out - c.in) / (c.speed ?? 1);
+}
+
+// Duración total real: las transiciones con solape restan su duración.
+export function totalDuration(t) {
+  let total = 0;
+  t.clips.forEach((c, i) => {
+    const d = clipDuration(c);
+    const tr = c.transition;
+    total += d - (i > 0 && tr && tr.type && tr.type !== 'cut' ? Math.min(tr.dur ?? 0.4, d, clipDuration(t.clips[i - 1])) : 0);
+  });
+  return round(total);
+}
+
+export function validateTimeline(t) {
+  const errors = [];
+  const e = (m) => errors.push(m);
+  if (!t || typeof t !== 'object') return ['la línea de tiempo no es un objeto'];
+  if (t.version !== 1) e('version debe ser 1');
+  try { getProfile(t.platform); } catch (x) { e(x.message); }
+  for (const k of ['width', 'height', 'fps']) if (!num(t[k]) || t[k] <= 0) e(`${k} debe ser un número positivo`);
+  if (num(t.width) && t.width % 2) e('width debe ser par (H.264)');
+  if (num(t.height) && t.height % 2) e('height debe ser par (H.264)');
+  if (!Array.isArray(t.clips) || !t.clips.length) e('clips: debe haber al menos un clip');
+  const ids = new Set();
+  (t.clips ?? []).forEach((c, i) => {
+    const w = `clips[${i}]`;
+    if (!c.id || typeof c.id !== 'string') e(`${w}: falta id`);
+    else if (ids.has(c.id)) e(`${w}: id repetido ${c.id}`);
+    else ids.add(c.id);
+    if (!c.src || typeof c.src !== 'string') e(`${w}: falta src`);
+    if (!['video', 'image'].includes(c.type)) e(`${w}: type debe ser video o image`);
+    if (c.type === 'image') { if (!num(c.duration) || c.duration <= 0) e(`${w}: la imagen necesita duration > 0`); }
+    else {
+      if (!num(c.in) || !num(c.out) || c.in < 0 || c.out <= c.in) e(`${w}: in/out inválidos (0 <= in < out)`);
+      if (c.speed !== undefined && (!num(c.speed) || c.speed < 0.25 || c.speed > 4)) e(`${w}: speed entre 0.25 y 4`);
+    }
+    const fx = c.fx ?? {};
+    if (fx.grade && !GRADES.includes(fx.grade)) e(`${w}: grade desconocido ${fx.grade}`);
+    if (fx.zoom && !ZOOMS.includes(fx.zoom)) e(`${w}: zoom desconocido ${fx.zoom}`);
+    if (fx.fit && !FITS.includes(fx.fit)) e(`${w}: fit desconocido ${fx.fit}`);
+    if (c.transition) {
+      if (!TRANSITIONS.includes(c.transition.type)) e(`${w}: transición desconocida ${c.transition.type}`);
+      if (c.transition.type !== 'cut' && c.transition.dur !== undefined && (!num(c.transition.dur) || c.transition.dur < 0.1 || c.transition.dur > 2)) e(`${w}: transition.dur entre 0.1 y 2`);
+      if (i === 0 && c.transition.type !== 'cut') e(`${w}: el primer clip no puede llevar transición`);
+    }
+  });
+  const total = errors.length ? 0 : totalDuration(t);
+  (t.captions ?? []).forEach((c, i) => {
+    if (!num(c.start) || !num(c.end) || c.end <= c.start) e(`captions[${i}]: start/end inválidos`);
+    else if (total && c.start > total + 0.001) e(`captions[${i}]: empieza después del final del video`);
+    if (typeof c.text !== 'string' || !c.text.trim()) e(`captions[${i}]: falta text`);
+  });
+  const a = t.audio ?? {};
+  if (a.music) {
+    if (!a.music.src) e('audio.music.src faltante');
+    if (a.music.volume !== undefined && (!num(a.music.volume) || a.music.volume < 0 || a.music.volume > 1)) e('audio.music.volume entre 0 y 1');
+    if (!a.music.license || typeof a.music.license !== 'string') e('audio.music.license: anotá de dónde viene la música y su licencia (la responsabilidad es de quien publica)');
+  }
+  (a.sfx ?? []).forEach((s, i) => {
+    if (!SFX_KINDS.includes(s.kind)) e(`audio.sfx[${i}]: kind desconocido ${s.kind}`);
+    if (!num(s.at) || s.at < 0) e(`audio.sfx[${i}]: at inválido`);
+  });
+  if (a.loudness !== undefined && (!num(a.loudness) || a.loudness > -5 || a.loudness < -30)) e('audio.loudness entre -30 y -5 LUFS');
+  return errors;
+}
+
+// Mide ritmo y devuelve avisos (no bloquean). Los umbrales son criterios editoriales, no datos de plataforma.
+export function timelineStats(t) {
+  const durs = t.clips.map(clipDuration);
+  const total = totalDuration(t);
+  const warnings = [];
+  const avg = durs.length ? total / durs.length : 0;
+  if (durs[0] > 3) warnings.push(`el primer plano dura ${round(durs[0], 1)} s: el gancho debería quedar claro en los primeros 3 s`);
+  if (avg > 6) warnings.push(`plano medio de ${round(avg, 1)} s: ritmo lento para video corto (probá cortar o mover la cámara con zoom)`);
+  durs.forEach((d, i) => { if (d < 0.4) warnings.push(`clips[${i}] dura ${round(d, 2)} s: demasiado corto para leerse`); });
+  const p = getProfile(t.platform);
+  if (p.maxSeconds && total > p.maxSeconds) warnings.push(`dura ${total} s y el máximo conocido de ${t.platform} es ${p.maxSeconds} s (${p.verificado ? 'verificado' : 'no verificado'})`);
+  if (!t.captions?.length) warnings.push('sin subtítulos: la mayoría mira sin sonido');
+  if (!t.audio?.music && !t.audio?.sfx?.length) warnings.push('sin música ni efectos: considerá un colchón sonoro y efectos en los cortes');
+  const kinds = new Set(t.clips.map((c) => c.src));
+  return { total, clips: t.clips.length, cuts: Math.max(0, t.clips.length - 1), avgShot: round(avg, 2), cutsPerMinute: total ? round(((t.clips.length - 1) / total) * 60, 1) : 0, sources: kinds.size, captions: t.captions?.length ?? 0, warnings };
+}

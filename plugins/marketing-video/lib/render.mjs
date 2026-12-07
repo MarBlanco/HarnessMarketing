@@ -1,0 +1,126 @@
+// timeline.json -> argumentos de ffmpeg. Por defecto SOLO se imprime el comando (un humano lo corre); el CLI tiene --run opcional.
+// Conserva el audio original de cada clip, ajusta imágenes con movimiento (Ken Burns), transiciones reales, punch-in,
+// gradación simple, subtítulos quemados, música con ducking, efectos sintetizados y normalización de volumen.
+import { resolve } from 'node:path';
+import { clipDuration, totalDuration } from './timeline.mjs';
+import { safeLocalFile, round } from './util.mjs';
+import { sfxFilter, sfxInput } from './sounds.mjs';
+
+const GRADE = {
+  none: '',
+  warm: 'eq=contrast=1.06:saturation=1.15,colorbalance=rs=0.04:bs=-0.04',
+  cool: 'eq=contrast=1.06:saturation=1.05,colorbalance=rs=-0.04:bs=0.05',
+  contrast: 'eq=contrast=1.15:saturation=1.1',
+  mono: 'hue=s=0,eq=contrast=1.1',
+};
+
+function videoFit(W, H, fit) {
+  if (fit === 'blur') return [`split[bga][fga];[bga]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=25:3[bg];[fga]scale=${W}:${H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2`];
+  return [`scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`];
+}
+
+// Devuelve { args, cwd, filter, duration, inputs }. baseDir resuelve rutas relativas de los clips.
+export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, preset = 'medium', crf = 18 } = {}) {
+  const { width: W, height: H, fps } = t;
+  const abs = (p) => (verifyFiles ? safeLocalFile(resolve(baseDir, p)) : resolve(baseDir, p));
+  const args = ['-hide_banner', '-y'];
+  const inputs = [];
+  const f = [];
+
+  t.clips.forEach((c, i) => {
+    const d = clipDuration(c);
+    if (c.type === 'image') args.push('-protocol_whitelist', 'file', '-i', abs(c.src));
+    else args.push('-protocol_whitelist', 'file', '-i', abs(c.src));
+    inputs.push(c.src);
+    const fx = c.fx ?? {};
+    const chain = [];
+    if (c.type === 'image') {
+      const N = Math.max(1, Math.round(d * fps));
+      const z = fx.zoom ?? 'in';
+      const zexpr = z === 'out' ? `1.2-0.2*on/${N}` : z === 'none' ? '1' : `1+0.2*on/${N}`;
+      chain.push(`scale=${W * 2}:${H * 2}:force_original_aspect_ratio=increase,crop=${W * 2}:${H * 2}`);
+      chain.push(`zoompan=z='${zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${N}:s=${W}x${H}:fps=${fps}`);
+    } else {
+      chain.push(`trim=start=${c.in}:end=${c.out}`, 'setpts=PTS-STARTPTS');
+      if (c.speed && c.speed !== 1) chain.push(`setpts=PTS/${c.speed}`);
+      chain.push(...videoFit(W, H, fx.fit));
+      if (fx.zoom && fx.zoom !== 'none') {
+        // movimiento suave sobre video: recorte progresivo centrado
+        const N = Math.max(1, Math.round(d * fps));
+        const g = fx.zoom === 'out' ? `1.15-0.15*on/${N}` : `1+0.15*on/${N}`;
+        chain.push(`scale=${W * 2}:${H * 2}`, `zoompan=z='${g}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${fps}`);
+      }
+    }
+    if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
+    if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
+    chain.push('setsar=1', `fps=${fps}`, 'format=yuv420p');
+    // los filtros con split necesitan etiquetas: si el primer elemento ya las trae, se une con comas igual (ffmpeg lo admite en una cadena)
+    f.push(`[${i}:v]${chain.join(',')}[v${i}]`);
+    const hasAudio = c.type === 'video' && c.hasAudio !== false && !c.mute;
+    if (hasAudio) {
+      const a = [`atrim=start=${c.in}:end=${c.out}`, 'asetpts=PTS-STARTPTS'];
+      if (c.speed && c.speed !== 1) a.push(`atempo=${c.speed}`);
+      a.push('aresample=48000', 'aformat=channel_layouts=stereo');
+      f.push(`[${i}:a]${a.join(',')}[a${i}]`);
+    } else f.push(`anullsrc=r=48000:cl=stereo,atrim=0:${round(d)}[a${i}]`);
+  });
+
+  // Encadenado: concat para cortes, xfade/acrossfade para transiciones.
+  let cv = 'v0', ca = 'a0', curDur = clipDuration(t.clips[0]);
+  for (let i = 1; i < t.clips.length; i++) {
+    const c = t.clips[i];
+    const d = clipDuration(c);
+    const tr = c.transition;
+    if (tr && tr.type !== 'cut') {
+      const dur = round(Math.min(tr.dur ?? 0.4, d, curDur));
+      f.push(`[${cv}][v${i}]xfade=transition=${tr.type}:duration=${dur}:offset=${round(curDur - dur)}[vx${i}]`);
+      f.push(`[${ca}][a${i}]acrossfade=d=${dur}[ax${i}]`);
+      curDur += d - dur;
+    } else {
+      f.push(`[${cv}][${ca}][v${i}][a${i}]concat=n=2:v=1:a=1[vx${i}][ax${i}]`);
+      curDur += d;
+    }
+    cv = `vx${i}`; ca = `ax${i}`;
+  }
+  const total = totalDuration(t);
+  let vlabel = cv;
+  if (ass) { f.push(`[${cv}]ass=${ass}[vsub]`); vlabel = 'vsub'; }
+
+  // Audio: voz/clips + música con ducking + efectos.
+  let idx = t.clips.length;
+  const mix = [];
+  let voice = ca;
+  const music = t.audio?.music;
+  if (music) {
+    args.push('-protocol_whitelist', 'file', '-stream_loop', '-1', '-i', abs(music.src));
+    const mi = idx++;
+    f.push(`[${mi}:a]atrim=0:${round(total)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=${music.volume ?? 0.25},afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1.2))}:d=1.2[m0]`);
+    if (music.duck !== false) {
+      f.push(`[${ca}]asplit=2[vo][vsc]`, `[m0][vsc]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=350[md]`);
+      voice = 'vo'; mix.push('md');
+    } else mix.push('m0');
+  }
+  (t.audio?.sfx ?? []).forEach((s, k) => {
+    args.push('-f', 'lavfi', '-i', sfxInput(s.kind));
+    const si = idx++;
+    const ms = Math.round(s.at * 1000);
+    f.push(`[${si}:a]${sfxFilter(s.kind)},adelay=${ms}|${ms}[s${k}]`);
+    mix.push(`s${k}`);
+  });
+  let alabel = voice;
+  if (mix.length) {
+    f.push(`[${voice}]${mix.map((m) => `[${m}]`).join('')}amix=inputs=${mix.length + 1}:duration=first:dropout_transition=0:weights='${['1', ...mix.map((m) => (m.startsWith('s') ? '0.7' : '1'))].join(' ')}'[mix]`);
+    alabel = 'mix';
+  }
+  f.push(`[${alabel}]loudnorm=I=${t.audio?.loudness ?? -14}:TP=-1.5:LRA=11[aout]`);
+
+  const filter = f.join(';\n');
+  args.push('-filter_complex', filter, '-map', `[${vlabel}]`, '-map', '[aout]',
+    '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(fps),
+    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', '-t', String(round(total)), out);
+  return { args, filter, duration: total, inputs };
+}
+
+export function quoteForShell(args) {
+  return args.map((a) => (/^[\w./:=@%+,-]+$/.test(a) ? a : `"${String(a).replace(/"/g, '\\"')}"`)).join(' ');
+}

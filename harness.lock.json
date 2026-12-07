@@ -241,6 +241,56 @@
           "origin": "original"
         }
       ]
+    },
+    "marketing-video": {
+      "version": "0.1.0",
+      "components": [
+        {
+          "type": "skill",
+          "name": "video-producer",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-material-review",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-scriptwriter",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-editor",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-finishing",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "video-qc",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "photo-to-video",
+          "origin": "original"
+        },
+        {
+          "type": "command",
+          "name": "video",
+          "origin": "original"
+        },
+        {
+          "type": "cli",
+          "name": "bin/video.mjs",
+          "origin": "original"
+        }
+      ]
     }
   },
   "provenance": {
