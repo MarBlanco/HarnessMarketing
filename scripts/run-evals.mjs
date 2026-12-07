@@ -34,9 +34,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     process.exit(3);
   }
   console.log(JSON.stringify(generate({ runs: Number(opt('--runs', 2)) })));
-  const out = join(repo, 'plugins', 'evals', 'results', `run-${Date.now()}.json`);
+  // Ruta relativa al repositorio: con shell en Windows una ruta absoluta con espacios se parte en varios argumentos.
+  const rel = `plugins/evals/results/run-${Date.now()}.json`;
+  const out = join(repo, rel);
   mkdirSync(dirname(out), { recursive: true });
-  const args = ['plugin', 'eval', 'plugins', '--trust-plugin', '--no-publish', '--max-cost-usd', opt('--max-cost-usd'), '--ablation', opt('--ablation', 'with-without'), '-j', opt('-j', '4'), '--json', out];
+  const args = ['plugin', 'eval', 'plugins', '--trust-plugin', '--no-publish', '--max-cost-usd', opt('--max-cost-usd'), '--ablation', opt('--ablation', 'with-without'), '-j', opt('-j', '4'), '--json', rel];
   for (const f of ['--case', '--model', '--judge-model', '--runs']) if (opt(f)) args.push(f, opt(f));
   const r = spawnSync('claude', args, { cwd: repo, stdio: 'inherit', shell: win });
   const s = summarize(JSON.parse(readFileSync(out, 'utf8')));

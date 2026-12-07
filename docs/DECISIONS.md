@@ -189,3 +189,10 @@
 - **Cómo se hace cumplir:** `scripts/check-public.mjs` (en `verify-all` y en CI) falla si un archivo propio nombra un proyecto privado o un cliente real, si se versiona algo de `tenants/` fuera de `_schema/` y `examples/`, si un ejemplo no declara `"example": true` o si un archivo tiene nombre de credencial. gitleaks corre en CI con binario fijado y verificado por hash.
 - **Comunidad y mantenimiento:** `CODE_OF_CONDUCT.md`, plantillas de PR e issues, `CODEOWNERS` y `docs/MAINTENANCE.md` (rutinas semanales y trimestrales, criterios para fusionar, qué no entra).
 - **Límites:** el chequeo de nombres privados es una lista fija; no detecta un proyecto privado que no esté en ella. Lo incorporado de terceros no se escanea por nombre (se valida por hash). La rama `main` necesita proteger su fusión desde la configuración de GitHub (revisión requerida y CI), que no se puede fijar desde el código.
+
+## ADR-024 — Simulación gratuita de evals con un endpoint compatible con OpenAI (2026-12-07)
+
+- **Decisión:** `scripts/run-evals-free.mjs` corre los casos de `evals/cases.json` contra cualquier endpoint compatible con OpenAI (se probó con FreeLLMAPI, un servicio local de terceros que el usuario ya tenía instalado; no se incorpora su código). Es opcional y no reemplaza a `run-evals.mjs`.
+- **Motivo:** permitir detectar descripciones ambiguas y respuestas deshonestas sin gastar cuota de la cuenta.
+- **Seguridad y privacidad:** la clave llega solo por `EVAL_API_KEY`; los pedidos son ficticios; con proveedores gratuitos los textos pueden ser usados por ellos, por eso no se envían datos reales.
+- **Límites declarados en cada informe:** el modelo no es Claude ni carga los plugins; el juez es otro modelo gratuito y puede equivocarse; los casos de disparo miden una elección simulada, no el enrutamiento real. No certifica el comportamiento con Claude Code.
