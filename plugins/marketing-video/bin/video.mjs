@@ -45,7 +45,7 @@ import { hookVariant } from '../lib/variants.mjs';
 import { contactSheet } from '../lib/review.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
 import { clipDuration, newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
-import { transcribe } from '../lib/transcribe.mjs';
+import { findWhisper, transcribe } from '../lib/transcribe.mjs';
 import { hasBinary, hasTool, round, safeLocalFile, safeMediaFile } from '../lib/util.mjs';
 import { fileURLToPath } from 'node:url';
 
@@ -287,7 +287,7 @@ async function main() {
     console.log(JSON.stringify({
       ffmpeg: hasBinary('ffmpeg'),
       filtros: Object.fromEntries(need.map((n) => [n, filters.includes(` ${n} `)])),
-      whisperCpp: hasTool('whisper-cli', ['--help']) || hasTool('whisper-cpp', ['--help']),
+      whisperCpp: findWhisper() !== null,
       autoEditor: hasTool('auto-editor', ['--version']),
       remotion: existsSync(join(rem, 'node_modules', '.bin')),
       nota: 'autoEditor y remotion son opcionales; sin ellos el resto funciona igual. Licencia de Remotion: gratis para personas y empresas de hasta 3 empleados (ver docs/VIDEO.md).',
