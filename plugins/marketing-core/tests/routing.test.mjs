@@ -86,6 +86,12 @@ test('router: la inteligencia de audiencia enruta a audience-insights', () => {
   assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'audience-insights'));
 });
 
+test('router: el radar de competidores sigue enrutando con las observaciones manuales', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Armame el radar de competidores del cliente', 'competitor-radar'));
+  assert.ok(has('Qué patrones de la competencia vemos en sus publicaciones', 'competitor-radar'));
+});
+
 test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
   for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
     assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/competitor-observation",
+  "title": "Observación manual de una publicación pública de un competidor",
+  "type": "object",
+  "required": ["id", "competitor", "competitorKey", "platform", "date", "format", "topic", "ctaType", "publicCounts", "observedAt", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "competitor": { "type": "string", "minLength": 1 },
+    "competitorKey": { "type": "string", "minLength": 1 },
+    "platform": { "enum": ["instagram", "tiktok"] },
+    "postUrl": { "type": ["string", "null"] },
+    "date": { "type": "string", "format": "date-time" },
+    "format": { "enum": ["reel", "carrusel", "imagen", "historia", "video", "foto"] },
+    "topic": { "type": "string", "minLength": 1 },
+    "hookType": { "type": ["string", "null"] },
+    "offer": { "type": ["string", "null"] },
+    "priceHint": { "type": ["string", "null"] },
+    "ctaType": { "enum": ["enlace", "comprar", "escribir", "comentar", "seguir", "guardar", "compartir", "ninguno"] },
+    "publicCounts": {
+      "type": "object",
+      "required": ["views", "likes", "comments"],
+      "additionalProperties": false,
+      "properties": { "views": { "type": ["integer", "null"] }, "likes": { "type": ["integer", "null"] }, "comments": { "type": ["integer", "null"] } }
+    },
+    "note": { "type": ["string", "null"] },
+    "observedAt": { "type": "string", "format": "date-time" },
+    "source": { "const": "observación manual de una publicación pública" }
+  }
+}

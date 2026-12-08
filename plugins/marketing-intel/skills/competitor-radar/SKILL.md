@@ -10,7 +10,7 @@ Mira a la competencia para encontrar espacio propio, no para copiarla.
 ## Antes de empezar
 
 1. `tenants/<cliente>/intel/profile.json` (nicho, competidores conocidos) y `tenants/<cliente>/brand.json`.
-2. Datos: videos de esos canales en el catálogo. Para YouTube, `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs search --q "<tema>" --channel <idDelCanal> --root .` trae los videos de un canal. Instagram y TikTok se cargan a mano (`viral-finder`).
+2. Datos: videos de esos canales en el catálogo. Para YouTube, `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs search --q "<tema>" --channel <idDelCanal> --root .` trae los videos de un canal. Para Instagram y TikTok no hay vía oficial para leer cuentas ajenas: la persona mira publicaciones **públicas** y las anota en la plantilla [references/plantilla-observaciones.csv](references/plantilla-observaciones.csv) (competidor, plataforma, fecha, formato, tema, oferta, llamado a la acción y conteos públicos visibles, con la fecha de observación). Se carga con `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs competitors-import <archivo.csv> --tenant <cliente> --root .` y se lee con `competitors-report` (cadencia observada, formatos, temas, llamados a la acción, ofertas y brechas frente a los pilares de las piezas propias).
 
 ## Proceso
 
@@ -22,6 +22,8 @@ Mira a la competencia para encontrar espacio propio, no para copiarla.
 
 ## Reglas
 
+- La muestra la elige una persona: no es representativa. Un competidor con menos de 10 observaciones es orientativo y un tema se compara por texto exacto con los pilares propios (usá el mismo vocabulario).
+- Las ofertas y los precios observados son lo que el competidor publicó; no se copian ni se usan para prometer lo propio.
 - Solo datos públicos. Nada de cuentas privadas, perfiles falsos ni extracción prohibida por los términos de la plataforma.
 - No se saca conclusiones sobre la salud del negocio de un competidor a partir de sus vistas.
 - Las oportunidades se pasan a `opportunity-generator`; esta skill no escribe contenido.
