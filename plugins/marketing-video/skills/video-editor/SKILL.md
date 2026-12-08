@@ -10,10 +10,11 @@ Decide cada plano y deja todo en `timeline.json`, el contrato que puede consumir
 ## Pasos
 
 1. Crear base: `node plugins/marketing-video/bin/video.mjs timeline new --project <nombre> --platform reels --out tenants/<id>/video/<proyecto>/timeline.json`.
-2. Completar `clips` (en orden): `id`, `type` (`video`/`image`), `src` (ruta local), `in`/`out` o `duration`, `fx` (`zoom`, `punch`, `grade`, `fit`), `transition` (con el clip anterior), `speed`.
+2. Completar `clips` (en orden; los `in`/`out` salen del informe de material, que usa `best` para proponer los mejores tramos): `id`, `type` (`video`/`image`), `src` (ruta local), `in`/`out` o `duration`, `fx` (`zoom`, `punch`, `grade`, `fit`), `transition` (con el clip anterior), `speed`.
 3. `timeline validate` hasta que dé válido, y `timeline stats` para ver ritmo, cortes por minuto y avisos (gancho >3 s, plano medio lento, sin subtítulos ni sonido).
 4. Mostrar el plan a la persona (**Puerta 1**) con la tabla: plano · material · duración · efecto · por qué.
 4b. Antes del render: `timeline color-match <timeline.json> --write` iguala brillo y saturación entre tomas de origen distinto; si hay música, `beats <audio> --out beats.json` y `timeline snap <timeline.json> --beats beats.json --write` alinean los cortes al pulso (estimación: revisarla); `timeline sfx-auto --write` pone whoosh en las transiciones y click en los cortes secos.
+4c. Opcional, para probar ganchos: `timeline hook <timeline.json> --text "otro gancho" --as <variante.json>` crea una variante del arranque (también `--src`/`--in` para otro tramo); se renderiza aparte y la persona compara retención con las métricas de cada publicación. Portada: `cover <crudo> --text "Título" --size 1080x1920 --out portada.png` (con un crudo, no con el video terminado, para que no traiga subtítulos quemados).
 5. Con aprobación: `render <timeline.json>` imprime el comando de ffmpeg; correrlo (o `--run` si la persona lo autorizó). El primer render es **de revisión**: `render --preview` lo hace en segundos a muy baja calidad, y `sheet <video> --timeline <timeline.json> --out hoja.png` arma una hoja con un fotograma por corte y transición para revisar todo de una mirada (mirarla antes de entregar).
 
 ## Criterios

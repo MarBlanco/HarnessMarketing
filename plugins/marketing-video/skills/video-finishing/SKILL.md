@@ -9,7 +9,7 @@ Todo gratis y local; nada de servicios de pago ni descargas automáticas.
 
 ## Subtítulos
 
-1. Texto de origen, en este orden de preferencia: SRT/transcripción real (`transcribe` con whisper.cpp si la persona lo tiene) → guion escrito (`captions from-script --text "..." --start 0 --end <s>` reparte por palabras) → texto dictado por la persona. Nunca inventar lo que se dice.
+1. Texto de origen, en este orden de preferencia: SRT/transcripción real (`transcribe --lang es` con whisper.cpp si `tools` lo detecta; pasarlo a `captions` con `captions from-srt` y revisar ortografía) → guion escrito (`captions from-script --text "..." --start 0 --end <s>` reparte por palabras) → texto dictado por la persona. Nunca inventar lo que se dice.
 1b. Estilos de texto: `style` en cada caption (`title` grande arriba, `price` precio en caja, `cta` llamado a la acción en caja clara); sin `style` es el subtítulo normal.
 2. Pasarlo a `captions` del `timeline.json` (con `words` para la palabra resaltada).
 3. Exportar: `captions export <timeline.json> --format srt|vtt|ass --out ...`. El render usa ASS quemado. Fuente: una libre de la persona (por ejemplo, de licencia OFL) con `--font "<nombre instalado>"`; si no está instalada, el reproductor cae a otra.
