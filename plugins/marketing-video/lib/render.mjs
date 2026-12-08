@@ -31,7 +31,7 @@ function videoFit(W, H, fit) {
 // Ruta de un .cube para el filtro lut3d: separadores / y los dos puntos de la unidad escapados.
 const lutPath = (p) => resolve(p).replace(/\\/g, '/').replace(/:/g, '\\:');
 // Cambiar al modificar la imagen que produce el render: invalida los intermedios guardados (.seg) para que no queden viejos.
-export const RENDER_REV = 3;
+export const RENDER_REV = 6;
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
 // segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
@@ -95,9 +95,9 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     chain.push('setsar=1', `fps=${fps}`);
     let src = `[${i}:v]`;
     if (fx.leak) {
-      // luz que se cuela por el borde (light leak): degradado animado cálido mezclado en «screen»
-      const op = fx.leak === true ? 0.35 : fx.leak;
-      f.push(`${src}${chain.join(',')}[b${i}]`, `gradients=s=${W}x${H}:r=${fps}:d=${round(d + 0.1)}:c0=0xff9a4d:c1=0xff3d6e:x0=0:y0=0:x1=${W}:y1=${H}:speed=0.04,format=yuv420p[lk${i}]`, `[b${i}][lk${i}]blend=all_mode=screen:all_opacity=${op}[l${i}]`);
+      // luz que se cuela (light leak): degradado cálido mezclado en «screen» en RGB (en YUV el croma se corre y la imagen queda magenta)
+      const op = fx.leak === true ? 0.5 : fx.leak; // paleta apagada: con «screen» suma un resplandor cálido sin lavar la imagen
+      f.push(`${src}${chain.join(',')},format=gbrp[b${i}]`, `gradients=s=${W}x${H}:r=${fps}:d=${round(d + 0.1)}:c0=0x3a1e08:c1=0x4a2410:x0=0:y0=0:x1=${W}:y1=${H}:speed=0.04,format=gbrp[lk${i}]`, `[b${i}][lk${i}]blend=all_mode=screen:all_opacity=${op}[l${i}]`);
       vf.push(...f.splice(-3));
       chain.length = 0; src = `[l${i}]`;
     }
@@ -184,7 +184,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     f.push(`[${voice}]${mix.map((m) => `[${m}]`).join('')}amix=inputs=${mix.length + 1}:duration=first:dropout_transition=0:weights='${['1', ...mix.map((m) => (m.startsWith('s') ? '0.7' : '1'))].join(' ')}'[mix]`);
     alabel = 'mix';
   }
-  f.push(`[${alabel}]loudnorm=I=${t.audio?.loudness ?? -14}:TP=-2:LRA=11,alimiter=limit=0.66:level=disabled[aout]`);
+  f.push(`[${alabel}]loudnorm=I=${t.audio?.loudness ?? -14}:TP=-2.5:LRA=11,alimiter=limit=0.56:level=disabled[aout]`);
 
   const filter = f.join(';\n');
   args.push('-filter_complex', filter, '-map', `[${vlabel}]`, '-map', '[aout]',

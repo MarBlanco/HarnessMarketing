@@ -177,8 +177,8 @@ test('modo liviano: baja resolución, pocos hilos, preset rápido, búsqueda en 
 test('audio: limitador de pico y fondo de ambiente solo sin música', () => {
   const t = sample();
   const con = buildRender(t, { verifyFiles: false });
-  assert.match(con.filter, /alimiter=limit=0.66/);
-  assert.match(con.filter, /TP=-2/);
+  assert.match(con.filter, /alimiter=limit=0.56/);
+  assert.match(con.filter, /TP=-2.5/);
   assert.doesNotMatch(con.filter, /\[amb\]/);
   t.audio.music = null;
   assert.match(buildRender(t, { verifyFiles: false }).filter, /\[amb\]/);
