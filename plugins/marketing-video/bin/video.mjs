@@ -17,6 +17,9 @@
 //   node bin/video.mjs timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]   alinea los cortes al pulso
 //   node bin/video.mjs timeline sfx-auto <timeline.json> [--write]     whoosh en transiciones y click en cortes secos
 //   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
+//   node bin/video.mjs cover <video> --out <portada.png> [--text "Título"] [--at s] [--size 1080x1920]   portada con el mejor fotograma y texto de marca
+//   node bin/video.mjs timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>   variante A/B del arranque
+//   node bin/video.mjs best <video> [--len 3] [--n 3] [--json]   mejores tramos de un crudo por nitidez, movimiento y exposición
 //   node bin/video.mjs sheet <video> --timeline <timeline.json> --out <hoja.png>   un fotograma por corte para revisar de una mirada
 //   node bin/video.mjs qc <video> [--platform reels]
 //   node bin/video.mjs tools                                           qué herramientas y filtros hay disponibles
@@ -36,10 +39,13 @@ import { qcVideo } from '../lib/qc.mjs';
 import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
 import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
 import { colorMatch } from '../lib/color.mjs';
+import { bestSegments } from '../lib/best.mjs';
+import { makeCover } from '../lib/cover.mjs';
+import { hookVariant } from '../lib/variants.mjs';
 import { contactSheet } from '../lib/review.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
 import { clipDuration, newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
-import { transcribe } from '../lib/transcribe.mjs';
+import { findWhisper, transcribe } from '../lib/transcribe.mjs';
 import { hasBinary, hasTool, round, safeLocalFile, safeMediaFile } from '../lib/util.mjs';
 import { fileURLToPath } from 'node:url';
 
@@ -156,7 +162,18 @@ async function main() {
       console.log(`efectos agregados: ${added}`);
       return save(timeline);
     }
-    die('timeline: new | validate | stats | color-match | snap | sfx-auto');
+    if (sub === 'hook') {
+      if (!opt('--as') || !(opt('--text') || opt('--src'))) die('Uso: timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>');
+      const errs = validateTimeline(t);
+      if (errs.length) die(`timeline inválido: ${errs.join('; ')}`);
+      let v;
+      try { v = hookVariant(t, { text: opt('--text'), src: opt('--src'), in: opt('--in') }); } catch (e) { die(e.message); }
+      const after = validateTimeline(v);
+      if (after.length) die(`la variante quedó inválida: ${after.join('; ')}`);
+      writeOut(resolve(opt('--as')), JSON.stringify(v, null, 2));
+      return console.log(`variante de gancho guardada en ${opt('--as')}. Renderizala aparte y compará retención entre las dos.`);
+    }
+    die('timeline: new | validate | stats | color-match | snap | sfx-auto | hook');
   }
   if (cmd === 'beats') {
     const [a] = positional(1);
@@ -173,6 +190,24 @@ async function main() {
     const t = readJson(opt('--timeline'));
     const pts = contactSheet(v, t, resolve(opt('--out')), { cols: Number(opt('--cols', 6)) });
     return console.log(`hoja de contacto: ${resolve(opt('--out'))}\n${pts.map((p, i) => `  ${i + 1}. ${p.label} (${p.at} s)`).join('\n')}`);
+  }
+  if (cmd === 'cover') {
+    const [v] = positional(1);
+    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Título"] [--at <s>] [--font Arial]');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const sz = (opt('--size') ?? '').match(/^([0-9]+)x([0-9]+)$/);
+    if (opt('--size') && !sz) die('--size es ANCHOxALTO, por ejemplo 1080x1920');
+    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial') });
+    return console.log(`portada: ${r.out} (fotograma a los ${r.at} s)`);
+  }
+  if (cmd === 'best') {
+    const [v] = positional(1);
+    if (!v) die('Uso: best <video> [--len 3] [--n 3]');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const r = bestSegments(v, { len: Number(opt('--len', 3)), n: Number(opt('--n', 3)) });
+    if (flag('--json')) return console.log(JSON.stringify(r, null, 2));
+    console.log(`${basename(v)}: ${r.duration} s; mejores tramos de ${r.len} s (puntaje 0 a 1; es una ayuda para elegir, mirá el tramo antes de usarlo):`);
+    return r.top.forEach((w, i) => console.log(`  ${i + 1}. in ${w.start} out ${w.end}  puntaje ${w.score} (nitidez ${w.sharp}, movimiento ${w.motion}, exposición ${w.expo}${w.cut ? ', corte brusco' : ''})`));
   }
   if (cmd === 'render') {
     const [file] = positional(1);
@@ -252,7 +287,7 @@ async function main() {
     console.log(JSON.stringify({
       ffmpeg: hasBinary('ffmpeg'),
       filtros: Object.fromEntries(need.map((n) => [n, filters.includes(` ${n} `)])),
-      whisperCpp: hasTool('whisper-cli', ['--help']) || hasTool('whisper-cpp', ['--help']),
+      whisperCpp: findWhisper() !== null,
       autoEditor: hasTool('auto-editor', ['--version']),
       remotion: existsSync(join(rem, 'node_modules', '.bin')),
       nota: 'autoEditor y remotion son opcionales; sin ellos el resto funciona igual. Licencia de Remotion: gratis para personas y empresas de hasta 3 empleados (ver docs/VIDEO.md).',

@@ -42,6 +42,10 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - `timeline sfx-auto`: whoosh antes de cada transición y click en cada corte seco.
 - `render --preview`: 360 px, 15 fps, calidad mínima, para decidir antes del render real.
 - `sheet`: hoja de contacto con un fotograma por corte y transición.
+- `best <crudo> --len 3 --n 3`: puntúa tramos del crudo por nitidez, movimiento moderado, exposición y ausencia de cortes bruscos, y propone los mejores sin solaparse. Es una ayuda para elegir: mirá el tramo antes de usarlo.
+- `timeline hook <timeline> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>`: variante A/B del arranque (otro texto de apertura y, si se pide, otro tramo en el primer clip) sin mover duraciones ni subtítulos. Se renderiza aparte; la comparación de retención la hace una persona con las métricas de cada publicación.
+- `cover <video> --out portada.png [--text "Título"] [--at s] [--size 1080x1920]`: portada con el mejor fotograma y texto de marca. Para una portada limpia usá un crudo: en el video terminado el fotograma ya trae los subtítulos quemados.
+- Subtítulos automáticos con whisper.cpp (`transcribe <video> --lang es --out subtitulos.srt`): el programa y el modelo no vienen incluidos; los instala la persona (gratis, MIT). Se encuentran con dos variables de entorno: `WHISPER_CPP_BIN` (ruta a `whisper-cli.exe`) y `WHISPER_MODEL` (ruta a un `ggml-*.bin`). Probado con el modelo `small` en español: transcribe bien, pero puede errar palabras parecidas (por ejemplo «tasas» por «tazas»), así que revisá el SRT antes de usarlo.
 - Zoom con suavizado (arranca y frena sin tirones) y estilos de texto `title`, `price`, `cta`.
 - Los intermedios de `.seg/` se invalidan solos cuando cambia `RENDER_REV` en `lib/render.mjs`.
 

@@ -11,7 +11,8 @@ Convierte archivos en información que se pueda editar. Solo lee archivos **loca
 
 1. Catálogo: `node plugins/marketing-video/bin/video.mjs catalog <archivos...> --json`. Da tipo, duración, resolución, orientación, audio, **silencios** y **cambios de escena**.
 2. Fotogramas para mirar: `node plugins/marketing-video/bin/video.mjs frames <video> --out tenants/<id>/video/<proyecto>/frames --every 2`. Mirar las imágenes generadas; sin verlas no se describe lo que muestran.
-3. Habla: si hay whisper.cpp (opcional, gratis), `transcribe <video> --out ...srt`. Si no, pedir el guion o un SRT; no inventar lo que se dice.
+2b. Mejores tramos: `best <video> --len 3 --n 3` puntúa ventanas por nitidez, movimiento, exposición y cortes bruscos y propone `in`/`out`. Usarlo como punto de partida para las tomas utilizables del informe, mirando el fotograma antes de confirmar (es una medición, no un criterio editorial).
+3. Habla: `tools` dice si whisper.cpp está disponible (necesita `WHISPER_CPP_BIN` y `WHISPER_MODEL`). Si lo está, `transcribe <video> --lang es --out ...srt` y luego `captions from-srt` para pasarlo a `captions`; revisar el texto con la persona (puede errar palabras parecidas). Si no, pedir el guion o un SRT; no inventar lo que se dice.
 4. Informe por archivo: qué muestra, calidad (luz, foco, encuadre vertical/horizontal), tomas utilizables con `in`/`out` en segundos, y descartes con motivo (tembloroso, silencio largo, muletillas, fuera de foco).
 5. Para un video largo: proponer entre 3 y 8 candidatos a corte, cada uno con gancho posible (primera frase o imagen), `in`/`out` y por qué funciona. Priorizar momentos con una idea completa, emoción o dato concreto.
 
