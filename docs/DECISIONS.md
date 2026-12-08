@@ -118,3 +118,9 @@
 - **Fórmula `own-v1`:** cinco componentes (alcance 35, retención 20, interacción profunda 25, audiencia nueva 10, conversión 10) con escalas logarítmicas. Pesos, escalas y umbrales son hipótesis sin calibrar; la confianza baja con datos faltantes, pocas piezas comparables o piezas de menos de 3 días. «Excepcional» exige puntuación y confianza altas.
 - **Atribución:** una fila por conversación con código opaco, sin nombre, correo ni teléfono (se rechazan en el texto libre). El origen se rotula como confirmado (código o UTM), declarado (pregunta) o inferido; un origen desconocido queda `sin_origen`. No se suman monedas distintas. Los datos van a `tenants/<id>/intel/own/` y `tenants/<id>/leads/` (fuera de git).
 - **Sin cambio:** el cierre y el cobro siguen siendo del motor del servicio (ADR-002); los datos de personas no entran al registro (ADR-010).
+
+## ADR-014 — Estabilización: verificación única, instalación limpia y CI endurecido (2026-12-06)
+
+- **Decisión:** se suman `package.json` (sin dependencias; `engines` Node ≥ 22), `scripts/verify-all.mjs`, `scripts/clean-install.mjs` y `scripts/context-report.mjs`; el CI fija las acciones por hash, suma Dependabot y valida los plugins con Claude Code 2.1.332.
+- **Motivo:** la auditoría (`docs/AUDITORIA-S0.md`) halló que la verificación estaba repartida, no había prueba de instalación limpia y las acciones de CI usaban etiquetas.
+- **Límites:** `gitleaks` no corre en CI. La carga de contexto se mide en caracteres, no en tokens.
