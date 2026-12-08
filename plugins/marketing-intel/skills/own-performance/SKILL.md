@@ -28,6 +28,7 @@ Una pieza con 8.000 vistas no es buena ni mala: depende de lo que suele hacer es
 ## Reglas
 
 - Solo datos de la cuenta propia que la persona carga. No se comparan cuentas ajenas ni se estima ningún dato que el panel no dio.
+- Si falta un dato (por ejemplo la retención) y piden «aproximarlo»: no se estima. Se deja como no disponible, se puntúa sin ese componente y se baja la confianza (`faltan` lo muestra).
 - Con menos de 3 piezas comparables un componente no se puntúa; con menos de 5 la confianza baja; una pieza de menos de 3 días baja la confianza y se avisa.
 - La puntuación es un análisis propio con pesos y umbrales **sin calibrar**. «Excepcional» exige puntuación de 70 o más y confianza de 0,6 o más; sin eso no se llama así.
 - No se comparan reels con carruseles ni Instagram con TikTok como si fueran lo mismo.

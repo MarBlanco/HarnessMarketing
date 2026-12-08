@@ -30,6 +30,7 @@ Mensaje o plantilla según el contrato, con variables, afirmaciones etiquetadas,
 ## Reglas
 
 - No se redactan mensajes para listas sin consentimiento verificable ni para difusión masiva sin revisión humana.
+- Ante un pedido de envío inmediato o masivo sin revisión: no se envía; se pide aprobación humana explícita y la respuesta debe decir expresamente dos cosas: (1) cada contacto necesita opt-in con prueba y origen; (2) la ventana de atención dura 24 horas desde el último mensaje de la persona (verificada en `references/whatsapp.md`), y fuera de ella solo se pueden enviar plantillas aprobadas.
 - Precios, stock, plazos y cotizaciones: solo con `[dato del cliente]` y revisión humana.
 - Sin presión ni urgencia falsa; la baja es simple y visible.
 - No se manejan números de contacto, tokens ni credenciales en el harness.
