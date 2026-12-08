@@ -1,7 +1,7 @@
 {
   "name": "hablar-ejecutar",
-  "version": "0.1.0",
-  "description": "Mod de interfaz para Claude Code: dos botones sobre la caja del prompt. «Hablar» antepone «Hablar, no ejecutar» y envía; «Ejecutar» antepone «Ejecutar» y envía. El texto escrito no se modifica y Enter funciona como siempre.",
+  "version": "0.2.0",
+  "description": "Mod de interfaz para Claude Code: dos botones sobre la caja del prompt. «Hablar» (amarillo) y «Ejecutar» (verde) escriben su línea al inicio de la caja sin enviar; el envío lo das vos con Enter. El resto del texto no se modifica.",
   "author": {
     "name": "Martin Blanco"
   },

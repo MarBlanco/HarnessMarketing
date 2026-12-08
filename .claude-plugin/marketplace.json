@@ -62,7 +62,7 @@
     },
     {
       "name": "hablar-ejecutar",
-      "description": "Mod de interfaz: botones Hablar y Ejecutar sobre el prompt; anteponen una línea al texto y lo envían, sin modificarlo.",
+      "description": "Mod de interfaz: botones Hablar y Ejecutar sobre el prompt; escriben su línea al inicio de la caja sin enviar; el envío lo das vos.",
       "source": "./plugins/hablar-ejecutar",
       "category": "productivity"
     }
