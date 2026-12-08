@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/audience-message",
+  "title": "Comentario o mensaje de la audiencia, depurado y sin autor",
+  "type": "object",
+  "required": ["id", "platform", "postId", "kind", "date", "text", "categories", "isQuestion", "basis", "scrubbed"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "platform": { "enum": ["instagram", "tiktok"] },
+    "postId": { "type": ["string", "null"] },
+    "kind": { "enum": ["comentario", "mensaje"] },
+    "date": { "type": "string", "format": "date-time" },
+    "text": { "type": "string", "minLength": 1 },
+    "categories": { "type": "array", "items": { "type": "string" } },
+    "isQuestion": { "type": "boolean" },
+    "basis": { "enum": ["heuristica"] },
+    "scrubbed": {
+      "type": "object",
+      "required": ["email", "telefono", "enlace", "mencion"],
+      "additionalProperties": false,
+      "properties": { "email": { "type": "integer" }, "telefono": { "type": "integer" }, "enlace": { "type": "integer" }, "mencion": { "type": "integer" } }
+    }
+  }
+}

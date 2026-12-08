@@ -15,6 +15,8 @@
 //   node bin/intel.mjs own-compare --tenant <id> --a-from 2026-10-01 --a-to 2026-10-31 --b-from 2026-11-01 --b-to 2026-11-30
 //   node bin/intel.mjs av-analyze --tenant <id> --post instagram:ID [--captions <srt|vtt>] [--video <archivo local> [--threshold 0.3]] [--duration S --cuts "1.2,3.4"]   gancho, cortes, habla y llamado a la acción
 //   node bin/intel.mjs av-patterns --tenant <id>      qué patrones se repiten en las piezas mejor puntuadas
+//   node bin/intel.mjs audience-import <csv: platform,post_id,kind,date,text> --tenant <id>   comentarios y mensajes depurados, sin autor
+//   node bin/intel.mjs audience-report --tenant <id> [--platform instagram] [--since 2026-11-01] [--min 3]   qué preguntan, objetan y necesitan
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
@@ -29,6 +31,7 @@ import { funnel, funnelBy, loadLeads, parseLeads, upsertLeads } from '../lib/att
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
 import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
 import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
+import { audienceReport, loadMessages, parseMessages, upsertMessages } from '../lib/audience.mjs';
 import { breakdown, ffmpegAvailable, parseCaptions, patternLibrary, probeVideo } from '../lib/av.mjs';
 import { loadBreakdowns, upsertBreakdown } from '../lib/av-store.mjs';
 import { validate } from '../lib/validate.mjs';
@@ -102,6 +105,18 @@ async function main() {
     const r = parsed.posts.length ? upsertOwnPosts(root, tenant, parsed.posts) : { added: 0, updated: 0 };
     console.log(JSON.stringify({ ...r, rechazadas: parsed.errors, notas: parsed.notes }, null, 2));
     process.exitCode = parsed.errors.length && !parsed.posts.length ? 1 : 0;
+  } else if (cmd === 'audience-import') {
+    if (!arg) throw new Error('falta el archivo CSV (platform,post_id,kind,date,text)');
+    const tenant = needTenant(flags);
+    const parsed = parseMessages(readFileSync(arg, 'utf8'));
+    const r = parsed.messages.length ? upsertMessages(root, tenant, parsed.messages) : { added: 0, duplicados: 0 };
+    console.log(JSON.stringify({ ...r, rechazadas: parsed.errors }, null, 2));
+    process.exitCode = parsed.errors.length && !parsed.messages.length ? 1 : 0;
+  } else if (cmd === 'audience-report') {
+    const tenant = needTenant(flags);
+    const since = typeof flags.since === 'string' ? Date.parse(flags.since) : null;
+    const ms = loadMessages(root, tenant).filter((m) => (!flags.platform || m.platform === flags.platform) && (since === null || Date.parse(m.date) >= since));
+    console.log(JSON.stringify(audienceReport(ms, { minimo: typeof flags.min === 'string' ? Number(flags.min) : 3 }), null, 2));
   } else if (cmd === 'av-analyze') {
     const tenant = needTenant(flags);
     const id = String(flags.post ?? '');
@@ -145,7 +160,7 @@ async function main() {
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {
-    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, leads-import o funnel');
+    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, audience-import, audience-report, leads-import o funnel');
   }
 }
 

@@ -79,6 +79,13 @@ test('router: el desarmado de video enruta a av-breakdown', () => {
   assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'av-breakdown'));
 });
 
+test('router: la inteligencia de audiencia enruta a audience-insights', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Quiero analizar los comentarios de la semana', 'audience-insights'));
+  assert.ok(has('¿Qué preguntan los clientes en los comentarios?', 'audience-insights'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'audience-insights'));
+});
+
 test('contratos nuevos: seguimiento, oferta, objeción y plataformas sumadas existen y se llaman como su formato', () => {
   for (const f of ['dm-follow-up', 'offer-quote', 'objection-reply', 'post-threads', 'post-x', 'post-linkedin', 'pin-pinterest', 'post-reddit']) {
     assert.ok(existsSync(join(repo, 'contracts', `${f}.yaml`)), f);
