@@ -2,9 +2,9 @@
 
 Mod de interfaz para Claude Code. Agrega dos botones sobre la caja del prompt:
 
-- **Hablar**: envía tu texto con la línea `Hablar, no ejecutar` delante. Claude conversa y no ejecuta nada.
-- **Ejecutar**: envía tu texto con la línea `Ejecutar` delante.
+- **Hablar** (amarillo suave): escribe `Hablar, no ejecutar` como primera línea de la caja. Claude conversa y no ejecuta nada.
+- **Ejecutar** (verde suave): escribe `Ejecutar` como primera línea.
 
-No cambia el texto que escribís: solo le antepone una línea. Si tocás Enter, o no tocás ningún botón, todo funciona como siempre. Con la caja vacía avisa y no envía. Convive con otros mods que usen la misma fila (usa `next(e)`).
+Los botones no envían nada: solo agregan esa línea y el texto queda igual debajo. El envío lo das vos con Enter, así las imágenes pegadas y los `@archivo` llegan como siempre. Si ya hay una de las dos líneas, el otro botón la reemplaza en vez de sumar otra. Convive con otros mods que usen la misma fila (usa `next(e)`).
 
 Instalación: `/plugin install hablar-ejecutar@marketing-harness`. Requiere una versión de Claude Code con mods de interfaz.

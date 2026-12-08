@@ -1,8 +1,13 @@
 import type { Register } from 'claude-code'
 
 // «Hablar» y «Ejecutar»: dos botones sobre la caja del prompt.
-// Enter y cualquier otro envío funcionan como siempre. El texto escrito no se toca:
-// solo se le antepone una línea y se envía. La banda compone la de otros plugins con next(e).
+// No envían nada: solo escriben una línea al inicio de la caja («Hablar, no ejecutar» o «Ejecutar»)
+// y el texto queda igual debajo. Vos das Enter, así las imágenes y @archivos llegan como siempre.
+// Si ya hay una de las dos líneas, se reemplaza en vez de apilar otra.
+// La banda compone la de otros plugins con next(e).
+const HABLAR = 'Hablar, no ejecutar'
+const EJECUTAR = 'Ejecutar'
+
 export const register: Register = (on) => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     const others = await next(e)
@@ -12,34 +17,31 @@ export const register: Register = (on) => {
     return (
       <Box>
         {others}
-        <Box gap={1}>
-          <Button
-            key="hablar"
-            label="Hablar"
-            onPress={async () => {
-              const draft = await $.prompt.read()
-              if (draft.text.trim() === '') {
-                $.ui.toast('Escribí el mensaje antes de tocar Hablar')
-                return
-              }
-              await $.prompt.fill({ text: '', mode: 'replace' })
-              await $.prompt.submit({ text: `Hablar, no ejecutar\n${draft.text}`, asUser: true })
-            }}
-          />
-          <Text> </Text>
-          <Button
-            key="ejecutar"
-            label="Ejecutar"
-            onPress={async () => {
-              const draft = await $.prompt.read()
-              if (draft.text.trim() === '') {
-                $.ui.toast('Escribí el mensaje antes de tocar Ejecutar')
-                return
-              }
-              await $.prompt.fill({ text: '', mode: 'replace' })
-              await $.prompt.submit({ text: `Ejecutar\n${draft.text}`, asUser: true })
-            }}
-          />
+        <Box gap={2} alignSelf="flex-start">
+          <Box>
+            <Button
+              key="hablar"
+              onPress={async () => {
+                const { text } = await $.prompt.read()
+                const rest = text.replace(/^(Hablar, no ejecutar|Ejecutar)\n?/, '')
+                await $.prompt.fill({ text: `${HABLAR}\n${rest}`, mode: 'replace' })
+              }}
+            >
+              <Text color="#e6d28a" weight="bold">Hablar</Text>
+            </Button>
+          </Box>
+          <Box>
+            <Button
+              key="ejecutar"
+              onPress={async () => {
+                const { text } = await $.prompt.read()
+                const rest = text.replace(/^(Hablar, no ejecutar|Ejecutar)\n?/, '')
+                await $.prompt.fill({ text: `${EJECUTAR}\n${rest}`, mode: 'replace' })
+              }}
+            >
+              <Text color="#9fd8a0" weight="bold">Ejecutar</Text>
+            </Button>
+          </Box>
         </Box>
       </Box>
     )
