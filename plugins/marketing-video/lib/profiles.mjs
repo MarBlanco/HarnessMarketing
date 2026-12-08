@@ -12,6 +12,9 @@ export const PROFILES = {
 
 // Zona segura inferior estimada para subtítulos en 9:16 (la interfaz de cada app tapa botones y texto). Convención, no dato oficial.
 export const SAFE_BOTTOM_RATIO = 0.2;
+// Por plataforma: TikTok y Reels tapan más abajo (descripción, sonido, botones). Estimación editorial, no dato oficial: verificar cada trimestre.
+export const SAFE_BOTTOM_BY_PLATFORM = { tiktok: 0.26, reels: 0.22, shorts: 0.22, stories: 0.2, feed: 0.1, horizontal: 0.1 };
+export const safeBottom = (platform) => SAFE_BOTTOM_BY_PLATFORM[platform] ?? SAFE_BOTTOM_RATIO;
 
 export function getProfile(name) {
   const p = PROFILES[name];

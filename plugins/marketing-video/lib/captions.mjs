@@ -56,9 +56,9 @@ export function toVtt(captions) {
 }
 
 // Estilo ASS: letra grande y gruesa con contorno, abajo pero sobre la zona segura. Con words, cada palabra se rellena de color al decirse (\k).
-export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', size, highlight = true, animate = true, primary = '&H0000E6FF', secondary = '&H00FFFFFF' } = {}) {
+export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', size, highlight = true, animate = true, safeBottom = SAFE_BOTTOM_RATIO, primary = '&H0000E6FF', secondary = '&H00FFFFFF' } = {}) {
   const fs = size ?? Math.round(height * 0.032);
-  const marginV = Math.round(height * SAFE_BOTTOM_RATIO);
+  const marginV = Math.round(height * safeBottom);
   const head = [
     '[Script Info]', 'ScriptType: v4.00+', `PlayResX: ${width}`, `PlayResY: ${height}`, 'WrapStyle: 0', 'ScaledBorderAndShadow: yes', '',
     '[V4+ Styles]',

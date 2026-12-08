@@ -22,11 +22,15 @@ node plugins/marketing-video/bin/video.mjs sounds
 
 ## timeline.json (contrato para tu app)
 
-Versión 1. Campos: `project`, `platform`, `width`, `height`, `fps`, `clips[]` (`id`, `type` video|image, `src`, `in`/`out` o `duration`, `speed`, `fx` {`zoom` none|in|out, `punch`, `grade` none|warm|cool|contrast|mono, `fit` fill|blur}, `transition` {`type`, `dur`} con el clip anterior), `captions[]` (`start`, `end`, `text`, `words[]` opcional), `audio` {`music` {`src`, `volume`, `duck`, `license`}, `sfx[]` {`at`, `kind`}, `loudness`}. Tiempos en segundos; rutas locales relativas a la carpeta del archivo. Una app puede leerlo directamente o usar `render` como motor de referencia.
+Versión 1. Campos: `project`, `platform`, `width`, `height`, `fps`, `clips[]` (`id`, `type` video|image, `src`, `in`/`out` o `duration`, `speed`, `fx` {`zoom` none|in|out, `punch`, `grade` none|warm|cool|contrast|mono|cine, `sharpen`, `vignette`, `grain`, `flash` (destello blanco al entrar), `fit` fill|blur}, `transition` {`type`, `dur`} con el clip anterior), `captions[]` (`start`, `end`, `text`, `words[]` opcional), `audio` {`music` {`src`, `volume`, `duck`, `license`}, `sfx[]` {`at`, `kind`}, `ambience` (fondo suave sin música, por defecto activo), `loudness`}. Tiempos en segundos; rutas locales relativas a la carpeta del archivo. Una app puede leerlo directamente o usar `render` como motor de referencia.
+
+## Render liviano por etapas
+
+Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` (con hash: si no cambió, se reutiliza) y luego une con transiciones, subtítulos y sonido. Así nunca hay muchas tomas abiertas a la vez y no se agota la memoria. Corre con prioridad baja y 2 hilos. `--single` usa un solo ffmpeg; `--width`, `--fps`, `--crf`, `--threads` ajustan calidad y carga. El audio sale limitado a −2 dBTP (el pico real tras comprimir en AAC) y los subtítulos respetan una zona segura distinta por plataforma (estimación editorial, verificar cada trimestre).
 
 ## Qué incluye y qué no
 
-- Incluye: cortes, unión, transiciones, zoom en fotos, recorte de énfasis, gradación, subtítulos con palabra resaltada, efectos de sonido sintetizados, música con bajada automática bajo la voz, volumen normalizado, control de calidad.
+- Incluye: cortes, unión, transiciones, zoom en fotos, recorte de énfasis, gradación (incluida `cine`), viñeta, grano, destellos, subtítulos animados con palabra resaltada, efectos de sonido sintetizados, música con bajada automática bajo la voz, volumen normalizado, control de calidad.
 - No incluye: generación de imagen, video, voz ni música con IA; gráficos animados; rastreo de caras. Los efectos sintéticos son simples.
 - Música: aportá la tuya con licencia (el validador exige anotarla). `video.mjs sounds` lista dónde buscar; la licencia vigente de cada sitio no está verificada: leela pista por pista.
 - Duraciones máximas: solo TikTok y Shorts verificados (`lib/profiles.mjs`); el resto figura «no verificado».

@@ -22,6 +22,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { constants, setPriority } from 'node:os';
 import { catalog, extractFrames } from '../lib/catalog.mjs';
+import { safeBottom } from '../lib/profiles.mjs';
 import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib/captions.mjs';
 import { qcVideo } from '../lib/qc.mjs';
 import { buildRender, quoteForShell } from '../lib/render.mjs';
@@ -92,7 +93,7 @@ async function main() {
       if (!file || !opt('--out')) die('Uso: captions export <timeline.json> --format srt|vtt|ass --out <archivo>');
       const t = readJson(file);
       const w = checkCaptions(t.captions ?? []);
-      writeOut(opt('--out'), fmt === 'ass' ? toAss(t.captions, { width: t.width, height: t.height, font: opt('--font', 'Arial') }) : fmt === 'vtt' ? toVtt(t.captions) : toSrt(t.captions));
+      writeOut(opt('--out'), fmt === 'ass' ? toAss(t.captions, { width: t.width, height: t.height, font: opt('--font', 'Arial'), safeBottom: safeBottom(t.platform) }) : fmt === 'vtt' ? toVtt(t.captions) : toSrt(t.captions));
       if (w.length) console.error(`Avisos de lectura:\n- ${w.join('\n- ')}`);
       return console.log(`${t.captions.length} bloques -> ${opt('--out')}`);
     }
@@ -133,7 +134,7 @@ async function main() {
     let ass = null;
     if (t.captions?.length) {
       ass = 'captions.ass';
-      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: opt('--font', 'Arial') }));
+      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: opt('--font', 'Arial'), safeBottom: safeBottom(t.platform) }));
     }
     // Render por etapas (por defecto): cada clip se procesa solo, en su propio ffmpeg, a un archivo intermedio; luego se unen con
     // las transiciones. Así nunca hay 14 tomas HEVC abiertas a la vez (se agotaba la memoria). --single = un solo ffmpeg.
