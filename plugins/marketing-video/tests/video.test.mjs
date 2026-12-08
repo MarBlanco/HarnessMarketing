@@ -211,3 +211,49 @@ test('zona segura de subtítulos por plataforma: TikTok más alta que la base', 
   const marginOf = (sb) => Number(toAss(cap, { safeBottom: sb }).match(/Default,[^\n]*?,2,\d+,\d+,(\d+),1/)[1]);
   assert.ok(marginOf(0.26) > marginOf(0.1));
 });
+
+test('transiciones nuevas: todas las de xfade y los whip validan; el whip desenfoca solo durante la transición', async () => {
+  const { XFADE, TRANSITIONS } = await import('../lib/timeline.mjs');
+  assert.ok(XFADE.length >= 50 && TRANSITIONS.includes('whipleft') && TRANSITIONS.includes('pixelize'));
+  const t = sample();
+  t.clips[1].transition = { type: 'whipleft', dur: 0.3 };
+  assert.deepEqual(validateTimeline(t), []);
+  const { filter } = buildRender(t, { verifyFiles: false });
+  assert.match(filter, /xfade=transition=slideleft/);
+  assert.match(filter, /gblur=sigma=28:sigmaV=0:steps=2:enable='between\(t,/);
+});
+
+test('rampa de velocidad, congelado y efectos nuevos: duración, validación y cadena', async () => {
+  const { clipDuration } = await import('../lib/timeline.mjs');
+  const c = { type: 'video', in: 0, out: 4, ramp: { from: 0.5, to: 2 } };
+  assert.ok(Math.abs(clipDuration(c) - (4 / 1.5) * Math.log(4)) < 1e-9);
+  assert.equal(clipDuration({ type: 'video', in: 0, out: 2, hold: 0.5 }), 2.5);
+  const t = sample();
+  t.clips[0].ramp = { from: 0.5, to: 2 }; t.clips[0].speed = 1;
+  assert.ok(validateTimeline(t).some((m) => /speed o ramp/.test(m)));
+  delete t.clips[0].speed;
+  t.clips[0].fx = { grade: 'teal', glitch: true, handheld: true, stabilize: true, leak: true, reverse: true, lut: 'looks/calido.cube' };
+  assert.deepEqual(validateTimeline(t), []);
+  const { filter } = buildRender(t, { verifyFiles: false });
+  for (const re of [/setpts='\(/, /rgbashift=/, /deshake=rx=32/, /gradients=/, /blend=all_mode=screen/, /reverse,/, /lut3d=file=/, /colorbalance=rs=-0\.06/]) assert.match(filter, re);
+  t.clips[0].fx.lut = 'x.png';
+  assert.ok(validateTimeline(t).some((m) => /\.cube/.test(m)));
+});
+
+test('denoise de audio solo si se pide', () => {
+  const t = sample();
+  assert.doesNotMatch(buildRender(t, { verifyFiles: false }).filter, /afftdn/);
+});
+
+test('tools: informa qué hay instalado sin fallar', () => {
+  const r = spawnSync(process.execPath, [cli, 'tools'], { encoding: 'utf8' });
+  assert.equal(r.status, 0);
+  const j = JSON.parse(r.stdout);
+  for (const k of ['ffmpeg', 'filtros', 'whisperCpp', 'autoEditor', 'remotion']) assert.ok(k in j);
+});
+
+test('title y autocut: avisan con claridad si falta la herramienta opcional', () => {
+  const r = spawnSync(process.execPath, [cli, 'title'], { encoding: 'utf8' });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /Uso: title/);
+});

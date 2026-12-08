@@ -3,10 +3,14 @@
 import { getProfile } from './profiles.mjs';
 import { round } from './util.mjs';
 
-export const TRANSITIONS = ['cut', 'fade', 'dissolve', 'wipeleft', 'wiperight', 'slideleft', 'slideright', 'circleopen', 'fadeblack', 'smoothleft', 'smoothright', 'slideup', 'wipeup', 'zoomin', 'radial', 'squeezev', 'circleclose'];
-export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono', 'cine'];
+// Las de xfade las trae ffmpeg; whipleft/whipright/whipup son deslizamientos rápidos con desenfoque de movimiento (propios).
+export const XFADE = ['fade', 'dissolve', 'wipeleft', 'wiperight', 'wipeup', 'wipedown', 'slideleft', 'slideright', 'slideup', 'slidedown', 'circlecrop', 'rectcrop', 'distance', 'fadeblack', 'fadewhite', 'radial', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown', 'circleopen', 'circleclose', 'vertopen', 'vertclose', 'horzopen', 'horzclose', 'pixelize', 'diagtl', 'diagtr', 'diagbl', 'diagbr', 'hlslice', 'hrslice', 'vuslice', 'vdslice', 'hblur', 'fadegrays', 'wipetl', 'wipetr', 'wipebl', 'wipebr', 'squeezeh', 'squeezev', 'zoomin', 'fadefast', 'fadeslow', 'hlwind', 'hrwind', 'vuwind', 'vdwind', 'coverleft', 'coverright', 'coverup', 'coverdown', 'revealleft', 'revealright', 'revealup', 'revealdown'];
+export const WHIPS = { whipleft: 'slideleft', whipright: 'slideright', whipup: 'slideup' };
+export const TRANSITIONS = ['cut', ...XFADE, ...Object.keys(WHIPS)];
+export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono', 'cine', 'teal'];
 export const ZOOMS = ['none', 'in', 'out'];
 export const FITS = ['fill', 'blur'];
+export const SPEED_MIN = 0.25, SPEED_MAX = 4;
 export const SFX_KINDS = ['whoosh', 'pop', 'riser', 'hit', 'click'];
 
 export function newTimeline({ project, platform = 'reels' } = {}) {
@@ -18,7 +22,10 @@ const num = (x) => typeof x === 'number' && Number.isFinite(x);
 
 export function clipDuration(c) {
   if (c.type === 'image') return c.duration;
-  return (c.out - c.in) / (c.speed ?? 1);
+  const hold = c.hold ?? 0;
+  const r = c.ramp;
+  if (r && r.from > 0 && r.to > 0 && r.from !== r.to) return ((c.out - c.in) / (r.to - r.from)) * Math.log(r.to / r.from) + hold;
+  return (c.out - c.in) / (c.speed ?? 1) + hold;
 }
 
 // Duración total real: las transiciones con solape restan su duración.
@@ -53,12 +60,20 @@ export function validateTimeline(t) {
     if (c.type === 'image') { if (!num(c.duration) || c.duration <= 0) e(`${w}: la imagen necesita duration > 0`); }
     else {
       if (!num(c.in) || !num(c.out) || c.in < 0 || c.out <= c.in) e(`${w}: in/out inválidos (0 <= in < out)`);
-      if (c.speed !== undefined && (!num(c.speed) || c.speed < 0.25 || c.speed > 4)) e(`${w}: speed entre 0.25 y 4`);
+      if (c.speed !== undefined && (!num(c.speed) || c.speed < SPEED_MIN || c.speed > SPEED_MAX)) e(`${w}: speed entre 0.25 y 4`);
+      if (c.ramp !== undefined) {
+        const r = c.ramp;
+        if (!r || !num(r.from) || !num(r.to) || r.from < SPEED_MIN || r.from > SPEED_MAX || r.to < SPEED_MIN || r.to > SPEED_MAX || r.from === r.to) e(`${w}: ramp necesita from y to distintos, entre 0.25 y 4`);
+        if (c.speed !== undefined) e(`${w}: usá speed o ramp, no los dos`);
+      }
+      if (c.hold !== undefined && (!num(c.hold) || c.hold < 0 || c.hold > 5)) e(`${w}: hold (congelar el último cuadro) entre 0 y 5 s`);
     }
     const fx = c.fx ?? {};
     if (fx.grade && !GRADES.includes(fx.grade)) e(`${w}: grade desconocido ${fx.grade}`);
     if (fx.zoom && !ZOOMS.includes(fx.zoom)) e(`${w}: zoom desconocido ${fx.zoom}`);
     if (fx.fit && !FITS.includes(fx.fit)) e(`${w}: fit desconocido ${fx.fit}`);
+    if (fx.lut !== undefined && (typeof fx.lut !== 'string' || !/.cube$/i.test(fx.lut) || /['"]/.test(fx.lut))) e(`${w}: lut debe ser un archivo .cube sin comillas en la ruta`);
+    if (fx.leak !== undefined && fx.leak !== true && (!num(fx.leak) || fx.leak <= 0 || fx.leak > 1)) e(`${w}: leak es true o una intensidad entre 0 y 1`);
     if (c.transition) {
       if (!TRANSITIONS.includes(c.transition.type)) e(`${w}: transición desconocida ${c.transition.type}`);
       if (c.transition.type !== 'cut' && c.transition.dur !== undefined && (!num(c.transition.dur) || c.transition.dur < 0.1 || c.transition.dur > 2)) e(`${w}: transition.dur entre 0.1 y 2`);

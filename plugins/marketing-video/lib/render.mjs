@@ -2,6 +2,7 @@
 // Conserva el audio original de cada clip, ajusta imágenes con movimiento (Ken Burns), transiciones reales, punch-in,
 // gradación simple, subtítulos quemados, música con ducking, efectos sintetizados y normalización de volumen.
 import { resolve } from 'node:path';
+import { WHIPS } from './timeline.mjs';
 import { clipDuration, totalDuration } from './timeline.mjs';
 import { round } from './util.mjs';
 import { probe } from './catalog.mjs';
@@ -13,6 +14,8 @@ const GRADE = {
   cool: 'eq=contrast=1.06:saturation=1.05,colorbalance=rs=-0.04:bs=0.05',
   contrast: 'eq=contrast=1.15:saturation=1.1',
   mono: 'hue=s=0,eq=contrast=1.1',
+  // sombras frías (verde azulado) y luces cálidas: el look «teal & orange» de cine y publicidad
+  teal: "curves=all='0/0 0.25/0.22 0.5/0.5 0.75/0.79 1/1',eq=saturation=1.1,colorbalance=rs=-0.06:gs=0.01:bs=0.07:rh=0.07:bh=-0.06",
   // curva en S suave + saturación y tinte cálido en luces: aspecto «de cine» parejo entre tomas distintas
   cine: "curves=all='0/0 0.25/0.21 0.5/0.5 0.75/0.8 1/1',eq=saturation=1.12,colorbalance=rs=0.03:bs=-0.03",
 };
@@ -25,6 +28,8 @@ function videoFit(W, H, fit) {
 // Devuelve { args, cwd, filter, duration, inputs }. baseDir resuelve rutas relativas de los clips.
 // Modo liviano (por defecto en el CLI): baja la resolución de salida, usa pocos hilos y un preset rápido para no saturar la PC.
 // `lite: { width: 720 }` recalcula el alto con la proporción del timeline; `lite: null` renderiza a la resolución completa.
+// Ruta de un .cube para el filtro lut3d: separadores / y los dos puntos de la unidad escapados.
+const lutPath = (p) => resolve(p).replace(/\\/g, '/').replace(/:/g, '\\:');
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
 // segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
@@ -38,6 +43,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
   const args = ['-hide_banner', '-y', ...(lite ? ['-threads', String(lite.threads ?? 2), '-filter_threads', '1', '-filter_complex_threads', '1'] : [])];
   const inputs = [];
   const f = [];
+  const vf = []; // filtros de video por clip (el modo segmento solo usa estos)
 
   t.clips.forEach((c, i) => {
     const d = clipDuration(c);
@@ -56,8 +62,17 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
       chain.push(`zoompan=z='${zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${N}:s=${W}x${H}:fps=${fps}`);
     } else {
       chain.push('setpts=PTS-STARTPTS');
-      if (c.speed && c.speed !== 1) chain.push(`setpts=PTS/${c.speed}`);
+      if (fx.reverse) chain.push('reverse', 'setpts=PTS-STARTPTS'); // reverse guarda el clip entero en memoria: solo para tomas cortas
+      const r = c.ramp;
+      if (r && r.from > 0 && r.to > 0 && r.from !== r.to) {
+        // rampa de velocidad: de r.from a r.to dentro de la misma toma (velocidad lineal en el tiempo de entrada)
+        const D = round(c.out - c.in), a = r.from, b = r.to;
+        chain.push(`setpts='(${D}/(${b}-${a}))*log((${a}+(${b}-${a})*(PTS-STARTPTS)*TB/${D})/${a})/TB'`);
+      } else if (c.speed && c.speed !== 1) chain.push(`setpts=PTS/${c.speed}`);
+      if (c.hold) chain.push(`tpad=stop_mode=clone:stop_duration=${c.hold}`);
       chain.push(...videoFit(W, H, fx.fit));
+      if (fx.stabilize) chain.push('deshake=rx=32:ry=32:edge=mirror');
+      if (fx.handheld) chain.push(`crop=iw*0.96:ih*0.96:x='(iw-ow)/2*(1+sin(t*2.3))':y='(ih-oh)/2*(1+sin(t*1.7+1))',scale=${W}:${H}`);
       if (fx.zoom && fx.zoom !== 'none') {
         // acercamiento o alejamiento suave sobre el tamaño de salida, sin ampliar antes a 2x (lo que agotaba la memoria)
         const N = Math.max(1, Math.round(d * fps));
@@ -67,16 +82,26 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     }
     if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
+    if (fx.lut) chain.push(`lut3d=file=${lutPath(resolve(baseDir, fx.lut))}`);
     if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
+    if (fx.glitch) chain.push("rgbashift=rh=10:bh=-10:gv=4:enable='lt(mod(t,1.1),0.1)'");
     if (fx.vignette) chain.push('vignette=angle=PI/5');
     if (fx.grain) chain.push('noise=alls=7:allf=t');
     chain.push('setsar=1', `fps=${fps}`);
+    let src = `[${i}:v]`;
+    if (fx.leak) {
+      // luz que se cuela por el borde (light leak): degradado animado cálido mezclado en «screen»
+      const op = fx.leak === true ? 0.35 : fx.leak;
+      f.push(`${src}${chain.join(',')}[b${i}]`, `gradients=s=${W}x${H}:r=${fps}:d=${round(d + 0.1)}:c0=0xff9a4d:c1=0xff3d6e:x0=0:y0=0:x1=${W}:y1=${H}:speed=0.04,format=yuv420p[lk${i}]`, `[b${i}][lk${i}]blend=all_mode=screen:all_opacity=${op}[l${i}]`);
+      vf.push(...f.splice(-3));
+      chain.length = 0; src = `[l${i}]`;
+    }
     // destello blanco corto al entrar (golpe de ritmo en un corte), típico de edición de redes
     if (fx.flash) chain.push('fade=t=in:st=0:d=0.14:color=white');
     chain.push('format=yuv420p');
     // los filtros con split necesitan etiquetas: si el primer elemento ya las trae, se une con comas igual (ffmpeg lo admite en una cadena)
-    f.push(`[${i}:v]${chain.join(',')}[v${i}]`);
-    const hasAudio = c.type === 'video' && c.hasAudio !== false && !c.mute;
+    vf.push(`${src}${chain.join(',')}[v${i}]`);
+    const hasAudio = c.type === 'video' && c.hasAudio !== false && !c.mute && !c.ramp && !c.hold;
     if (hasAudio) {
       const a = ['asetpts=PTS-STARTPTS'];
       if (c.speed && c.speed !== 1) a.push(`atempo=${c.speed}`);
@@ -87,11 +112,12 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
 
   if (segment) {
     const d0 = clipDuration(t.clips[0]);
-    const filter = f.filter((x) => x.startsWith('[0:v]')).join(';\n');
+    const filter = vf.join(';\n');
     args.push('-filter_complex', filter, '-map', '[v0]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps), '-t', String(round(d0)), out);
     return { args, filter, duration: d0, inputs };
   }
 
+  f.unshift(...vf);
   // Encadenado: concat para cortes, xfade/acrossfade para transiciones.
   let cv = 'v0', ca = 'a0', curDur = clipDuration(t.clips[0]);
   for (let i = 1; i < t.clips.length; i++) {
@@ -100,7 +126,11 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     const tr = c.transition;
     if (tr && tr.type !== 'cut') {
       const dur = round(Math.min(tr.dur ?? 0.4, d, curDur));
-      f.push(`[${cv}][v${i}]xfade=transition=${tr.type}:duration=${dur}:offset=${round(curDur - dur)}[vx${i}]`);
+      const off = round(curDur - dur);
+      if (WHIPS[tr.type]) {
+        // whip: deslizamiento rápido con desenfoque horizontal solo mientras dura la transición
+        f.push(`[${cv}][v${i}]xfade=transition=${WHIPS[tr.type]}:duration=${dur}:offset=${off}[xw${i}]`, `[xw${i}]gblur=sigma=${tr.type === 'whipup' ? 0 : 28}:sigmaV=${tr.type === 'whipup' ? 28 : 0}:steps=2:enable='between(t,${off},${round(off + dur)})'[vx${i}]`);
+      } else f.push(`[${cv}][v${i}]xfade=transition=${tr.type}:duration=${dur}:offset=${off}[vx${i}]`);
       f.push(`[${ca}][a${i}]acrossfade=d=${dur}[ax${i}]`);
       curDur += d - dur;
     } else {
@@ -143,6 +173,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     f.push(`[${ai}:a]lowpass=f=900,highpass=f=80,volume=0.035,afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1))}:d=1[amb]`);
     mix.push('amb');
   }
+  if (t.audio?.denoise && voice === ca) { f.push(`[${voice}]afftdn=nf=-25[dn]`); voice = 'dn'; }
   let alabel = voice;
   if (mix.length) {
     f.push(`[${voice}]${mix.map((m) => `[${m}]`).join('')}amix=inputs=${mix.length + 1}:duration=first:dropout_transition=0:weights='${['1', ...mix.map((m) => (m.startsWith('s') ? '0.7' : '1'))].join(' ')}'[mix]`);
