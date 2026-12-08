@@ -21,6 +21,12 @@ export function run(cmd, args, opts = {}) {
   return r;
 }
 
+// Herramienta opcional: se considera presente si responde a su propia opción de versión o ayuda.
+export function hasTool(cmd, args = ['--version']) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8' });
+  return !r.error && r.status === 0;
+}
+
 export function hasBinary(cmd) {
   const r = spawnSync(cmd, ['-version'], { encoding: 'utf8' });
   return !r.error && r.status === 0;

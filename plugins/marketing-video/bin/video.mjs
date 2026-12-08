@@ -14,6 +14,9 @@
 //   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run] [--final] [--width 720] [--threads 2]
 //        por defecto liviano (720 px, 24 fps, 2 hilos, prioridad baja); --final = resolución del timeline
 //   node bin/video.mjs qc <video> [--platform reels]
+//   node bin/video.mjs tools                                           qué herramientas y filtros hay disponibles
+//   node bin/video.mjs autocut <video> --out <salida.mp4> [--margin 0.2]  quita silencios y pausas (auto-editor, opcional)
+//   node bin/video.mjs title --text "<texto>" [--subtitle ..] [--from #ff3d6e --to #ff9a4d --color #fff] [--seconds 3] --out <t.mp4> [--width 1080]  título/cierre animado (Remotion, opcional)
 //   node bin/video.mjs sounds                                          efectos disponibles y dónde buscar música con licencia
 //   node bin/video.mjs sfx <whoosh|pop|click|hit|riser> --out <archivo.wav>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, statSync } from 'node:fs';
@@ -29,7 +32,8 @@ import { buildRender, quoteForShell } from '../lib/render.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
 import { clipDuration, newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
 import { transcribe } from '../lib/transcribe.mjs';
-import { hasBinary, round, safeLocalFile } from '../lib/util.mjs';
+import { hasBinary, hasTool, round, safeLocalFile, safeMediaFile } from '../lib/util.mjs';
+import { fileURLToPath } from 'node:url';
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);
@@ -189,6 +193,52 @@ async function main() {
     const r = qcVideo(file, { platform: opt('--platform', 'reels') });
     console.log(JSON.stringify(r, null, 2));
     process.exit(r.ok ? 0 : 1);
+  }
+  if (cmd === 'tools') {
+    const filters = hasBinary('ffmpeg') ? spawnSync('ffmpeg', ['-hide_banner', '-filters'], { encoding: 'utf8' }).stdout : '';
+    const need = ['xfade', 'gblur', 'deshake', 'vidstabdetect', 'lut3d', 'gradients', 'afftdn', 'rgbashift', 'alimiter', 'sidechaincompress', 'minterpolate'];
+    const rem = join(dirname(fileURLToPath(import.meta.url)), '..', 'remotion');
+    console.log(JSON.stringify({
+      ffmpeg: hasBinary('ffmpeg'),
+      filtros: Object.fromEntries(need.map((n) => [n, filters.includes(` ${n} `)])),
+      whisperCpp: hasTool('whisper-cli', ['--help']) || hasTool('whisper-cpp', ['--help']),
+      autoEditor: hasTool('auto-editor', ['--version']),
+      remotion: existsSync(join(rem, 'node_modules', '.bin')),
+      nota: 'autoEditor y remotion son opcionales; sin ellos el resto funciona igual. Licencia de Remotion: gratis para personas y empresas de hasta 3 empleados (ver docs/VIDEO.md).',
+    }, null, 2));
+    return;
+  }
+  if (cmd === 'autocut') {
+    const inp = positional(1)[0];
+    if (!inp || !opt('--out')) die('Uso: autocut <video> --out <salida.mp4> [--margin 0.2]');
+    if (!hasTool('auto-editor', ['--version'])) die('Falta auto-editor (gratis, Unlicense): pip install auto-editor. Nada se ejecutó.', 2);
+    const src = safeMediaFile(inp);
+    const c = spawn('auto-editor', [src, '--edit', 'audio:threshold=4%', '--margin', `${opt('--margin', '0.2')}sec`, '-o', opt('--out')], { stdio: 'inherit' });
+    try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso */ }
+    const code = await new Promise((res) => { c.on('close', (k) => res(k ?? 1)); c.on('error', () => res(1)); });
+    if (code !== 0) die(`auto-editor terminó con código ${code}`, code);
+    return console.log(`Listo: ${resolve(opt('--out'))}. Revisá que no haya cortado palabras.`);
+  }
+  if (cmd === 'title') {
+    const text = opt('--text');
+    if (!text || !opt('--out')) die('Uso: title --text "<texto>" [--subtitle ..] [--seconds 3] --out <titulo.mp4>');
+    const rem = join(dirname(fileURLToPath(import.meta.url)), '..', 'remotion');
+    if (!existsSync(join(rem, 'node_modules', '.bin'))) die(`Remotion no está instalado (opcional, gratis para personas y empresas de hasta 3 empleados). Instalalo con: cd "${rem}" ; npm install remotion @remotion/cli react react-dom typescript @types/react`, 2);
+    const seconds = Math.min(10, Math.max(0.5, Number(opt('--seconds', '3')) || 3));
+    const width = Number(opt('--width', '1080')) || 1080;
+    // Remotion exige un alto entero: solo escalas que dan medidas exactas (1080, 810, 540 o 270 de ancho)
+    const scale = [1, 0.75, 0.5, 0.25].reduce((b, x) => (Math.abs(x * 1080 - width) < Math.abs(b * 1080 - width) ? x : b), 1);
+    const props = { text, subtitle: opt('--subtitle', ''), from: opt('--from', '#ff3d6e'), to: opt('--to', '#ff9a4d'), color: opt('--color', '#ffffff'), frames: Math.round(seconds * 30) };
+    const propsFile = join(rem, 'out', 'props.json');
+    mkdirSync(dirname(propsFile), { recursive: true });
+    writeFileSync(propsFile, JSON.stringify(props));
+    const bin = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+    const qa = (p) => (process.platform === 'win32' ? '"' + p + '"' : p); // con shell en Windows, una ruta con espacios necesita comillas
+    const c = spawn(bin, ['remotion', 'render', 'src/index.ts', 'TitleCard', qa(resolve(opt('--out'))), '--props=out/props.json', '--concurrency=1', `--scale=${scale}`], { cwd: rem, stdio: 'inherit', shell: process.platform === 'win32' });
+    try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso */ }
+    const code = await new Promise((res) => { c.on('close', (k) => res(k ?? 1)); c.on('error', () => res(1)); });
+    if (code !== 0) die(`remotion terminó con código ${code}`, code);
+    return console.log(`Listo: ${resolve(opt('--out'))}. Sumalo al timeline como un clip de video (sin audio).`);
   }
   if (cmd === 'sounds') {
     console.log(JSON.stringify({ efectosSintetizados: Object.keys(SFX), dondeBuscarMusica: MUSIC_SOURCES }, null, 2));

@@ -74,7 +74,7 @@ for (const item of manifest?.items ?? []) {
 function scanLicenses(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) scanLicenses(p);
+    if (e.isDirectory()) { if (e.name !== 'node_modules') scanLicenses(p); } // node_modules: lo instala cada persona, no se redistribuye
     else if (/^(LICENSE|LICENCE|COPYING)/i.test(e.name) && BANNED_TEXT.test(readFileSync(p, 'utf8').slice(0, 4000))) err(`licencia no permitida en ${p}`);
   }
 }

@@ -28,6 +28,25 @@ Versión 1. Campos: `project`, `platform`, `width`, `height`, `fps`, `clips[]` (
 
 Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` (con hash: si no cambió, se reutiliza) y luego une con transiciones, subtítulos y sonido. Así nunca hay muchas tomas abiertas a la vez y no se agota la memoria. Corre con prioridad baja y 2 hilos. `--single` usa un solo ffmpeg; `--width`, `--fps`, `--crf`, `--threads` ajustan calidad y carga. El audio sale limitado a −2 dBTP (el pico real tras comprimir en AAC) y los subtítulos respetan una zona segura distinta por plataforma (estimación editorial, verificar cada trimestre).
 
+## Efectos y transiciones
+
+- **Transiciones** (`transition.type`): todas las de ffmpeg `xfade` (más de 50: `fade`, `dissolve`, `pixelize`, `hblur`, `diagtl`, `hlslice`, `radial`, `zoomin`, `circleopen`, `coverleft`, `revealup`...) y tres propias: `whipleft`, `whipright`, `whipup` (deslizamiento rápido con desenfoque de movimiento).
+- **Por clip**: `ramp` {`from`,`to`} (rampa de velocidad dentro de la toma; sin audio original), `hold` (congela el último cuadro hasta 5 s), `fx.reverse`, `fx.stabilize` (deshake), `fx.handheld` (cámara en mano simulada), `fx.glitch`, `fx.leak` (luz que se cuela, `true` o 0–1), `fx.lut` (archivo .cube gratuito), `fx.grade` `teal` y `cine`.
+- **Audio**: `audio.denoise` (quita ruido de fondo del audio original).
+- `node plugins/marketing-video/bin/video.mjs tools` muestra qué filtros y herramientas opcionales hay en tu equipo.
+
+## Herramientas opcionales externas (no se incluyen en el repo)
+
+| Herramienta | Para qué | Licencia | Uso |
+|---|---|---|---|
+| auto-editor | quitar silencios y pausas | Unlicense (dominio público) | `pip install auto-editor`, luego `video.mjs autocut` |
+| Remotion | títulos y cierres animados (React) | Remotion License: gratis para personas, organizaciones sin fines de lucro y empresas de hasta 3 empleados; el resto necesita licencia de empresa (leída el 2026-12-08; cambia en Remotion 5.0: verificar) | instalar en `plugins/marketing-video/remotion` (`npm install remotion @remotion/cli react react-dom typescript @types/react`), luego `video.mjs title` |
+| whisper.cpp | transcripción local para subtítulos con voz real | MIT | ver `video.mjs transcribe` |
+
+Remotion **no se vendoriza ni se redistribuye**: solo está nuestra plantilla (`plugins/marketing-video/remotion/`, código propio) y cada persona instala Remotion por su cuenta aceptando su licencia. Si lo usás en una empresa de más de 3 personas, comprá la licencia de empresa. Renderiza con un solo proceso y prioridad baja, pero usa un navegador interno: es más pesado que ffmpeg. `--width` en `title` admite 1080, 810, 540 o 270.
+
+No se incorporaron RIFE (interpolación de cuadros), rembg (recorte de fondo) ni OpenCV (seguimiento de sujeto): necesitan modelos pesados que saturan una PC común, y el objetivo del render es no colgarla.
+
 ## Qué incluye y qué no
 
 - Incluye: cortes, unión, transiciones, zoom en fotos, recorte de énfasis, gradación (incluida `cine`), viñeta, grano, destellos, subtítulos animados con palabra resaltada, efectos de sonido sintetizados, música con bajada automática bajo la voz, volumen normalizado, control de calidad.

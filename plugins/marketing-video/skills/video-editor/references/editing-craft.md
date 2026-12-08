@@ -11,3 +11,8 @@ Criterios editoriales de trabajo (no son datos oficiales de plataformas).
 - **Vertical:** 1080×1920. Horizontal a vertical: `fit: fill` recorta, `fit: blur` agrega fondo desenfocado.
 - **Consistencia:** una sola gradación, una tipografía, un estilo de transición.
 - **Cierre:** el último plano lleva el llamado a la acción y se sostiene 1,5–2 s.
+
+
+## Efectos y transiciones disponibles (resumen)
+
+Variá: no uses la misma transición dos veces seguidas. Reglas de oficio: cortes secos (con destello o punch-in) en ráfagas de producto; deslizamientos (`slideleft`, `whipleft`) para avanzar en el espacio; `zoomin`, `circleopen` y `fadeblack` para cambios de tema o el cierre; `pixelize`, `glitch` y `hblur` solo si la marca es juvenil o tecnológica. Rampa de velocidad (`ramp`) para destacar un gesto, `hold` para dejar leer un dato, `handheld` y `leak` para dar vida a tomas fijas. Lista completa en docs/VIDEO.md.
