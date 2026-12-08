@@ -5,6 +5,9 @@ export const SFX = {
   pop: { dur: 0.15, src: 'sine=f=900:d=0.15', fx: 'afade=t=out:st=0.02:d=0.13,volume=0.8' },
   click: { dur: 0.06, src: 'anoisesrc=d=0.06:c=white:a=0.8', fx: 'highpass=f=2000,afade=t=out:st=0.01:d=0.05,volume=0.6' },
   hit: { dur: 0.5, src: 'sine=f=70:d=0.5', fx: 'afade=t=out:st=0.05:d=0.45,volume=1.4' },
+  boom: { dur: 0.9, src: 'sine=f=48:d=0.9', fx: 'afade=t=out:st=0.04:d=0.86,lowpass=f=160,volume=1.6' },
+  glitch: { dur: 0.25, src: 'anoisesrc=d=0.25:c=white:a=0.7', fx: "highpass=f=1500,tremolo=f=40:d=1,afade=t=out:st=0.05:d=0.2,volume=0.6" },
+  sparkle: { dur: 0.6, src: 'sine=f=2600:d=0.6', fx: "tremolo=f=18:d=0.8,afade=t=out:st=0.05:d=0.55,volume=0.35" },
   riser: { dur: 1.5, src: 'anoisesrc=d=1.5:c=pink:a=0.5', fx: 'highpass=f=600,afade=t=in:d=1.4,volume=0.8' },
 };
 

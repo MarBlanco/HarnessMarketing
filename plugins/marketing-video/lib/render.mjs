@@ -30,6 +30,8 @@ function videoFit(W, H, fit) {
 // `lite: { width: 720 }` recalcula el alto con la proporción del timeline; `lite: null` renderiza a la resolución completa.
 // Ruta de un .cube para el filtro lut3d: separadores / y los dos puntos de la unidad escapados.
 const lutPath = (p) => resolve(p).replace(/\\/g, '/').replace(/:/g, '\\:');
+// Cambiar al modificar la imagen que produce el render: invalida los intermedios guardados (.seg) para que no queden viejos.
+export const RENDER_REV = 3;
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
 // segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
@@ -56,7 +58,8 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     if (c.type === 'image') {
       const N = Math.max(1, Math.round(d * fps));
       const z = fx.zoom ?? 'in';
-      const zexpr = z === 'out' ? `1.2-0.2*on/${N}` : z === 'none' ? '1' : `1+0.2*on/${N}`;
+      const pe = `(on/${N})`, ee = `${pe}*${pe}*(3-2*${pe})`;
+      const zexpr = z === 'out' ? `1.2-0.2*${ee}` : z === 'none' ? '1' : `1+0.2*${ee}`;
       const BW = even(W * 1.5), BH = even(H * 1.5);
       chain.push(`scale=${BW}:${BH}:force_original_aspect_ratio=increase,crop=${BW}:${BH}`);
       chain.push(`zoompan=z='${zexpr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${N}:s=${W}x${H}:fps=${fps}`);
@@ -76,12 +79,14 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
       if (fx.zoom && fx.zoom !== 'none') {
         // acercamiento o alejamiento suave sobre el tamaño de salida, sin ampliar antes a 2x (lo que agotaba la memoria)
         const N = Math.max(1, Math.round(d * fps));
-        const g = fx.zoom === 'out' ? `1.12-0.12*on/${N}` : `1+0.12*on/${N}`;
+        const p = `(on/${N})`, e3 = `${p}*${p}*(3-2*${p})`; // suavizado (smoothstep): arranca y frena sin tirones
+        const g = fx.zoom === 'out' ? `1.12-0.12*${e3}` : `1+0.12*${e3}`;
         chain.push(`zoompan=z='${g}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${fps}`);
       }
     }
     if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
+    if (fx.match && (fx.match.b || fx.match.s !== 1)) chain.push(`eq=brightness=${fx.match.b}:saturation=${fx.match.s}`);
     if (fx.lut) chain.push(`lut3d=file=${lutPath(resolve(baseDir, fx.lut))}`);
     if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
     if (fx.glitch) chain.push("rgbashift=rh=10:bh=-10:gv=4:enable='lt(mod(t,1.1),0.1)'");
