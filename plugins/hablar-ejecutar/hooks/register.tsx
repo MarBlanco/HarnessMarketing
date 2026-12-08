@@ -17,8 +17,8 @@ export const register: Register = (on) => {
     return (
       <Box>
         {others}
-        <Box gap={1}>
-          <Box borderStyle="round" borderColor="#e6d28a" paddingX={1}>
+        <Box gap={2} alignSelf="flex-start" borderStyle="round" borderColor="#555555" paddingX={1}>
+          <Box>
             <Button
               key="hablar"
               onPress={async () => {
@@ -30,7 +30,7 @@ export const register: Register = (on) => {
               <Text color="#e6d28a" weight="bold">Hablar</Text>
             </Button>
           </Box>
-          <Box borderStyle="round" borderColor="#9fd8a0" paddingX={1}>
+          <Box>
             <Button
               key="ejecutar"
               onPress={async () => {
