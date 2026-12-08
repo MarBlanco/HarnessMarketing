@@ -234,6 +234,11 @@
           "type": "skill",
           "name": "learning-loop",
           "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "business-intel",
+          "origin": "original"
         }
       ]
     }

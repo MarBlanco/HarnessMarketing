@@ -23,6 +23,8 @@
 //   node bin/intel.mjs learning-attach <E-0001> --post instagram:ID --tenant <id>   asocia una pieza ya publicada al experimento
 //   node bin/intel.mjs learning-report --tenant <id>   resultado de cada experimento y reglas candidatas
 //   node bin/intel.mjs learning-approve <E-0001> --by "nombre" --tenant <id>   una persona adopta una regla apoyada
+//   node bin/intel.mjs business-import <csv> --kind products|campaigns|campaign-posts|sales --tenant <id>   planillas del cliente (sin datos personales)
+//   node bin/intel.mjs business-report --tenant <id> [--since 2026-11-01] [--until 2026-11-30]   rentabilidad por producto y campaña, clientes y recompra
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
@@ -37,6 +39,7 @@ import { funnel, funnelBy, loadLeads, parseLeads, upsertLeads } from '../lib/att
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
 import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
 import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
+import { businessReport, loadBusiness, parseBusiness, upsertBusiness } from '../lib/business.mjs';
 import { approveRule, attachPost, createExperiment, learningReport, loadLedger } from '../lib/learning.mjs';
 import { competitorReport, loadObservations, parseObservations, upsertObservations } from '../lib/competitors.mjs';
 import { audienceReport, loadMessages, parseMessages, upsertMessages } from '../lib/audience.mjs';
@@ -153,6 +156,18 @@ async function main() {
   } else if (cmd === 'learning-report') {
     const tenant = needTenant(flags);
     console.log(JSON.stringify(learningReport(loadLedger(root, tenant), loadOwnPosts(root, tenant)), null, 2));
+  } else if (cmd === 'business-import') {
+    if (!arg) throw new Error('falta el archivo CSV');
+    const tenant = needTenant(flags);
+    const kind = String(flags.kind ?? '');
+    const parsed = parseBusiness(kind, readFileSync(arg, 'utf8'));
+    const r = parsed.rows.length ? upsertBusiness(root, tenant, kind, parsed.rows) : { added: 0, updated: 0 };
+    console.log(JSON.stringify({ ...r, rechazadas: parsed.errors }, null, 2));
+    process.exitCode = parsed.errors.length && !parsed.rows.length ? 1 : 0;
+  } else if (cmd === 'business-report') {
+    const tenant = needTenant(flags);
+    const data = { products: loadBusiness(root, tenant, 'products'), campaigns: loadBusiness(root, tenant, 'campaigns'), campaignPosts: loadBusiness(root, tenant, 'campaign-posts'), sales: loadBusiness(root, tenant, 'sales'), leads: loadLeads(root, tenant) };
+    console.log(JSON.stringify(businessReport(data, { since: typeof flags.since === 'string' ? flags.since : undefined, until: typeof flags.until === 'string' ? flags.until : undefined }), null, 2));
   } else if (cmd === 'av-analyze') {
     const tenant = needTenant(flags);
     const id = String(flags.post ?? '');
@@ -196,7 +211,7 @@ async function main() {
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {
-    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, audience-import, audience-report, competitors-import, competitors-report, learning-add, learning-attach, learning-approve, learning-report, leads-import o funnel');
+    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, av-analyze, av-patterns, audience-import, audience-report, competitors-import, competitors-report, learning-add, learning-attach, learning-approve, learning-report, business-import, business-report, leads-import o funnel');
   }
 }
 

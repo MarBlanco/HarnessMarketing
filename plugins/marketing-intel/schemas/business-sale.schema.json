@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/business-sale",
+  "title": "Venta del cliente con códigos opacos y sin datos personales",
+  "type": "object",
+  "required": ["saleRef", "date", "sku", "qty", "amount", "currency", "leadRef", "customerRef"],
+  "additionalProperties": false,
+  "properties": {
+    "saleRef": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+    "date": { "type": "string", "format": "date-time" },
+    "sku": { "type": "string", "minLength": 1 },
+    "qty": { "type": "integer", "minimum": 1 },
+    "amount": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "leadRef": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+    "customerRef": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]{1,40}$" }
+  }
+}

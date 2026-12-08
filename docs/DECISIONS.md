@@ -172,3 +172,11 @@
 - **Qué hace cumplir el código:** una hipótesis exige fuente, evidencia, una variable y un control; una pieza no prueba dos hipótesis; el resultado exige 3 piezas medidas con confianza suficiente (si no, «inconcluso»); «apoyada» pide 2 de cada 3 por encima de lo normal de la cuenta; una regla exige nombre de quien la aprueba y una hipótesis apoyada.
 - **Qué no hace:** no publica, no programa ni gasta; no crea un mecanismo nuevo de medición (usa la puntuación `own-v1`, sin calibrar); no modifica `brand.json` ni ningún perfil.
 - **Límite:** las piezas no se publican en condiciones controladas, así que el resultado es una correlación en pocas piezas; cada informe lo dice.
+
+## ADR-022 — Inteligencia de negocio: margen, campañas y recompra sin datos personales (2026-12-06)
+
+- **Decisión:** `marketing-intel` suma la skill `business-intel`, el comando `/marketing-intel:negocio` y `business-import` (productos, campañas, piezas de campaña y ventas, desde planillas del cliente) y `business-report`. Los datos van a `tenants/<id>/business/` (fuera de git).
+- **Qué calcula:** margen bruto por producto con el costo cargado; retorno de cada campaña sobre el gasto cargado, usando solo ventas cuya conversación tiene origen confirmado (`codigo`, `utm`) o declarado (`pregunta`), con las inferidas contadas aparte y excluidas; ticket mediano por moneda y recompra por código de cliente.
+- **Privacidad:** una venta rechaza columnas de nombre, correo o teléfono; `lead_ref` y `customer_ref` son códigos opacos que arma el cliente.
+- **Límites declarados en cada informe:** el margen es bruto (sin comisiones, envío ni impuestos); nunca se suman monedas distintas; con menos de 5 ventas atribuidas o 20 ventas totales las cifras son orientativas; el retorno atribuido es un piso porque las ventas sin conversación registrada no cuentan. Números sin coma usan el punto como decimal.
+- **Qué no hace:** no gasta, no publica, no cambia precios ni inventa costos. No integra pasarelas de pago ni tiendas: el cliente aporta la planilla.
