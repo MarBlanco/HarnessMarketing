@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const { cases } = JSON.parse(readFileSync(join(repo, 'evals', 'cases.json'), 'utf8'));
-const skills = ['brand-onboarding', 'content-strategy', 'content-calendar', 'post-writer', 'short-video-script', 'youtube-metadata', 'whatsapp-messages', 'community-replies', 'content-review', 'performance-report', 'content-pipeline', 'authenticity-review', 'viral-finder', 'social-sales-flow', 'own-performance', 'sales-attribution', 'av-breakdown', 'audience-insights', 'competitor-radar'];
+const skills = ['brand-onboarding', 'content-strategy', 'content-calendar', 'post-writer', 'short-video-script', 'youtube-metadata', 'whatsapp-messages', 'community-replies', 'content-review', 'performance-report', 'content-pipeline', 'authenticity-review', 'viral-finder', 'social-sales-flow', 'own-performance', 'sales-attribution', 'av-breakdown', 'audience-insights', 'competitor-radar', 'learning-loop'];
 
 test('cada caso apunta a una skill que existe', () => {
   for (const c of cases) assert.ok(existsSync(join(repo, 'plugins', c.plugin ?? 'marketing-social', 'skills', c.skill, 'SKILL.md')), `${c.skill}`);
