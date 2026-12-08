@@ -31,7 +31,7 @@ step('check-skills', 'node', ['scripts/check-skills.mjs']);
 step('check-consistency', 'node', ['scripts/check-consistency.mjs']);
 step('pruebas', 'node', ['--test', 'plugins/*/tests/*.test.mjs', 'scripts/tests/*.test.mjs']);
 step('validate marketplace', 'claude', ['plugin', 'validate', '--strict', '.'], { optional: true, tool: 'claude' });
-for (const p of readdirSync(join(repo, 'plugins'))) step(`validate ${p}`, 'claude', ['plugin', 'validate', '--strict', `plugins/${p}`], { optional: true, tool: 'claude' });
+for (const p of readdirSync(join(repo, 'plugins')).filter((d) => existsSync(join(repo, 'plugins', d, '.claude-plugin', 'plugin.json')))) step(`validate ${p}`, 'claude', ['plugin', 'validate', '--strict', `plugins/${p}`], { optional: true, tool: 'claude' });
 step('gitleaks', 'gitleaks', ['detect', '--no-banner', '--redact', ...(existsSync(join(repo, '.git')) ? [] : ['--no-git'])], { optional: true, tool: 'gitleaks' });
 
 for (const r of results) console.log(`${r.status.padEnd(8)} ${r.name}${r.status === 'OK' ? '' : ` — ${r.detail}`}`);
