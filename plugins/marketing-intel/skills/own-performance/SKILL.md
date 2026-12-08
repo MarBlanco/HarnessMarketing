@@ -10,7 +10,10 @@ Una pieza con 8.000 vistas no es buena ni mala: depende de lo que suele hacer es
 ## Antes de empezar
 
 1. Cliente activo (`MARKETING_TENANT`) y la plataforma.
-2. Las métricas del **panel propio de la cuenta** (el cliente las exporta o las copia). Cada plataforma nombra y exporta distinto: no se verificó ningún formato de exportación. Se copian los valores a la plantilla [references/plantilla-propia.csv](references/plantilla-propia.csv). Una celda vacía significa «no disponible»; un 0 solo si el panel muestra 0.
+2. Las métricas de la **cuenta propia**, por una de tres vías (detalle y fuentes en `docs/MEDICION-PROPIA.md`):
+   - Plantilla [references/plantilla-propia.csv](references/plantilla-propia.csv) con los valores copiados del panel. No se verificó ningún formato de exportación de los paneles; si el CSV tiene otras columnas, `--map` renombra los encabezados. Una celda vacía significa «no disponible»; un 0 solo si el panel muestra 0.
+   - Respuesta de insights de la API de Instagram guardada en un archivo: `own-import-ig`.
+   - Respuesta de la Display API de TikTok guardada en un archivo: `own-import-tiktok` (solo trae vistas, me gusta, comentarios y compartidos).
 3. Fecha de publicación y fecha de lectura de cada pieza. Mínimo útil: 5 piezas del mismo formato, leídas a los 3 días o más de publicadas.
 
 ## Proceso
@@ -19,7 +22,8 @@ Una pieza con 8.000 vistas no es buena ni mala: depende de lo que suele hacer es
 2. **Ordená:** `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs own-rank --tenant <cliente> --root . --top 20` (opcional `--platform instagram`).
 3. **Patrones:** `node ${CLAUDE_PLUGIN_ROOT}/bin/intel.mjs own-summary --tenant <cliente> --root .`: mediana de puntuación por formato, pilar y tipo de gancho; un grupo con menos de 3 piezas dice que no alcanza para concluir.
 4. **Presentá** cada pieza con puntuación, confianza, etiqueta, los componentes (con cuántas veces sobre la mediana) y `faltan`. Fórmula y límites en [references/formula.md](references/formula.md).
-5. **Cerrá con hasta tres pruebas** para la próxima tanda (una variable por prueba), apoyándote en `performance-feedback`. Para entender el porqué de una pieza concreta, `content-autopsy`.
+5. **Comparar períodos:** `own-compare` con dos rangos de fechas (`--a-from --a-to --b-from --b-to`); con menos de 3 piezas puntuadas por período no concluye y una diferencia es correlación, no causa.
+6. **Cerrá con hasta tres pruebas** para la próxima tanda (una variable por prueba), apoyándote en `performance-feedback`. Para entender el porqué de una pieza concreta, `content-autopsy`.
 
 ## Reglas
 

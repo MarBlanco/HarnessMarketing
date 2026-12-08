@@ -110,3 +110,26 @@ export function summarizeByGroup(posts, scores) {
   }
   return out;
 }
+
+// Compara dos períodos por fecha de publicación: mediana de puntuación y de vistas. Con menos de 3 piezas puntuadas en un período no se compara.
+export function comparePeriods(posts, scores, a, b) {
+  const byId = new Map(scores.map((s) => [s.postId, s]));
+  const within = (p, r) => {
+    const t = Date.parse(p.publishedAt);
+    return t >= Date.parse(r.from) && t <= Date.parse(`${r.to}T23:59:59.999Z`);
+  };
+  const stats = (r) => {
+    const ps = posts.filter((p) => within(p, r));
+    const sc = ps.map((p) => byId.get(p.id)).filter((s) => s && s.score !== null && s.confidence >= 0.3);
+    const views = ps.map((p) => p.metrics?.views?.value).filter((v) => typeof v === 'number');
+    return { desde: r.from, hasta: r.to, piezas: ps.length, puntuadas: sc.length, medianaPuntuacion: sc.length ? Math.round(median(sc.map((s) => s.score)) * 10) / 10 : null, medianaVistas: views.length ? Math.round(median(views)) : null };
+  };
+  const A = stats(a);
+  const B = stats(b);
+  const ok = A.puntuadas >= 3 && B.puntuadas >= 3;
+  return {
+    periodoA: A, periodoB: B,
+    diferenciaPuntuacion: ok ? Math.round((B.medianaPuntuacion - A.medianaPuntuacion) * 10) / 10 : null,
+    conclusion: ok ? 'orientativa: es una correlación, no una causa' : 'no alcanza: hacen falta al menos 3 piezas puntuadas en cada período',
+  };
+}

@@ -9,6 +9,10 @@
 //   node bin/intel.mjs state <cliente> <videoId> [--status analizado] [--tags a,b] [--root .]
 //   node bin/intel.mjs purge [--root .]                              borra lo vencido
 //   node bin/intel.mjs own-import <archivo.csv> --tenant <id> [--root .]   carga las métricas de las piezas propias del cliente
+//   node bin/intel.mjs own-import-ig <respuesta.json> --tenant <id> --observed-at <fecha> [--watch-unit ms|s]   respuesta de insights de la API de Instagram (cuenta propia)
+//   node bin/intel.mjs own-import-tiktok <respuesta.json> --tenant <id> --observed-at <fecha> [--followers N]   respuesta de la Display API de TikTok (cuenta propia)
+//   node bin/intel.mjs own-import <archivo.csv> ... --map "Columna del panel=columna,..."   renombra columnas del CSV; no se asume ningún formato de exportación
+//   node bin/intel.mjs own-compare --tenant <id> --a-from 2026-10-01 --a-to 2026-10-31 --b-from 2026-11-01 --b-to 2026-11-30
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
@@ -21,7 +25,8 @@ import { addDays } from '../lib/model.mjs';
 import { rank, scoreVideo } from '../lib/score.mjs';
 import { funnel, loadLeads, parseLeads, upsertLeads } from '../lib/attribution.mjs';
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
-import { rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
+import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
+import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
 import { batchesFromCatalog, detectTrend } from '../lib/trends.mjs';
 
 function parseArgs(argv) {
@@ -76,12 +81,26 @@ async function main() {
   } else if (cmd === 'own-import' || cmd === 'leads-import') {
     if (!arg) throw new Error('falta el archivo');
     const tenant = needTenant(flags);
-    const text = readFileSync(arg, 'utf8');
+    let text = readFileSync(arg, 'utf8');
+    if (cmd === 'own-import' && typeof flags.map === 'string') text = remapHeader(text, flags.map);
     const parsed = cmd === 'own-import' ? parseOwnPosts(text) : parseLeads(text);
     const rows = parsed.posts ?? parsed.leads;
     const r = rows.length ? (cmd === 'own-import' ? upsertOwnPosts(root, tenant, rows) : upsertLeads(root, tenant, rows)) : { added: 0, updated: 0 };
     console.log(JSON.stringify({ ...r, rechazadas: parsed.errors }, null, 2));
     process.exitCode = parsed.errors.length && !rows.length ? 1 : 0;
+  } else if (cmd === 'own-import-ig' || cmd === 'own-import-tiktok') {
+    if (!arg) throw new Error('falta el archivo JSON con la respuesta de la API');
+    const tenant = needTenant(flags);
+    const json = JSON.parse(readFileSync(arg, 'utf8'));
+    const observedAt = typeof flags['observed-at'] === 'string' ? flags['observed-at'] : undefined;
+    const parsed = cmd === 'own-import-ig' ? importInstagram(json, { observedAt, watchUnit: typeof flags['watch-unit'] === 'string' ? flags['watch-unit'] : undefined }) : importTikTok(json, { observedAt, followers: typeof flags.followers === 'string' ? flags.followers : undefined });
+    const r = parsed.posts.length ? upsertOwnPosts(root, tenant, parsed.posts) : { added: 0, updated: 0 };
+    console.log(JSON.stringify({ ...r, rechazadas: parsed.errors, notas: parsed.notes }, null, 2));
+    process.exitCode = parsed.errors.length && !parsed.posts.length ? 1 : 0;
+  } else if (cmd === 'own-compare') {
+    const posts = loadOwnPosts(root, needTenant(flags)).filter((p) => !flags.platform || p.platform === flags.platform);
+    for (const k of ['a-from', 'a-to', 'b-from', 'b-to']) if (typeof flags[k] !== 'string') throw new Error('faltan --a-from --a-to --b-from --b-to (AAAA-MM-DD)');
+    console.log(JSON.stringify(comparePeriods(posts, scoreAll(posts), { from: flags['a-from'], to: flags['a-to'] }, { from: flags['b-from'], to: flags['b-to'] }), null, 2));
   } else if (cmd === 'own-rank' || cmd === 'own-summary') {
     const posts = loadOwnPosts(root, needTenant(flags)).filter((p) => !flags.platform || p.platform === flags.platform);
     const scores = scoreAll(posts);
@@ -93,7 +112,7 @@ async function main() {
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {
-    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-rank, own-summary, leads-import o funnel');
+    throw new Error('comando desconocido. Usá import, search, rank, trends, state, purge, own-import, own-import-ig, own-import-tiktok, own-rank, own-summary, own-compare, leads-import o funnel');
   }
 }
 

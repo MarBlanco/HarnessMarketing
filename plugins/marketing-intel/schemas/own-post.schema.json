@@ -124,7 +124,7 @@
       "additionalProperties": false,
       "properties": {
         "method": {
-          "const": "manual"
+          "enum": ["manual", "archivo de la API oficial"]
         },
         "provider": {
           "type": "string"
