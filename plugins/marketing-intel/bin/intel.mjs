@@ -16,14 +16,14 @@
 //   node bin/intel.mjs own-rank --tenant <id> [--platform instagram] [--top 20] [--root .]
 //   node bin/intel.mjs own-summary --tenant <id> [--root .]          qué formatos, pilares y ganchos se repiten
 //   node bin/intel.mjs leads-import <archivo.csv> --tenant <id> [--root .]  carga conversaciones con su origen (sin datos personales)
-//   node bin/intel.mjs funnel --tenant <id> [--since 2026-11-01] [--root .]  embudo y reparto por pieza
+//   node bin/intel.mjs funnel --tenant <id> [--since 2026-11-01] [--by formato|pilar|plataforma|origen] [--root .]  embudo, tasas por etapa, motivos de pérdida y reparto
 import { readFileSync } from 'node:fs';
 import { createYouTubeAdapter } from '../lib/adapters/youtube.mjs';
 import { parseManual } from '../lib/adapters/manual.mjs';
 import { loadBaselines, loadItems, loadSnapshots, setState, purgeExpired, saveBaseline, upsertItems } from '../lib/library.mjs';
 import { addDays } from '../lib/model.mjs';
 import { rank, scoreVideo } from '../lib/score.mjs';
-import { funnel, loadLeads, parseLeads, upsertLeads } from '../lib/attribution.mjs';
+import { funnel, funnelBy, loadLeads, parseLeads, upsertLeads } from '../lib/attribution.mjs';
 import { loadOwnPosts, parseOwnPosts, upsertOwnPosts } from '../lib/own.mjs';
 import { importInstagram, importTikTok, remapHeader } from '../lib/own-import-api.mjs';
 import { comparePeriods, rankOwn, scoreAll, summarizeByGroup } from '../lib/own-score.mjs';
@@ -108,7 +108,11 @@ async function main() {
     else console.log(JSON.stringify(rankOwn(scores).slice(0, Number(flags.top ?? 20)).map((s) => ({ pieza: s.postId, puntuacion: s.score, confianza: s.confidence, etiqueta: s.label, componentes: s.components.map((c) => `${c.name}=${c.value} (x${c.ratio})`), faltan: s.missing })), null, 2));
   } else if (cmd === 'funnel') {
     const tenant = needTenant(flags);
-    console.log(JSON.stringify(funnel(loadLeads(root, tenant), loadOwnPosts(root, tenant), { since: typeof flags.since === 'string' ? flags.since : undefined }), null, 2));
+    const since = typeof flags.since === 'string' ? flags.since : undefined;
+    const leads = loadLeads(root, tenant);
+    const posts = loadOwnPosts(root, tenant);
+    if (typeof flags.by === 'string') console.log(JSON.stringify(funnelBy(since ? leads.filter((l) => Date.parse(l.firstContactAt) >= Date.parse(since)) : leads, posts, flags.by), null, 2));
+    else console.log(JSON.stringify(funnel(leads, posts, { since }), null, 2));
   } else if (cmd === 'purge') {
     console.log(JSON.stringify(purgeExpired(root), null, 2));
   } else {

@@ -137,3 +137,9 @@
 - **Motivo:** solo los nombres de métricas y campos de las APIs están verificados en documentación oficial. La exportación de los paneles no se pudo verificar, así que no se escribió un importador de ella.
 - **Honestidad de datos:** lo que la API no entrega queda «no disponible» (TikTok no da guardados ni alcance); sin `--watch-unit` el tiempo medio no se convierte; los hijos de un álbum se rechazan.
 - **Detalle y fuentes:** `docs/MEDICION-PROPIA.md`.
+
+## ADR-017 — Atribución: tasas por etapa, motivos de pérdida y embudo por grupo (2026-12-06)
+
+- **Decisión:** el embudo suma la conversión de cada paso (con su base), los motivos de pérdida normalizados, la mediana de días hasta el cierre y `funnel --by formato|pilar|plataforma|origen`.
+- **Motivo:** responder qué formatos y pilares originan conversaciones y ventas, y en qué paso se pierden, sin leer tasas sin saber de cuántos casos salen.
+- **Límite:** un grupo con menos de 5 conversaciones se marca `alcanza: false`. Las diferencias son correlaciones. No se calcula retorno de inversión: el gasto real de cada pieza no está en los datos.

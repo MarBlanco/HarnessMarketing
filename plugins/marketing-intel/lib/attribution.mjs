@@ -135,11 +135,52 @@ export function funnel(leads, posts = [], { since } = {}) {
     conversaciones: list.length, respondidas: list.filter((l) => l.firstResponseAt).length, calificadas: list.filter((l) => l.qualifiedAt).length, conOferta: list.filter((l) => l.offerAt).length,
     ganadas: won.length, perdidas: lost.length, abiertas: list.length - won.length - lost.length,
     tasaDeCierre: pct(won.length, list.length), medianaPrimeraRespuestaMin: responseMin.length ? Math.round(median(responseMin)) : null,
-    ingresosGanados: sumByCurrency(won), origenConfirmadoPct: pct(confirmadas, list.length), porOrigen: byVia, porPieza: byPost,
+    ingresosGanados: sumByCurrency(won), origenConfirmadoPct: pct(confirmadas, list.length), porOrigen: byVia, porPieza: byPost, ...stageRates(list),
     avisos: [
       ...(list.length < 10 ? ['menos de 10 conversaciones: las tasas no son concluyentes'] : []),
       ...(list.length && confirmadas / list.length < 0.5 ? ['menos de la mitad de las conversaciones tiene origen confirmado (código o UTM): el reparto por pieza es orientativo'] : []),
       ...(list.some((l) => l.origin.via === 'inferido') ? ['hay origen inferido: no se presenta como dato'] : []),
     ],
   };
+}
+
+const REASON_STOP = new Set(['de', 'la', 'el', 'por', 'que', 'y']);
+// Motivo de pérdida normalizado (minúsculas, sin tildes); lo vacío cuenta como «sin motivo».
+const reasonKey = (r) => (r ? r.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).filter((w) => !REASON_STOP.has(w)).join(' ').trim() || 'sin motivo' : 'sin motivo');
+
+// Conversión etapa a etapa, motivos de pérdida y días hasta el cierre. Cada tasa lleva su base para no leerla sin saber de cuántos casos sale.
+export function stageRates(leads) {
+  const n = leads.length;
+  const c = { conversaciones: n, respondidas: leads.filter((l) => l.firstResponseAt).length, calificadas: leads.filter((l) => l.qualifiedAt).length, conOferta: leads.filter((l) => l.offerAt).length, ganadas: leads.filter((l) => l.wonAt).length };
+  const steps = [['conversaciones', 'respondidas'], ['respondidas', 'calificadas'], ['calificadas', 'conOferta'], ['conOferta', 'ganadas']];
+  const pasos = steps.map(([de, a]) => ({ de, a, base: c[de], pasan: c[a], tasaPct: pct(c[a], c[de]) }));
+  const motivos = {};
+  for (const l of leads.filter((x) => x.lostAt)) motivos[reasonKey(l.lostReason)] = (motivos[reasonKey(l.lostReason)] ?? 0) + 1;
+  const days = leads.filter((l) => l.wonAt).map((l) => (Date.parse(l.wonAt) - Date.parse(l.firstContactAt)) / 86400000);
+  return { pasos, motivosDePerdida: Object.entries(motivos).map(([motivo, cantidad]) => ({ motivo, cantidad })).sort((a, b) => b.cantidad - a.cantidad), diasHastaCierreMediana: days.length ? Math.round(median(days) * 10) / 10 : null };
+}
+
+// Embudo por grupo: formato o pilar de la pieza de origen, plataforma de la conversación o vía de origen. Un grupo con menos de 5 conversaciones no concluye.
+export function funnelBy(leads, posts, by) {
+  const postById = new Map(posts.map((p) => [p.id, p]));
+  const keyOf = (l) => {
+    const p = postById.get(l.origin.postId);
+    if (by === 'plataforma') return l.platform;
+    if (by === 'origen') return l.origin.via;
+    if (!l.origin.postId) return 'sin_pieza';
+    if (by === 'formato') return p?.format ?? 'pieza_no_cargada';
+    if (by === 'pilar') return p?.pillar ?? 'sin_pilar';
+    return null;
+  };
+  if (!['formato', 'pilar', 'plataforma', 'origen'].includes(by)) throw new Error('--by debe ser formato, pilar, plataforma u origen');
+  const groups = new Map();
+  for (const l of leads) {
+    const k = keyOf(l);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(l);
+  }
+  return [...groups.entries()].map(([grupo, ls]) => {
+    const won = ls.filter((l) => l.wonAt);
+    return { grupo, conversaciones: ls.length, ganadas: won.length, tasaDeCierre: pct(won.length, ls.length), ingresos: sumByCurrency(won), alcanza: ls.length >= 5 };
+  }).sort((a, b) => b.ganadas - a.ganadas || b.conversaciones - a.conversaciones);
 }
