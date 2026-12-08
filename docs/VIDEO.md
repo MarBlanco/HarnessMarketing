@@ -31,13 +31,13 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 ## Efectos y transiciones
 
 - **Transiciones** (`transition.type`): todas las de ffmpeg `xfade` (más de 50: `fade`, `dissolve`, `pixelize`, `hblur`, `diagtl`, `hlslice`, `radial`, `zoomin`, `circleopen`, `coverleft`, `revealup`...) y tres propias: `whipleft`, `whipright`, `whipup` (deslizamiento rápido con desenfoque de movimiento).
-- **Por clip**: `ramp` {`from`,`to`} (rampa de velocidad dentro de la toma; sin audio original), `hold` (congela el último cuadro hasta 5 s), `fx.reverse`, `fx.stabilize` (deshake), `fx.handheld` (cámara en mano simulada), `fx.glitch`, `fx.leak` (luz que se cuela, `true` o 0–1), `fx.lut` (archivo .cube gratuito), `fx.grade` `teal` y `cine`.
+- **Por clip**: `ramp` {`from`,`to`} (rampa de velocidad dentro de la toma; sin audio original), `hold` (congela el último cuadro hasta 5 s), `fx.reverse`, `fx.stabilize` (deshake), `fx.handheld` (cámara en mano simulada), `fx.glitch`, `fx.leak` (luz que se cuela, `true` o 0–1), `fx.lut` (archivo .cube gratuito), `fx.grade` `teal`, `cine` y `studio` (luz de estudio: sombras levantadas, contraste limpio y blancos neutros, sin viñeta), `fx.clarity` (contraste local) y `fx.pulse` (parpadeo corto de luz; `true` cerca del final del clip o el segundo exacto del clip).
 - **Audio**: `audio.denoise` (quita ruido de fondo del audio original).
 - `node plugins/marketing-video/bin/video.mjs tools` muestra qué filtros y herramientas opcionales hay en tu equipo.
 
 ## Calidad de edición
 
-- `timeline color-match`: mide brillo y saturación de cada toma y las acerca a la mediana (`fx.match`). No corrige balance de blancos.
+- `timeline color-match`: mide brillo y saturación de cada toma y las acerca a la mediana (`fx.match`). Incluye un balance de blancos leve (`match.r`, `match.bl`, tope ±0.06).
 - `beats <audio>` + `timeline snap`: estima BPM y pulso, y ajusta hasta ±0,3 s la duración de cada clip para que el corte caiga en un beat; los subtítulos y efectos acompañan. Es una estimación (energía y autocorrelación): funciona con música de pulso marcado, mal con ambiente. No toca clips con `ramp` o `hold`.
 - `timeline sfx-auto`: whoosh antes de cada transición y click en cada corte seco.
 - `render --preview`: 360 px, 15 fps, calidad mínima, para decidir antes del render real.

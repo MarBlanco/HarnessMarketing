@@ -7,7 +7,7 @@ import { round } from './util.mjs';
 export const XFADE = ['fade', 'dissolve', 'wipeleft', 'wiperight', 'wipeup', 'wipedown', 'slideleft', 'slideright', 'slideup', 'slidedown', 'circlecrop', 'rectcrop', 'distance', 'fadeblack', 'fadewhite', 'radial', 'smoothleft', 'smoothright', 'smoothup', 'smoothdown', 'circleopen', 'circleclose', 'vertopen', 'vertclose', 'horzopen', 'horzclose', 'pixelize', 'diagtl', 'diagtr', 'diagbl', 'diagbr', 'hlslice', 'hrslice', 'vuslice', 'vdslice', 'hblur', 'fadegrays', 'wipetl', 'wipetr', 'wipebl', 'wipebr', 'squeezeh', 'squeezev', 'zoomin', 'fadefast', 'fadeslow', 'hlwind', 'hrwind', 'vuwind', 'vdwind', 'coverleft', 'coverright', 'coverup', 'coverdown', 'revealleft', 'revealright', 'revealup', 'revealdown'];
 export const WHIPS = { whipleft: 'slideleft', whipright: 'slideright', whipup: 'slideup' };
 export const TRANSITIONS = ['cut', ...XFADE, ...Object.keys(WHIPS)];
-export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono', 'cine', 'teal'];
+export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono', 'cine', 'teal', 'studio'];
 export const ZOOMS = ['none', 'in', 'out'];
 export const FITS = ['fill', 'blur'];
 export const SPEED_MIN = 0.25, SPEED_MAX = 4;
@@ -75,6 +75,8 @@ export function validateTimeline(t) {
     if (fx.fit && !FITS.includes(fx.fit)) e(`${w}: fit desconocido ${fx.fit}`);
     if (fx.lut !== undefined && (typeof fx.lut !== 'string' || !/.cube$/i.test(fx.lut) || /['"]/.test(fx.lut))) e(`${w}: lut debe ser un archivo .cube sin comillas en la ruta`);
     if (fx.match !== undefined && (!fx.match || !num(fx.match.b) || !num(fx.match.s) || Math.abs(fx.match.b) > 0.3 || fx.match.s < 0.5 || fx.match.s > 1.6)) e(`${w}: match necesita b (-0.3..0.3) y s (0.5..1.6)`);
+    if (fx.pulse !== undefined && fx.pulse !== true && fx.pulse !== false && (!num(fx.pulse) || fx.pulse < 0)) e(`${w}: pulse es true o el segundo del clip donde parpadea`);
+    if (fx.match !== undefined && fx.match && ((fx.match.r !== undefined && (!num(fx.match.r) || Math.abs(fx.match.r) > 0.2)) || (fx.match.bl !== undefined && (!num(fx.match.bl) || Math.abs(fx.match.bl) > 0.2)))) e(`${w}: match.r y match.bl entre -0.2 y 0.2`);
     if (fx.leak !== undefined && fx.leak !== true && (!num(fx.leak) || fx.leak <= 0 || fx.leak > 1)) e(`${w}: leak es true o una intensidad entre 0 y 1`);
     if (c.transition) {
       if (!TRANSITIONS.includes(c.transition.type)) e(`${w}: transición desconocida ${c.transition.type}`);

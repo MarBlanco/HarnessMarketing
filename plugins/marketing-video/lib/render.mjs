@@ -17,6 +17,8 @@ const GRADE = {
   // sombras frías (verde azulado) y luces cálidas: el look «teal & orange» de cine y publicidad
   teal: "curves=all='0/0 0.25/0.22 0.5/0.5 0.75/0.79 1/1',eq=saturation=1.1,colorbalance=rs=-0.06:gs=0.01:bs=0.07:rh=0.07:bh=-0.06",
   // curva en S suave + saturación y tinte cálido en luces: aspecto «de cine» parejo entre tomas distintas
+  // luz de estudio: sombras levantadas, contraste limpio, blancos neutros y piel natural (sin tinte ni viñeta)
+  studio: "curves=all='0/0.02 0.25/0.24 0.5/0.52 0.75/0.78 1/0.98',colortemperature=temperature=6300,eq=contrast=1.04:saturation=1.06",
   cine: "curves=all='0/0 0.25/0.21 0.5/0.5 0.75/0.8 1/1',eq=saturation=1.12,colorbalance=rs=0.03:bs=-0.03",
 };
 
@@ -31,7 +33,7 @@ function videoFit(W, H, fit) {
 // Ruta de un .cube para el filtro lut3d: separadores / y los dos puntos de la unidad escapados.
 const lutPath = (p) => resolve(p).replace(/\\/g, '/').replace(/:/g, '\\:');
 // Cambiar al modificar la imagen que produce el render: invalida los intermedios guardados (.seg) para que no queden viejos.
-export const RENDER_REV = 6;
+export const RENDER_REV = 7;
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
 // segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
@@ -87,10 +89,17 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
     if (fx.match && (fx.match.b || fx.match.s !== 1)) chain.push(`eq=brightness=${fx.match.b}:saturation=${fx.match.s}`);
+    if (fx.match && (fx.match.r || fx.match.bl)) chain.push(`colorbalance=rm=${fx.match.r ?? 0}:bm=${fx.match.bl ?? 0}`); // balance de blancos hacia la mediana de las tomas
+    if (fx.clarity) chain.push('unsharp=13:13:0.5:13:13:0.0'); // claridad: contraste local sin halos duros
     if (fx.lut) chain.push(`lut3d=file=${lutPath(resolve(baseDir, fx.lut))}`);
     if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
     if (fx.glitch) chain.push("rgbashift=rh=10:bh=-10:gv=4:enable='lt(mod(t,1.1),0.1)'");
     if (fx.vignette) chain.push('vignette=angle=PI/5');
+    if (fx.pulse !== undefined && fx.pulse !== false) {
+      // parpadeo de luz: sube el brillo y vuelve en ~0.25 s (cierre o golpe de ritmo); true = cerca del final del clip
+      const at = fx.pulse === true ? Math.max(0.2, round(d - 0.9)) : fx.pulse;
+      chain.push(`eq=brightness='0.28*exp(-((t-${at})*(t-${at}))/0.012)':eval=frame`);
+    }
     if (fx.grain) chain.push('noise=alls=7:allf=t');
     chain.push('setsar=1', `fps=${fps}`);
     let src = `[${i}:v]`;
