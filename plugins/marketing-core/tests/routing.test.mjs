@@ -119,3 +119,13 @@ test('router: margen y retorno de campañas enruta a business-intel', () => {
   assert.ok(has('Quiero saber si se pagó la campaña de noviembre', 'business-intel'));
   assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'business-intel'));
 });
+
+test('router: edición de video enruta a video-producer y el guion solo no', () => {
+  const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
+  assert.ok(has('Editá estos clips y armame un reel profesional', 'video-producer'));
+  assert.ok(has('Haceme un video con estas fotos del producto', 'video-producer'));
+  assert.ok(has('Necesito subtítulos para el video de la campaña', 'video-producer'));
+  assert.ok(has('Sacá cortes de este video largo de la charla', 'video-producer'));
+  assert.ok(!has('Escribime un guion de reel para el lanzamiento', 'video-producer'));
+  assert.ok(!has('Armame el calendario de contenido del mes', 'video-producer'));
+});

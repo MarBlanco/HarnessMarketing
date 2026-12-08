@@ -1,0 +1,17 @@
+{
+  "name": "marketing-video",
+  "version": "0.1.0",
+  "description": "Edición de video profesional para redes sociales, 100 % gratis y local: a partir de varias imágenes o videos (o uno largo) y un brief arma guion, plan de edición, línea de tiempo neutra (timeline.json), subtítulos con palabra resaltada, sonidos sintetizados, acabado de audio, render con ffmpeg y control de calidad, con aprobación humana en cada puerta. No genera imagen, voz ni música con IA.",
+  "author": {
+    "name": "Martin Blanco"
+  },
+  "keywords": [
+    "marketing",
+    "redes-sociales",
+    "video",
+    "edicion",
+    "subtitulos",
+    "ffmpeg"
+  ],
+  "license": "Apache-2.0"
+}

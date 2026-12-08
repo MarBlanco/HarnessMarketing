@@ -53,6 +53,12 @@
       "description": "Inteligencia de marketing: busca contenido viral por nicho, lo puntúa con datos reales y estimados separados, lo analiza, lleva una biblioteca por cliente y genera oportunidades originales con aprobación humana.",
       "source": "./plugins/marketing-intel",
       "category": "productivity"
+    },
+    {
+      "name": "marketing-video",
+      "description": "Edición de video profesional para redes, gratis y local: a partir de imágenes o videos arma guion, plan, timeline.json neutro, subtítulos, sonidos sintetizados, render con ffmpeg y control de calidad, con aprobación humana en cada puerta.",
+      "source": "./plugins/marketing-video",
+      "category": "productivity"
     }
   ]
 }
