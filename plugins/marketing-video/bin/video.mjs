@@ -13,6 +13,11 @@
 //   node bin/video.mjs timeline stats <timeline.json>
 //   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run] [--final] [--width 720] [--threads 2]
 //        por defecto liviano (720 px, 24 fps, 2 hilos, prioridad baja); --final = resolución del timeline
+//   node bin/video.mjs timeline color-match <timeline.json> [--write]   iguala brillo y saturación entre tomas
+//   node bin/video.mjs timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]   alinea los cortes al pulso
+//   node bin/video.mjs timeline sfx-auto <timeline.json> [--write]     whoosh en transiciones y click en cortes secos
+//   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
+//   node bin/video.mjs sheet <video> --timeline <timeline.json> --out <hoja.png>   un fotograma por corte para revisar de una mirada
 //   node bin/video.mjs qc <video> [--platform reels]
 //   node bin/video.mjs tools                                           qué herramientas y filtros hay disponibles
 //   node bin/video.mjs autocut <video> --out <salida.mp4> [--margin 0.2]  quita silencios y pausas (auto-editor, opcional)
@@ -24,11 +29,14 @@ import { createHash } from 'node:crypto';
 import { basename, dirname, join, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { constants, setPriority } from 'node:os';
-import { catalog, extractFrames } from '../lib/catalog.mjs';
+import { catalog, extractFrames, probe } from '../lib/catalog.mjs';
 import { safeBottom } from '../lib/profiles.mjs';
 import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib/captions.mjs';
 import { qcVideo } from '../lib/qc.mjs';
-import { buildRender, quoteForShell } from '../lib/render.mjs';
+import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
+import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
+import { colorMatch } from '../lib/color.mjs';
+import { contactSheet } from '../lib/review.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
 import { clipDuration, newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
 import { transcribe } from '../lib/transcribe.mjs';
@@ -41,7 +49,7 @@ const flag = (n) => argv.includes(n);
 const positional = (skip = 0) => {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final', '--single'].includes(argv[i])) i++; continue; }
+    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final', '--single', '--write', '--preview'].includes(argv[i])) i++; continue; }
     out.push(argv[i]);
   }
   return out.slice(skip);
@@ -122,7 +130,49 @@ async function main() {
       if (errs.length) die(`timeline inválido:\n- ${errs.join('\n- ')}`);
       return console.log(JSON.stringify(timelineStats(t), null, 2));
     }
-    die('timeline: new | validate | stats');
+    const baseDir0 = dirname(resolve(file));
+    const save = (tl) => { if (flag('--write')) { writeOut(resolve(file), JSON.stringify(tl, null, 2)); console.log(`guardado en ${file}`); } else console.log('(vista previa: agregá --write para guardar)'); };
+    if (sub === 'color-match') {
+      if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+      const errs = validateTimeline(t);
+      if (errs.length) die(`timeline inválido:\n- ${errs.join('\n- ')}`);
+      const { timeline, plan } = colorMatch(t, baseDir0);
+      console.log(JSON.stringify(plan.map((p, i) => ({ clip: t.clips[i].id, ...p })), null, 2));
+      return save(timeline);
+    }
+    if (sub === 'snap') {
+      if (!opt('--beats')) die('Uso: timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]');
+      const errs = validateTimeline(t);
+      if (errs.length) die(`timeline inválido:\n- ${errs.join('\n- ')}`);
+      const b = readJson(opt('--beats'));
+      const { timeline, moves } = snapToBeats(t, b.beats, { tol: Number(opt('--tol', 0.3)), sourceDuration: (c) => { try { return probe(resolve(baseDir0, c.src)).duration ?? Infinity; } catch { return Infinity; } } });
+      const after = validateTimeline(timeline);
+      if (after.length) die(`el ajuste dejó un timeline inválido:\n- ${after.join('\n- ')}`);
+      console.log(JSON.stringify({ bpm: b.bpm, cortesAjustados: moves.length, de: t.clips.length - 1, moves }, null, 2));
+      return save(timeline);
+    }
+    if (sub === 'sfx-auto') {
+      const { timeline, added } = autoSfx(t);
+      console.log(`efectos agregados: ${added}`);
+      return save(timeline);
+    }
+    die('timeline: new | validate | stats | color-match | snap | sfx-auto');
+  }
+  if (cmd === 'beats') {
+    const [a] = positional(1);
+    if (!a || !opt('--out')) die('Uso: beats <audio> --out <beats.json>');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const r = detectBeats(a);
+    writeOut(opt('--out'), JSON.stringify(r, null, 2));
+    return console.log(`BPM estimado: ${r.bpm}; ${r.beats.length} pulsos en ${opt('--out')}. Es una estimación: revisala con música de pulso marcado.`);
+  }
+  if (cmd === 'sheet') {
+    const [v] = positional(1);
+    if (!v || !opt('--timeline') || !opt('--out')) die('Uso: sheet <video> --timeline <timeline.json> --out <hoja.png>');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const t = readJson(opt('--timeline'));
+    const pts = contactSheet(v, t, resolve(opt('--out')), { cols: Number(opt('--cols', 6)) });
+    return console.log(`hoja de contacto: ${resolve(opt('--out'))}\n${pts.map((p, i) => `  ${i + 1}. ${p.label} (${p.at} s)`).join('\n')}`);
   }
   if (cmd === 'render') {
     const [file] = positional(1);
@@ -133,7 +183,8 @@ async function main() {
     const baseDir = dirname(resolve(file));
     const out = opt('--out', `${basename(file).replace(/\.json$/i, '')}.mp4`);
     // Por defecto render liviano (720 px, 24 fps, 2 hilos, prioridad baja) para no saturar la PC; --final = resolución completa.
-    const lite = flag('--final') ? null : { width: Number(opt('--width', 720)), fps: Number(opt('--fps', 24)), threads: Number(opt('--threads', 2)), crf: Number(opt('--crf', 28)) };
+    const preview = flag('--preview'); // vista previa: muy baja calidad para decidir antes del render real
+    const lite = flag('--final') ? null : preview ? { width: 360, fps: 15, threads: 2, crf: 35 } : { width: Number(opt('--width', 720)), fps: Number(opt('--fps', 24)), threads: Number(opt('--threads', 2)), crf: Number(opt('--crf', 28)) };
     const dims = lite ? { width: lite.width, height: Math.round((lite.width * t.height) / t.width / 2) * 2 } : { width: t.width, height: t.height };
     let ass = null;
     if (t.captions?.length) {
@@ -160,7 +211,7 @@ async function main() {
     const fpsV = lite?.fps ?? t.fps;
     const segs = t.clips.map((c, k) => {
       const one = { ...t, clips: [{ ...c, transition: undefined }], captions: [], audio: { music: null, sfx: [] } };
-      const key = createHash('sha1').update(JSON.stringify([c, dims, fpsV])).digest('hex').slice(0, 10);
+      const key = createHash('sha1').update(JSON.stringify([RENDER_REV, c, dims, fpsV])).digest('hex').slice(0, 10);
       const final = join(segDir, `${String(k + 1).padStart(2, '0')}-${key}.mp4`);
       const tmp = `${final}.tmp.mp4`;
       return { final, tmp, r: buildRender(one, { baseDir, out: tmp, lite, segment: true }) };

@@ -11,7 +11,8 @@ export const GRADES = ['none', 'warm', 'cool', 'contrast', 'mono', 'cine', 'teal
 export const ZOOMS = ['none', 'in', 'out'];
 export const FITS = ['fill', 'blur'];
 export const SPEED_MIN = 0.25, SPEED_MAX = 4;
-export const SFX_KINDS = ['whoosh', 'pop', 'riser', 'hit', 'click'];
+export const SFX_KINDS = ['whoosh', 'pop', 'riser', 'hit', 'click', 'boom', 'glitch', 'sparkle'];
+export const CAPTION_STYLES = ['title', 'price', 'cta'];
 
 export function newTimeline({ project, platform = 'reels' } = {}) {
   const p = getProfile(platform);
@@ -73,6 +74,7 @@ export function validateTimeline(t) {
     if (fx.zoom && !ZOOMS.includes(fx.zoom)) e(`${w}: zoom desconocido ${fx.zoom}`);
     if (fx.fit && !FITS.includes(fx.fit)) e(`${w}: fit desconocido ${fx.fit}`);
     if (fx.lut !== undefined && (typeof fx.lut !== 'string' || !/.cube$/i.test(fx.lut) || /['"]/.test(fx.lut))) e(`${w}: lut debe ser un archivo .cube sin comillas en la ruta`);
+    if (fx.match !== undefined && (!fx.match || !num(fx.match.b) || !num(fx.match.s) || Math.abs(fx.match.b) > 0.3 || fx.match.s < 0.5 || fx.match.s > 1.6)) e(`${w}: match necesita b (-0.3..0.3) y s (0.5..1.6)`);
     if (fx.leak !== undefined && fx.leak !== true && (!num(fx.leak) || fx.leak <= 0 || fx.leak > 1)) e(`${w}: leak es true o una intensidad entre 0 y 1`);
     if (c.transition) {
       if (!TRANSITIONS.includes(c.transition.type)) e(`${w}: transición desconocida ${c.transition.type}`);
@@ -85,6 +87,7 @@ export function validateTimeline(t) {
     if (!num(c.start) || !num(c.end) || c.end <= c.start) e(`captions[${i}]: start/end inválidos`);
     else if (total && c.start > total + 0.001) e(`captions[${i}]: empieza después del final del video`);
     if (typeof c.text !== 'string' || !c.text.trim()) e(`captions[${i}]: falta text`);
+    if (c.style !== undefined && !CAPTION_STYLES.includes(c.style)) e(`captions[${i}]: style desconocido ${c.style} (válidos: ${CAPTION_STYLES.join(', ')})`);
   });
   const a = t.audio ?? {};
   if (a.music) {

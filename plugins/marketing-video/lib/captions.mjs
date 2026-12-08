@@ -64,6 +64,10 @@ export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', s
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
     `Style: Default,${font},${fs},${highlight ? primary : secondary},${secondary},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,${Math.max(3, Math.round(fs / 12))},1,2,${Math.round(width * 0.07)},${Math.round(width * 0.07)},${marginV},1`,
+    // estilos de texto: title (grande, centrado arriba), price (precio en caja), cta (llamado a la acción en caja clara)
+    `Style: Title,${font},${Math.round(fs * 1.5)},${secondary},${secondary},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,${Math.max(4, Math.round(fs / 8))},2,8,${Math.round(width * 0.08)},${Math.round(width * 0.08)},${Math.round(height * 0.14)},1`,
+    `Style: Price,${font},${Math.round(fs * 1.3)},&H0000E6FF,&H0000E6FF,&H00000000,&HB4000000,-1,0,0,0,100,100,0,0,3,10,0,2,${Math.round(width * 0.07)},${Math.round(width * 0.07)},${marginV},1`,
+    `Style: Cta,${font},${Math.round(fs * 1.1)},&H00202020,&H00202020,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,12,0,2,${Math.round(width * 0.07)},${Math.round(width * 0.07)},${marginV},1`,
     '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
   ];
   const esc = (s) => String(s).replace(/[{}]/g, '').replace(/\\/g, '/');
@@ -81,7 +85,7 @@ export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', s
     } else text = wrapText(esc(c.text)).join('\\N');
     // entrada con fundido y «pop» de escala; salida con fundido (evita que el texto aparezca de golpe)
     const anim = animate ? `{\\fad(150,130)\\fscx82\\fscy82\\t(0,220,\\fscx100\\fscy100)}` : '';
-    return `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},Default,,0,0,0,,${anim}${text}`;
+    return `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},${c.style ? c.style[0].toUpperCase() + c.style.slice(1) : 'Default'},,0,0,0,,${anim}${c.style ? wrapText(esc(c.text)).join('\\N') : text}`;
   });
   return `${[...head, ...lines].join('\n')}\n`;
 }

@@ -35,6 +35,16 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - **Audio**: `audio.denoise` (quita ruido de fondo del audio original).
 - `node plugins/marketing-video/bin/video.mjs tools` muestra qué filtros y herramientas opcionales hay en tu equipo.
 
+## Calidad de edición
+
+- `timeline color-match`: mide brillo y saturación de cada toma y las acerca a la mediana (`fx.match`). No corrige balance de blancos.
+- `beats <audio>` + `timeline snap`: estima BPM y pulso, y ajusta hasta ±0,3 s la duración de cada clip para que el corte caiga en un beat; los subtítulos y efectos acompañan. Es una estimación (energía y autocorrelación): funciona con música de pulso marcado, mal con ambiente. No toca clips con `ramp` o `hold`.
+- `timeline sfx-auto`: whoosh antes de cada transición y click en cada corte seco.
+- `render --preview`: 360 px, 15 fps, calidad mínima, para decidir antes del render real.
+- `sheet`: hoja de contacto con un fotograma por corte y transición.
+- Zoom con suavizado (arranca y frena sin tirones) y estilos de texto `title`, `price`, `cta`.
+- Los intermedios de `.seg/` se invalidan solos cuando cambia `RENDER_REV` en `lib/render.mjs`.
+
 ## Herramientas opcionales externas (no se incluyen en el repo)
 
 | Herramienta | Para qué | Licencia | Uso |

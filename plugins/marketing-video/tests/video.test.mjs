@@ -257,3 +257,80 @@ test('title y autocut: avisan con claridad si falta la herramienta opcional', ()
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /Uso: title/);
 });
+
+test('beats: BPM y fase de un tren de golpes sintético a 120 BPM', async () => {
+  const { beatsFromOnsets } = await import('../lib/beats.mjs');
+  const step = 256 / 11025;
+  const on = new Float64Array(Math.round(30 / step));
+  for (let t = 0.5; t < 30; t += 0.5) on[Math.round(t / step)] = 1;
+  const r = beatsFromOnsets(on);
+  assert.ok(Math.abs(r.bpm - 120) < 2, `bpm ${r.bpm}`);
+  assert.ok(Math.abs(r.beats[1] - 0.5) < 0.06 || Math.abs(r.beats[0] - 0.5) < 0.06);
+});
+
+test('snapToBeats: el corte cae en el beat, mueve subtítulos y respeta rampas y la tolerancia', async () => {
+  const { snapToBeats, clipStarts } = await import('../lib/beats.mjs');
+  const t = newTimeline({ project: 'x', platform: 'reels' });
+  t.clips = [
+    { id: 'a', type: 'video', src: 'a.mp4', in: 0, out: 2.3 },
+    { id: 'b', type: 'video', src: 'b.mp4', in: 0, out: 2 },
+    { id: 'c', type: 'video', src: 'c.mp4', in: 0, out: 2, ramp: { from: 0.5, to: 1 } },
+    { id: 'd', type: 'video', src: 'd.mp4', in: 0, out: 2 },
+  ];
+  t.captions = [{ start: 2.4, end: 3, text: 'hola' }];
+  const beats = Array.from({ length: 40 }, (_, i) => i * 0.5);
+  const { timeline, moves } = snapToBeats(t, beats, { sourceDuration: () => 100 });
+  assert.equal(clipStarts(timeline)[1].s0, 2.5);
+  assert.ok(moves.length >= 1 && moves[0].ajuste === 0.2);
+  assert.ok(timeline.captions[0].start > 2.4, 'el subtítulo acompaña al corte');
+  assert.equal(timeline.clips[2].out, 2, 'clip con rampa intacto');
+  assert.deepEqual(validateTimeline(timeline), []);
+  const none = snapToBeats(t, [0.9, 5.2], { tol: 0.05, sourceDuration: () => 100 });
+  assert.equal(none.moves.length, 0);
+});
+
+test('autoSfx: whoosh en transiciones, click en cortes secos, sin pisar los existentes', async () => {
+  const { autoSfx } = await import('../lib/beats.mjs');
+  const t = sample();
+  t.audio.sfx = [];
+  const r = autoSfx(t);
+  assert.equal(r.added, 2);
+  assert.deepEqual(r.timeline.audio.sfx.map((s) => s.kind), ['whoosh', 'click']);
+  assert.equal(autoSfx(r.timeline).added, 0);
+});
+
+test('color: lectura de signalstats y plan hacia la mediana sin pasarse de los límites', async () => {
+  const { parseSignalstats, matchPlan } = await import('../lib/color.mjs');
+  const m = parseSignalstats('lavfi.signalstats.YAVG=100\nlavfi.signalstats.SATAVG=10\nlavfi.signalstats.YAVG=120\nlavfi.signalstats.SATAVG=14');
+  assert.equal(m.y, 110);
+  assert.equal(m.sat, 12);
+  const plan = matchPlan([{ y: 60, sat: 5 }, { y: 130, sat: 12 }, { y: 200, sat: 30 }]);
+  assert.ok(plan[0].b > 0 && plan[2].b < 0 && plan[1].b === 0);
+  assert.ok(plan[0].b <= 0.12 && plan[2].s >= 0.8 && plan[0].s <= 1.25);
+});
+
+test('revisión: puntos de la hoja de contacto (inicio, cada corte o transición, final)', async () => {
+  const { reviewPoints } = await import('../lib/review.mjs');
+  const pts = reviewPoints(sample());
+  assert.equal(pts.length, sample().clips.length + 1);
+  assert.equal(pts[0].label, 'inicio');
+  assert.match(pts[1].label, /fade/);
+  assert.equal(pts.at(-1).label, 'final');
+});
+
+test('zoom con suavizado, match de color, estilos de texto y efectos de sonido nuevos', () => {
+  const t = sample();
+  t.clips[0].fx = { zoom: 'in', match: { b: 0.05, s: 1.1 } };
+  const { filter } = buildRender(t, { verifyFiles: false });
+  assert.ok(filter.includes('*(3-2*'), 'zoompan con smoothstep');
+  assert.ok(filter.includes('eq=brightness=0.05:saturation=1.1'));
+  t.clips[0].fx.match = { b: 2, s: 1 };
+  assert.ok(validateTimeline(t).some((m) => m.includes('match')));
+  const caps = [{ start: 0, end: 2, text: 'Oferta', style: 'title' }, { start: 2, end: 4, text: '$ 5000', style: 'price' }, { start: 4, end: 6, text: 'Escribinos', style: 'cta' }];
+  const ass = toAss(caps);
+  for (const st of ['Style: Title', 'Style: Price', 'Style: Cta', ',Title,', ',Price,', ',Cta,']) assert.ok(ass.includes(st), st);
+  const bad = sample();
+  bad.captions[0].style = 'raro';
+  assert.ok(validateTimeline(bad).some((m) => m.includes('style')));
+  for (const k of ['boom', 'glitch', 'sparkle']) assert.ok(SFX[k] && sfxInput(k));
+});
