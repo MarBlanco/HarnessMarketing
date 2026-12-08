@@ -334,3 +334,19 @@ test('zoom con suavizado, match de color, estilos de texto y efectos de sonido n
   assert.ok(validateTimeline(bad).some((m) => m.includes('style')));
   for (const k of ['boom', 'glitch', 'sparkle']) assert.ok(SFX[k] && sfxInput(k));
 });
+
+test('estudio: grade studio, claridad, parpadeo de luz y balance de blancos entre tomas', async () => {
+  const t = sample();
+  t.clips[0].fx = { grade: 'studio', clarity: true, pulse: true, match: { b: 0, s: 1, r: 0.03, bl: -0.02 } };
+  assert.deepEqual(validateTimeline(t), []);
+  const { filter } = buildRender(t, { verifyFiles: false });
+  for (const re of [/colortemperature=temperature=6300/, /unsharp=13:13/, /eq=brightness='0\.28\*exp/, /colorbalance=rm=0\.03:bm=-0\.02/]) assert.match(filter, re);
+  t.clips[0].fx.pulse = -1;
+  assert.ok(validateTimeline(t).some((m) => /pulse/.test(m)));
+  t.clips[0].fx.pulse = 1; t.clips[0].fx.match.r = 0.9;
+  assert.ok(validateTimeline(t).some((m) => /match\.r/.test(m)));
+  const { matchPlan } = await import('../lib/color.mjs');
+  const plan = matchPlan([{ y: 100, sat: 10, u: 120, v: 140 }, { y: 100, sat: 10, u: 128, v: 128 }, { y: 100, sat: 10, u: 136, v: 118 }]);
+  assert.equal(plan[1].r, 0);
+  assert.ok(plan[0].bl > 0 && plan[2].bl < 0 && Math.abs(plan[0].r) <= 0.06);
+});
