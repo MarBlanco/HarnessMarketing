@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Valida las Skills del Marketing-Harness (copia adaptada del validador del harness de SaaS, código propio): frontmatter, nombres únicos y que toda ruta
+// Valida las Skills del Marketing-Harness (código propio): frontmatter, nombres únicos y que toda ruta
 // citada en SKILL.md exista. Uso: node scripts/check-skills.mjs [raíz...]
 // Sin argumentos revisa plugins/*/skills y .claude/skills del repo.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';

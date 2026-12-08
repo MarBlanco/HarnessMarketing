@@ -18,7 +18,7 @@
         {
           "type": "hook",
           "name": "guard-publish",
-          "origin": "original (lib derivada del harness de SaaS, código propio)"
+          "origin": "original (código propio)"
         },
         {
           "type": "hook",
@@ -33,7 +33,7 @@
         {
           "type": "hook",
           "name": "router",
-          "origin": "original (patrón del enrutador del harness de SaaS, reglas nuevas)"
+          "origin": "original (código propio)"
         },
         {
           "type": "hook",
@@ -43,12 +43,12 @@
         {
           "type": "hook",
           "name": "continuity",
-          "origin": "copiado del harness de SaaS (código propio) con cambios de ruta y mensajes"
+          "origin": "código propio"
         },
         {
           "type": "note",
           "name": "incorporado",
-          "origin": "skills y agentes del harness de SaaS: ver third-party.manifest.json"
+          "origin": "skills y agentes de otro harness del autor (Apache-2.0): ver third-party.manifest.json"
         }
       ]
     },
@@ -247,17 +247,17 @@
     "copied-from-own-harness": [
       {
         "file": "scripts/check-skills.mjs",
-        "from": "Claude Code Agentes-Skills/scripts/check-skills.mjs",
+        "from": "harness propio del autor: scripts/check-skills.mjs",
         "license": "propio"
       },
       {
         "file": "plugins/marketing-core/hooks/lib.mjs",
-        "from": "Claude Code Agentes-Skills/plugins/harness-core/hooks/lib.mjs (funciones isSecretPath y readStdinJson, reescritas)",
+        "from": "harness propio del autor: plugins/harness-core/hooks/lib.mjs (funciones isSecretPath y readStdinJson, reescritas)",
         "license": "propio"
       },
       {
         "file": "plugins/marketing-core/hooks/continuity.mjs",
-        "from": "Claude Code Agentes-Skills/plugins/harness-core/hooks/continuity.mjs (variable de entorno, carpeta de estado y prefijo de mensajes cambiados)",
+        "from": "harness propio del autor: plugins/harness-core/hooks/continuity.mjs (variable de entorno, carpeta de estado y prefijo de mensajes cambiados)",
         "license": "propio"
       }
     ],

@@ -9,13 +9,13 @@ Todo lo listado es copia **byte a byte, sin modificar** del commit indicado. El 
 | marketing-sales | anthropics/knowledge-work-plugins | MIT | Tribe AI | `93a4bd1e3f6d` | 11 | 17 |
 | marketing-smb | anthropics/knowledge-work-plugins | Apache-2.0 | Anthropic, PBC (según el repositorio de origen) | `93a4bd1e3f6d` | 20 | 99 |
 | marketing-sales | grayskripko/marketing-skills (plugins/marketing-psychology) | MIT | Sergey Skripko | `887b162a5756` | 5 | 37 |
-| marketing-research | harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 19 |
-| marketing-web | harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 10 | 47 |
-| marketing-core | harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 1 |
+| marketing-research | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 19 |
+| marketing-web | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 10 | 47 |
+| marketing-core | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 1 |
 | marketing-research | anthropics/knowledge-work-plugins | Apache-2.0 | Anthropic, PBC (según el repositorio de origen) | `93a4bd1e3f6d` | 5 | 5 |
 
 Notas:
-- «harness-saas-propio» es el harness del propio autor (Apache-2.0). Dentro de sus plugins hay material de terceros que conserva su LICENSE y su SOURCE.md en el árbol (por ejemplo skills de Anthropic bajo Apache-2.0 y skills MIT de otros autores). La copia es de la carpeta de trabajo sobre el commit indicado, que tenía cambios sin confirmar; por eso el hash por archivo es la referencia exacta.
+- «harness-propio-del-autor» es el harness del propio autor (Apache-2.0). Dentro de sus plugins hay material de terceros que conserva su LICENSE y su SOURCE.md en el árbol (por ejemplo skills de Anthropic bajo Apache-2.0 y skills MIT de otros autores). La copia es de la carpeta de trabajo sobre el commit indicado, que tenía cambios sin confirmar; por eso el hash por archivo es la referencia exacta.
 - No se incorporaron los archivos `.mcp.json` de terceros (instalarían conectores) ni skills fuera del alcance de redes sociales (CRM, reuniones, pronóstico, SEO web general, desarrollo de software).
 
 ## Cambios locales

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// marketing-core · continuidad (adaptado del harness de SaaS, código propio) de sesión (SessionStart / UserPromptSubmit / Stop / SessionEnd).
+// marketing-core · continuidad (código propio) de sesión (SessionStart / UserPromptSubmit / Stop / SessionEnd).
 // Guarda un estado mínimo FUERA del repo (~/.claude/harness/sessions/<hash-del-proyecto>/<sesión>.json)
 // y, al iniciar, avisa si la sesión previa quedó "working" (interrumpida) o, tras compactar, la tarea en curso.
 // No lee transcripciones (formato interno). No ejecuta nada del proyecto. Nunca falla ni bloquea.

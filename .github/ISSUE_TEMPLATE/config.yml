@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar una vulnerabilidad
+    url: https://github.com/MarBlanco/HarnessMarketing/security/advisories/new
+    about: Aviso privado. No abras un issue público con detalles de la falla.

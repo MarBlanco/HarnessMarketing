@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Incorpora material de terceros SIN modificarlo: copia byte a byte desde un clon fijado en su
 // commit y escribe third-party.manifest.json (origen, commit, licencia y sha256 por archivo).
-// Uso: node scripts/vendor.mjs <carpeta-de-clones> <repo-propio>   (clones: kwp/ y sms/ en su commit fijado; repo-propio: harness de SaaS)
+// Uso: node scripts/vendor.mjs <carpeta-de-clones> <repo-propio>   (clones: kwp/ y sms/ en su commit fijado; repo-propio: otro harness del autor, Apache-2.0)
 // Solo lectura sobre los clones; escribe en plugins/ y en third-party.manifest.json.
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ if (!process.argv[2] || !process.argv[3] || !existsSync(clones) || !existsSync(o
 
 const KWP = { name: 'anthropics/knowledge-work-plugins', url: 'https://github.com/anthropics/knowledge-work-plugins', commit: '93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6', dir: 'kwp' };
 const MSK = { name: 'grayskripko/marketing-skills (plugins/marketing-psychology)', url: 'https://github.com/grayskripko/marketing-skills', commit: '887b162a57562ea72969e17d53a287af17960725', dir: 'ms' };
-const OWN = { name: 'harness-saas-propio (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)', url: 'https://github.com/MarBlanco/ClaudeCode-agentes-skills', commit: '4165563e574e16ad800b2c830f7b9c92f70b106c', dir: '' };
+const OWN = { name: 'harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)', url: 'https://github.com/MarBlanco/ClaudeCode-agentes-skills', commit: '4165563e574e16ad800b2c830f7b9c92f70b106c', dir: '' };
 const SMS = { name: 'social-media-skills/skills', url: 'https://github.com/social-media-skills/skills', commit: '6e30eeb2f6736bda8683b6bbaa674af3641d7945', dir: 'sms' };
 
 const list = (d) => readdirSync(d).filter((x) => statSync(join(d, x)).isDirectory());
@@ -61,7 +61,7 @@ for (const a of ['marketing', 'sales', 'customer-support']) {
 // --- Marketing Psychology (MIT; licencia del propio plugin, la raíz del repo no tiene LICENSE en ese commit) ---
 for (const n of list(join(clones, MSK.dir, 'plugins/marketing-psychology/skills'))) units.push({ src: MSK, from: `plugins/marketing-psychology/skills/${n}`, to: `plugins/marketing-sales/skills/${n}`, license: 'MIT', licenseFrom: 'plugins/marketing-psychology/LICENSE', licenseTo: 'plugins/marketing-sales/licenses/mit-marketing-psychology.txt', copyright: 'Sergey Skripko' });
 
-// --- Harness de SaaS propio (Apache-2.0, código del usuario; los terceros dentro conservan su LICENSE en el árbol) ---
+// --- Otro harness del autor (Apache-2.0, código del usuario; los terceros dentro conservan su LICENSE en el árbol) ---
 const OWNLIC = { license: 'Apache-2.0 (propio; terceros internos con su licencia en el árbol)', copyright: 'Martin Blanco' };
 const own = (from, to, extra = {}) => units.push({ src: OWN, root: ownRoot, from, to, ...OWNLIC, licenseFrom: 'LICENSE', licenseTo: 'plugins/' + to.split('/')[1] + '/licenses/apache-2.0-harness-propio.txt', ...extra });
 own('plugins/harness-research', 'plugins/marketing-research', { exclude: ['.claude-plugin', 'skills/campaign-plan', 'skills/competitive-brief'] });

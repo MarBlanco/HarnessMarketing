@@ -29,6 +29,7 @@ function step(name, cmd, args, { optional = false, tool } = {}) {
 
 step('check-skills', 'node', ['scripts/check-skills.mjs']);
 step('check-consistency', 'node', ['scripts/check-consistency.mjs']);
+step('check-public', 'node', ['scripts/check-public.mjs']);
 step('pruebas', 'node', ['--test', 'plugins/*/tests/*.test.mjs', 'scripts/tests/*.test.mjs']);
 step('validate marketplace', 'claude', ['plugin', 'validate', '--strict', '.'], { optional: true, tool: 'claude' });
 for (const p of readdirSync(join(repo, 'plugins')).filter((d) => existsSync(join(repo, 'plugins', d, '.claude-plugin', 'plugin.json')))) step(`validate ${p}`, 'claude', ['plugin', 'validate', '--strict', `plugins/${p}`], { optional: true, tool: 'claude' });

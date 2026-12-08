@@ -1,0 +1,19 @@
+name: Error
+description: Algo no funciona como dice la documentación
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "No pegues credenciales, tokens ni datos de clientes. Para una vulnerabilidad usá el aviso privado de seguridad (ver SECURITY.md), no este formulario."
+  - type: textarea
+    id: que-paso
+    attributes: { label: Qué pasó, description: Qué esperabas y qué ocurrió en cambio }
+    validations: { required: true }
+  - type: textarea
+    id: pasos
+    attributes: { label: Cómo reproducirlo, description: Comandos o pasos exactos }
+    validations: { required: true }
+  - type: input
+    id: entorno
+    attributes: { label: Entorno, description: "Sistema operativo, versión de Node y de Claude Code" }
+    validations: { required: true }

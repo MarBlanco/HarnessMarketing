@@ -1,4 +1,4 @@
-// marketing-core · utilidades compartidas por los hooks (código propio, derivado del harness de SaaS).
+// marketing-core · utilidades compartidas por los hooks (código propio).
 export async function readStdinJson() {
   let raw = '';
   for await (const chunk of process.stdin) raw += chunk;

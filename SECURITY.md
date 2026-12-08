@@ -21,7 +21,7 @@ Respuesta esperada: acuse en pocos días y plan de corrección según gravedad. 
 - El filtro de secretos en Bash busca nombres en todo el texto del comando y pide confirmación en lecturas recursivas, pero un shell se puede armar de formas que ningún filtro de texto cubre (por ejemplo, un nombre construido con variables). Para eso usá reglas `deny` de Claude Code para `Read(.env*)` y un sandbox. `tenant-isolation` resuelve `..`, `//`, mayúsculas y enlaces simbólicos antes de comparar.
 - `marketing-intel` solo consulta fuentes oficiales o datos que una persona carga. La clave de YouTube la pone el operador en una variable de entorno y el adaptador no la imprime ni la guarda. Los datos de plataformas caducan según la fuente (30 días para YouTube, según el resumen leído de su política, a confirmar) y se borran con `purge`. Los datos recolectados y los de cada cliente no se versionan.
 - El gate M4 (cumplimiento) es una lista de revisión, **no asesoramiento legal** y no se auto-certifica.
-- No se verificó el comportamiento de las skills contra un modelo (los evals están definidos, no ejecutados).
+- Los evals contra un modelo están definidos y el ejecutor existe (`scripts/run-evals.mjs`), pero su corrida real requiere sesión de Claude Code y no se ejecutó en CI: el comportamiento de las skills con un modelo no está certificado.
 
 ## Revisión del material incorporado
 
@@ -40,7 +40,5 @@ Repetir esta revisión al actualizar cualquier fuente con `scripts/vendor.mjs`.
 ## Verificación recomendada antes de usar
 
 ```powershell
-node scripts/check-skills.mjs
-node scripts/check-consistency.mjs
-node --test "plugins/*/tests/*.test.mjs"
+node scripts/verify-all.mjs
 ```
