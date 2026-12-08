@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "marketing-intel/av-breakdown",
+  "title": "Análisis audiovisual de una pieza propia",
+  "type": "object",
+  "required": ["id", "platform", "postId", "analyzedAt", "durationSec", "source", "hook", "cuts", "speech", "cta", "limits"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^(instagram|tiktok):[A-Za-z0-9._-]{2,80}$" },
+    "platform": { "enum": ["instagram", "tiktok"] },
+    "postId": { "type": "string" },
+    "analyzedAt": { "type": "string", "format": "date-time" },
+    "durationSec": { "type": ["number", "null"], "minimum": 0 },
+    "source": {
+      "type": "object",
+      "required": ["captions", "scenes"],
+      "additionalProperties": false,
+      "properties": { "captions": { "type": "boolean" }, "scenes": { "enum": ["ffmpeg", "manual", null] } }
+    },
+    "hook": {
+      "type": "object",
+      "required": ["seconds", "text", "type", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "seconds": { "type": "number", "minimum": 1 },
+        "text": { "type": ["string", "null"] },
+        "type": { "enum": ["pregunta", "numero", "negacion", "promesa", "historia", "afirmacion", null] },
+        "basis": { "enum": ["heuristica", null] }
+      }
+    },
+    "cuts": {
+      "type": ["object", "null"],
+      "required": ["count", "perMinute", "avgShotSec", "medianShotSec", "firstCutSec", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "perMinute": { "type": "number", "minimum": 0 },
+        "avgShotSec": { "type": ["number", "null"] },
+        "medianShotSec": { "type": ["number", "null"] },
+        "firstCutSec": { "type": ["number", "null"] },
+        "basis": { "enum": ["ffmpeg", "manual"] }
+      }
+    },
+    "speech": {
+      "type": ["object", "null"],
+      "required": ["words", "wordsPerSec", "coveragePct"],
+      "additionalProperties": false,
+      "properties": { "words": { "type": "integer", "minimum": 0 }, "wordsPerSec": { "type": "number", "minimum": 0 }, "coveragePct": { "type": "number", "minimum": 0, "maximum": 100 } }
+    },
+    "cta": {
+      "type": "object",
+      "required": ["found", "type", "atSec", "position", "text", "basis"],
+      "additionalProperties": false,
+      "properties": {
+        "found": { "type": "boolean" },
+        "type": { "enum": ["enlace", "comprar", "escribir", "comentar", "seguir", "guardar", "compartir", null] },
+        "atSec": { "type": ["number", "null"] },
+        "position": { "enum": ["inicio", "medio", "cierre", null] },
+        "text": { "type": ["string", "null"] },
+        "basis": { "enum": ["heuristica", null] }
+      }
+    },
+    "limits": { "type": "array", "items": { "type": "string" } }
+  }
+}
