@@ -17,7 +17,7 @@ export const register: Register = (on) => {
     return (
       <Box>
         {others}
-        <Box gap={2} alignSelf="flex-start" borderStyle="round" borderColor="#555555" paddingX={1}>
+        <Box gap={2} alignSelf="flex-start">
           <Box>
             <Button
               key="hablar"
