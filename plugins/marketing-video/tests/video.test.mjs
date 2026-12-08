@@ -350,3 +350,43 @@ test('estudio: grade studio, claridad, parpadeo de luz y balance de blancos entr
   assert.equal(plan[1].r, 0);
   assert.ok(plan[0].bl > 0 && plan[2].bl < 0 && Math.abs(plan[0].r) <= 0.06);
 });
+
+test('mejor tramo: lectura de cuadros, puntaje y selección sin solapar', async () => {
+  const { parseFrames, scoreWindows, pickTop, SAMPLE_FPS } = await import('../lib/best.mjs');
+  const txt = 'frame:0    pts:0       pts_time:0\nlavfi.signalstats.YAVG=100\nlavfi.signalstats.YDIF=2\nframe:1    pts:1       pts_time:0.25\nlavfi.signalstats.YAVG=110\n';
+  const p = parseFrames(txt, ['YAVG', 'YDIF']);
+  assert.equal(p.length, 2);
+  assert.equal(p[0].YAVG, 100);
+  assert.equal(p[0].YDIF, 2);
+  assert.equal(p[1].t, 0.25);
+  // 10 s: los segundos 4 a 7 son nítidos y bien expuestos; el resto, borroso y oscuro
+  const frames = [];
+  for (let i = 0; i < 10 * SAMPLE_FPS; i++) {
+    const t = i / SAMPLE_FPS, good = t >= 4 && t < 7;
+    frames.push({ t, YAVG: good ? 120 : 20, YDIF: 3, edge: good ? 40 : 5 });
+  }
+  const w = scoreWindows(frames, 3);
+  const top = pickTop(w, 2);
+  assert.equal([...top].sort((a, b) => b.score - a.score)[0].start, 4);
+  assert.ok(top.length === 2 && top[0].end <= top[1].start + 1e-9);
+  assert.deepEqual(scoreWindows(frames, 30), []);
+  frames[20].YDIF = 90; // corte brusco dentro de la ventana buena
+  assert.ok(scoreWindows(frames, 3).find((x) => x.start === 4).cut);
+});
+
+test('variante de gancho: cambia el texto y el tramo sin mover la duración ni los subtítulos', async () => {
+  const { hookVariant } = await import('../lib/variants.mjs');
+  const { clipDuration } = await import('../lib/timeline.mjs');
+  const t = sample();
+  t.clips[0].type = 'video'; t.clips[0].in = 0; t.clips[0].out = 3; delete t.clips[0].duration;
+  t.captions = [{ start: 0.2, end: 2, text: 'Original', words: [{ t: 'Original', start: 0.2, end: 2 }] }];
+  const before = clipDuration(t.clips[0]);
+  const v = hookVariant(t, { text: 'Otro gancho', src: 'otro.mp4', in: 5 });
+  assert.equal(v.captions[0].text, 'Otro gancho');
+  assert.equal(v.captions[0].words, undefined);
+  assert.equal(v.clips[0].src, 'otro.mp4');
+  assert.equal(v.clips[0].in, 5);
+  assert.equal(clipDuration(v.clips[0]), before);
+  assert.equal(t.captions[0].text, 'Original');
+  assert.throws(() => hookVariant(t, {}), /texto nuevo/);
+});
