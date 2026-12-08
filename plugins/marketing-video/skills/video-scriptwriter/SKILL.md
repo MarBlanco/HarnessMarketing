@@ -14,7 +14,7 @@ Convierte material y objetivo en una estructura que se pueda editar. Se apoya en
 | Gancho (0–3 s) | una promesa o pregunta concreta, ya con imagen y texto; nunca empezar con logo ni presentación |
 | Desarrollo | una idea por escena; cada escena dice qué se ve, qué se escucha y qué texto aparece |
 | Giro o prueba | dato, demostración o antes/después **con fuente** o del cliente |
-| Cierre | un solo llamado a la acción, coherente con el objetivo |
+| Cierre | un solo llamado a la acción, coherente con el objetivo; con los datos de contacto reales (dirección, WhatsApp, usuario) que dé el cliente, o marcados como pendientes |
 
 Tabla de escenas: N.º · Se ve (archivo, `in`–`out`) · Se dice / texto en pantalla · Duración · Sonido (efecto o música).
 
@@ -24,4 +24,5 @@ Tabla de escenas: N.º · Se ve (archivo, `in`–`out`) · Se dice / texto en pa
 - Texto en pantalla: máx. 2 líneas, legible en 1–2 s; cada afirmación numérica lleva `[fuente: ...]`, `[dato del cliente]` o `[hipótesis]`.
 - Urgencia o escasez solo si son reales y confirmadas por el cliente. Sin testimonios inventados.
 - Duración: la del brief; no superar el máximo verificado de la plataforma (`profiles.mjs`).
+- Ritmo: en tomas de producto, planos de 1.5–3 s y un golpe (corte con destello o punch-in) cada 3–4 planos; el texto en pantalla cabe en 3 palabras o en una frase corta.
 - Entregar guion + 2 variantes de gancho para elegir. Marcar lo que requiere revisión humana (precios, salud, personas, menores).

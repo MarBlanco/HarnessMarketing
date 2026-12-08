@@ -173,3 +173,41 @@ test('modo liviano: baja resolución, pocos hilos, preset rápido, búsqueda en 
   const full = buildRender(t, { baseDir: '.', out: 'o.mp4', verifyFiles: false });
   assert.ok(!full.args.includes('-threads') && full.args.includes('medium'));
 });
+
+test('audio: limitador de pico y fondo de ambiente solo sin música', () => {
+  const t = sample();
+  const con = buildRender(t, { verifyFiles: false });
+  assert.match(con.filter, /alimiter=limit=0.66/);
+  assert.match(con.filter, /TP=-2/);
+  assert.doesNotMatch(con.filter, /\[amb\]/);
+  t.audio.music = null;
+  assert.match(buildRender(t, { verifyFiles: false }).filter, /\[amb\]/);
+  t.audio.ambience = false;
+  assert.doesNotMatch(buildRender(t, { verifyFiles: false }).filter, /\[amb\]/);
+});
+
+test('efectos de clip: color cine, viñeta, grano y destello entran en la cadena', () => {
+  const t = sample();
+  t.clips[0].fx = { grade: 'cine', vignette: true, grain: true, flash: true };
+  const { filter } = buildRender(t, { verifyFiles: false });
+  assert.match(filter, /curves=all=/);
+  assert.match(filter, /vignette=/);
+  assert.match(filter, /noise=alls=7/);
+  assert.match(filter, /fade=t=in:st=0:d=0\.14:color=white/);
+});
+
+test('modo segmento: solo video del primer clip, sin audio', () => {
+  const { args } = buildRender(sample(), { verifyFiles: false, segment: true, out: 'seg.mp4' });
+  assert.ok(args.includes('-an'));
+  assert.equal(args.at(-1), 'seg.mp4');
+  assert.ok(!args.join(' ').includes('loudnorm'));
+});
+
+test('zona segura de subtítulos por plataforma: TikTok más alta que la base', async () => {
+  const { safeBottom } = await import('../lib/profiles.mjs');
+  assert.ok(safeBottom('tiktok') > safeBottom('feed'));
+  assert.equal(safeBottom('desconocida'), 0.2);
+  const cap = fromScript('hola mundo', { start: 0, end: 2 });
+  const marginOf = (sb) => Number(toAss(cap, { safeBottom: sb }).match(/Default,[^\n]*?,2,\d+,\d+,(\d+),1/)[1]);
+  assert.ok(marginOf(0.26) > marginOf(0.1));
+});

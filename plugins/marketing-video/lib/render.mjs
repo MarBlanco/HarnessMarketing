@@ -136,12 +136,19 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     f.push(`[${si}:a]${sfxFilter(s.kind)},adelay=${ms}|${ms}[s${k}]`);
     mix.push(`s${k}`);
   });
+  // fondo de ambiente muy bajo cuando no hay música: tapa los silencios totales entre efectos (suena a sala, no a corte)
+  if (!music && t.audio?.ambience !== false) {
+    args.push('-f', 'lavfi', '-i', `anoisesrc=d=${round(total + 1)}:c=brown:a=0.5`);
+    const ai = idx++;
+    f.push(`[${ai}:a]lowpass=f=900,highpass=f=80,volume=0.035,afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1))}:d=1[amb]`);
+    mix.push('amb');
+  }
   let alabel = voice;
   if (mix.length) {
     f.push(`[${voice}]${mix.map((m) => `[${m}]`).join('')}amix=inputs=${mix.length + 1}:duration=first:dropout_transition=0:weights='${['1', ...mix.map((m) => (m.startsWith('s') ? '0.7' : '1'))].join(' ')}'[mix]`);
     alabel = 'mix';
   }
-  f.push(`[${alabel}]loudnorm=I=${t.audio?.loudness ?? -14}:TP=-1.5:LRA=11[aout]`);
+  f.push(`[${alabel}]loudnorm=I=${t.audio?.loudness ?? -14}:TP=-2:LRA=11,alimiter=limit=0.66:level=disabled[aout]`);
 
   const filter = f.join(';\n');
   args.push('-filter_complex', filter, '-map', `[${vlabel}]`, '-map', '[aout]',
