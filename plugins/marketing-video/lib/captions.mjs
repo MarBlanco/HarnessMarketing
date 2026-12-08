@@ -56,7 +56,7 @@ export function toVtt(captions) {
 }
 
 // Estilo ASS: letra grande y gruesa con contorno, abajo pero sobre la zona segura. Con words, cada palabra se rellena de color al decirse (\k).
-export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', size, highlight = true, primary = '&H0000E6FF', secondary = '&H00FFFFFF' } = {}) {
+export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', size, highlight = true, animate = true, primary = '&H0000E6FF', secondary = '&H00FFFFFF' } = {}) {
   const fs = size ?? Math.round(height * 0.032);
   const marginV = Math.round(height * SAFE_BOTTOM_RATIO);
   const head = [
@@ -79,7 +79,9 @@ export function toAss(captions, { width = 1080, height = 1920, font = 'Arial', s
       });
       text = out.join('').replace(/ \\N/g, '\\N').trim();
     } else text = wrapText(esc(c.text)).join('\\N');
-    return `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},Default,,0,0,0,,${text}`;
+    // entrada con fundido y «pop» de escala; salida con fundido (evita que el texto aparezca de golpe)
+    const anim = animate ? `{\\fad(150,130)\\fscx82\\fscy82\\t(0,220,\\fscx100\\fscy100)}` : '';
+    return `Dialogue: 0,${assTime(c.start)},${assTime(c.end)},Default,,0,0,0,,${anim}${text}`;
   });
   return `${[...head, ...lines].join('\n')}\n`;
 }

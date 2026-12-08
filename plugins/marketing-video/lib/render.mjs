@@ -13,6 +13,8 @@ const GRADE = {
   cool: 'eq=contrast=1.06:saturation=1.05,colorbalance=rs=-0.04:bs=0.05',
   contrast: 'eq=contrast=1.15:saturation=1.1',
   mono: 'hue=s=0,eq=contrast=1.1',
+  // curva en S suave + saturación y tinte cálido en luces: aspecto «de cine» parejo entre tomas distintas
+  cine: "curves=all='0/0 0.25/0.21 0.5/0.5 0.75/0.8 1/1',eq=saturation=1.12,colorbalance=rs=0.03:bs=-0.03",
 };
 
 function videoFit(W, H, fit) {
@@ -25,12 +27,13 @@ function videoFit(W, H, fit) {
 // `lite: { width: 720 }` recalcula el alto con la proporción del timeline; `lite: null` renderiza a la resolución completa.
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
-export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, lite = null, preset, crf } = {}) {
+// segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
+export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, verifyFiles = true, lite = null, preset, crf, segment = false } = {}) {
   const fps = lite?.fps ?? t.fps;
   const W = lite ? even(lite.width) : t.width;
   const H = lite ? even((lite.width * t.height) / t.width) : t.height;
   const pr = preset ?? (lite ? 'veryfast' : 'medium');
-  const q = crf ?? (lite ? 28 : 18);
+  const q = crf ?? (lite ? (lite.crf ?? 28) : 18);
   const abs = (p) => (verifyFiles ? probe(resolve(baseDir, p)).path : resolve(baseDir, p));
   const args = ['-hide_banner', '-y', ...(lite ? ['-threads', String(lite.threads ?? 2), '-filter_threads', '1', '-filter_complex_threads', '1'] : [])];
   const inputs = [];
@@ -65,7 +68,12 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
     if (fx.grade && GRADE[fx.grade]) chain.push(GRADE[fx.grade]);
-    chain.push('setsar=1', `fps=${fps}`, 'format=yuv420p');
+    if (fx.vignette) chain.push('vignette=angle=PI/5');
+    if (fx.grain) chain.push('noise=alls=7:allf=t');
+    chain.push('setsar=1', `fps=${fps}`);
+    // destello blanco corto al entrar (golpe de ritmo en un corte), típico de edición de redes
+    if (fx.flash) chain.push('fade=t=in:st=0:d=0.14:color=white');
+    chain.push('format=yuv420p');
     // los filtros con split necesitan etiquetas: si el primer elemento ya las trae, se une con comas igual (ffmpeg lo admite en una cadena)
     f.push(`[${i}:v]${chain.join(',')}[v${i}]`);
     const hasAudio = c.type === 'video' && c.hasAudio !== false && !c.mute;
@@ -76,6 +84,13 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
       f.push(`[${i}:a]${a.join(',')}[a${i}]`);
     } else f.push(`anullsrc=r=48000:cl=stereo,atrim=0:${round(d)}[a${i}]`);
   });
+
+  if (segment) {
+    const d0 = clipDuration(t.clips[0]);
+    const filter = f.filter((x) => x.startsWith('[0:v]')).join(';\n');
+    args.push('-filter_complex', filter, '-map', '[v0]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps), '-t', String(round(d0)), out);
+    return { args, filter, duration: d0, inputs };
+  }
 
   // Encadenado: concat para cortes, xfade/acrossfade para transiciones.
   let cv = 'v0', ca = 'a0', curDur = clipDuration(t.clips[0]);
@@ -89,7 +104,9 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
       f.push(`[${ca}][a${i}]acrossfade=d=${dur}[ax${i}]`);
       curDur += d - dur;
     } else {
-      f.push(`[${cv}][${ca}][v${i}][a${i}]concat=n=2:v=1:a=1[vx${i}][ax${i}]`);
+      f.push(`[${cv}][${ca}][v${i}][a${i}]concat=n=2:v=1:a=1[vc${i}][ax${i}]`);
+      // concat devuelve base de tiempo 1/1000000; xfade exige la misma en ambas entradas, así que se normaliza a 1/fps
+      f.push(`[vc${i}]fps=${fps},settb=1/${fps}[vx${i}]`);
       curDur += d;
     }
     cv = `vx${i}`; ca = `ax${i}`;

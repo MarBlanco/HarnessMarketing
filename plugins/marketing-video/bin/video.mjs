@@ -16,8 +16,9 @@
 //   node bin/video.mjs qc <video> [--platform reels]
 //   node bin/video.mjs sounds                                          efectos disponibles y dónde buscar música con licencia
 //   node bin/video.mjs sfx <whoosh|pop|click|hit|riser> --out <archivo.wav>
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { basename, dirname, resolve } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { basename, dirname, join, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { constants, setPriority } from 'node:os';
 import { catalog, extractFrames } from '../lib/catalog.mjs';
@@ -25,9 +26,9 @@ import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib
 import { qcVideo } from '../lib/qc.mjs';
 import { buildRender, quoteForShell } from '../lib/render.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
-import { newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
+import { clipDuration, newTimeline, timelineStats, validateTimeline } from '../lib/timeline.mjs';
 import { transcribe } from '../lib/transcribe.mjs';
-import { hasBinary, safeLocalFile } from '../lib/util.mjs';
+import { hasBinary, round, safeLocalFile } from '../lib/util.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (n, d) => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : d);
@@ -35,7 +36,7 @@ const flag = (n) => argv.includes(n);
 const positional = (skip = 0) => {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final'].includes(argv[i])) i++; continue; }
+    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final', '--single'].includes(argv[i])) i++; continue; }
     out.push(argv[i]);
   }
   return out.slice(skip);
@@ -127,26 +128,58 @@ async function main() {
     const baseDir = dirname(resolve(file));
     const out = opt('--out', `${basename(file).replace(/\.json$/i, '')}.mp4`);
     // Por defecto render liviano (720 px, 24 fps, 2 hilos, prioridad baja) para no saturar la PC; --final = resolución completa.
-    const lite = flag('--final') ? null : { width: Number(opt('--width', 720)), fps: 24, threads: Number(opt('--threads', 2)) };
+    const lite = flag('--final') ? null : { width: Number(opt('--width', 720)), fps: Number(opt('--fps', 24)), threads: Number(opt('--threads', 2)), crf: Number(opt('--crf', 28)) };
     const dims = lite ? { width: lite.width, height: Math.round((lite.width * t.height) / t.width / 2) * 2 } : { width: t.width, height: t.height };
     let ass = null;
     if (t.captions?.length) {
       ass = 'captions.ass';
       writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: opt('--font', 'Arial') }));
     }
-    const r = buildRender(t, { baseDir, out, ass, lite });
-    const line = `ffmpeg ${quoteForShell(r.args)}`;
-    console.log(`Carpeta de trabajo: ${baseDir}\nDuración prevista: ${r.duration} s\n\n${line}\n`);
-    if (flag('--run')) {
-      const code = await new Promise((res) => {
-        const c = spawn('ffmpeg', r.args, { cwd: baseDir, stdio: 'inherit' });
-        try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso: sigue con prioridad normal */ }
-        c.on('close', (k) => res(k ?? 1));
-        c.on('error', () => res(1));
-      });
+    // Render por etapas (por defecto): cada clip se procesa solo, en su propio ffmpeg, a un archivo intermedio; luego se unen con
+    // las transiciones. Así nunca hay 14 tomas HEVC abiertas a la vez (se agotaba la memoria). --single = un solo ffmpeg.
+    const runFfmpeg = (args) => new Promise((res) => {
+      const c = spawn('ffmpeg', args, { cwd: baseDir, stdio: 'inherit' });
+      try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso: sigue con prioridad normal */ }
+      c.on('close', (k) => res(k ?? 1));
+      c.on('error', () => res(1));
+    });
+    if (flag('--single')) {
+      const r = buildRender(t, { baseDir, out, ass, lite });
+      console.log(`Carpeta de trabajo: ${baseDir}\nDuración prevista: ${r.duration} s\n\nffmpeg ${quoteForShell(r.args)}\n`);
+      if (!flag('--run')) return console.log('No se ejecutó nada: corré el comando desde esa carpeta, o repetí con --run.');
+      const code = await runFfmpeg(r.args);
       if (code !== 0) die(`ffmpeg terminó con código ${code}`, code);
-      console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
-    } else console.log('No se ejecutó nada: corré el comando desde esa carpeta, o repetí con --run.');
+      return console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
+    }
+    const segDir = resolve(baseDir, '.seg');
+    const fpsV = lite?.fps ?? t.fps;
+    const segs = t.clips.map((c, k) => {
+      const one = { ...t, clips: [{ ...c, transition: undefined }], captions: [], audio: { music: null, sfx: [] } };
+      const key = createHash('sha1').update(JSON.stringify([c, dims, fpsV])).digest('hex').slice(0, 10);
+      const final = join(segDir, `${String(k + 1).padStart(2, '0')}-${key}.mp4`);
+      const tmp = `${final}.tmp.mp4`;
+      return { final, tmp, r: buildRender(one, { baseDir, out: tmp, lite, segment: true }) };
+    });
+    const t2 = { ...t, clips: t.clips.map((c, k) => ({ id: c.id, type: 'video', src: segs[k].final, in: 0, out: round(clipDuration(c)), mute: true, fx: {}, ...(c.transition ? { transition: c.transition } : {}) })) };
+    console.log(`Carpeta de trabajo: ${baseDir}\nEtapa 1: ${segs.length} clips, uno por vez. Etapa 2: unión, subtítulos y sonido. Duración prevista: ${round(t2.clips.reduce((a, c) => a + c.out, 0))} s (sin solapes).`);
+    if (!flag('--run')) {
+      segs.forEach((g, k) => console.log(`\n# clip ${k + 1}\nffmpeg ${quoteForShell(g.r.args)}`));
+      return console.log('\nNo se ejecutó nada. La etapa 2 se arma al correr con --run (necesita los intermedios).');
+    }
+    mkdirSync(segDir, { recursive: true });
+    for (const [k, g] of segs.entries()) {
+      if (existsSync(g.final) && statSync(g.final).size > 0) { console.log(`clip ${k + 1}/${segs.length}: ya estaba hecho`); continue; }
+      console.log(`clip ${k + 1}/${segs.length}...`);
+      const code = await runFfmpeg(g.r.args);
+      if (code !== 0) die(`ffmpeg falló en el clip ${k + 1} (código ${code})`, code);
+      renameSync(g.tmp, g.final);
+    }
+    // etapa 2: los intermedios ya tienen el tamaño final, así que no se vuelve a escalar ni a aplicar efectos
+    const r2 = buildRender(t2, { baseDir, out, ass, lite: lite ? { ...lite } : { width: t.width, fps: t.fps, threads: 2, crf: 20 } });
+    console.log('uniendo...');
+    const code2 = await runFfmpeg(r2.args);
+    if (code2 !== 0) die(`ffmpeg falló al unir (código ${code2})`, code2);
+    console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
     return;
   }
   if (cmd === 'qc') {
