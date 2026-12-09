@@ -136,3 +136,18 @@ export function makeCover(videoPath, outPng, { text, at, width, height, font = '
     return { portadas: outs, avisos: text ? coverWarnings(text, W, H) : [] };
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
+
+// Prueba A/B de portada: dos portadas del mismo video que difieren en fotograma y en título.
+// A usa el mejor fotograma con el título A; B usa otro fotograma (el siguiente mejor, separado en el tiempo) con el título B.
+export function makeCoverAB(videoPath, outPng, { textA, textB, ...rest } = {}) {
+  if (!textA || !textB) throw new Error('la prueba A/B necesita dos títulos (--text y --text-b)');
+  if (textA.trim() === textB.trim()) throw new Error('los dos títulos son iguales: la prueba no compara nada');
+  const path = probe(videoPath).path;
+  const c = coverCandidates(path, { n: 2 });
+  if (c.length < 2) throw new Error('el video no tiene dos fotogramas distintos suficientes para comparar');
+  const ext = extname(outPng) || '.png';
+  const base = outPng.slice(0, outPng.length - ext.length);
+  const a = makeCover(path, `${base}-A${ext}`, { ...rest, text: textA, at: c[0].at });
+  const b = makeCover(path, `${base}-B${ext}`, { ...rest, text: textB, at: c[1].at });
+  return { A: { ...a.portadas[0], texto: textA }, B: { ...b.portadas[0], texto: textB }, avisos: [...a.avisos, ...b.avisos] };
+}

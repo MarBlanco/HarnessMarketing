@@ -13,5 +13,6 @@ description: Controlar la calidad del video terminado antes de la aprobación - 
    - Personas identificables, menores o terceros: consentimiento confirmado por el cliente.
    - Divulgación comercial y contenido generado o alterado: marcar cuando corresponda (TikTok pide etiquetar IA; ver `short-video-script`).
 4. Informe: lo medido, lo visto, lo no comprobado (por ejemplo, el audio no se «escuchó»: se midió) y la lista de cambios. Máximo 3 rondas; si siguen los problemas, detenerse e informar.
+4a. Antes del render: `material-check <timeline.json>` (los clips existen y sus tramos caben). Después: `legibility <video.mp4> --timeline <timeline.json>` para ver qué subtítulos quedan sobre fondo claro o cargado.
 4b. Checklist final: `publish-check <video> --platform reels --timeline <timeline.json> --cover <portada.png> --out checklist.md` junta lo medido y deja explícito lo que confirma una persona; entregarlo a la persona con el informe. Si marca una falla, corregir antes de pedir aprobación.
 5. La publicación la decide una persona: este harness no publica ni envía (hook `guard-publish`).
