@@ -19,6 +19,7 @@
 //   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
 //   node bin/video.mjs cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at s] [--size 1080x1920]   portadas candidatas con título grande, palabra clave resaltada y zona del feed
 //   node bin/video.mjs timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>   variante A/B del arranque
+//   node bin/video.mjs publish-check <video> [--platform reels] [--timeline <tl.json>] [--cover <portada.png>] [--out checklist.md]   checklist de publicación: lo medido y lo que confirma una persona
 //   node bin/video.mjs best <video> [--len 3] [--n 3] [--json]   mejores tramos de un crudo por nitidez, movimiento y exposición
 //   node bin/video.mjs sheet <video> --timeline <timeline.json> --out <hoja.png>   un fotograma por corte para revisar de una mirada
 //   node bin/video.mjs qc <video> [--platform reels]
@@ -37,6 +38,7 @@ import { safeBottom } from '../lib/profiles.mjs';
 import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib/captions.mjs';
 import { qcVideo } from '../lib/qc.mjs';
 import { fixLoudness } from '../lib/loudfix.mjs';
+import { buildChecklist, checklistStatus, renderChecklist } from '../lib/publish.mjs';
 import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
 import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
 import { colorMatch } from '../lib/color.mjs';
@@ -291,6 +293,26 @@ async function main() {
     const r = qcVideo(file, { platform: opt('--platform', 'reels') });
     console.log(JSON.stringify(r, null, 2));
     process.exit(r.ok ? 0 : 1);
+  }
+  if (cmd === 'publish-check') {
+    const [file] = positional(1);
+    if (!file) die('Uso: publish-check <video> [--platform reels] [--timeline <timeline.json>] [--cover <portada.png>] [--out checklist.md] [--json]');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const platform = opt('--platform', 'reels');
+    const qc = qcVideo(file, { platform });
+    let cover = null;
+    if (opt('--cover')) {
+      const cp = resolve(opt('--cover'));
+      if (!existsSync(cp)) cover = { exists: false, path: cp };
+      else { const ci = probe(cp); cover = { exists: true, path: cp, width: ci.width, height: ci.height }; }
+    }
+    const items = buildChecklist({ qc, platform, timeline: opt('--timeline') ? readJson(opt('--timeline')) : null, cover });
+    const st = checklistStatus(items);
+    const text = flag('--json') ? JSON.stringify({ estado: st, items }, null, 2) : renderChecklist(items, { platform, video: basename(file) });
+    if (opt('--out')) writeOut(resolve(opt('--out')), `${text}
+`);
+    console.log(text);
+    process.exit(st.listo ? 0 : 1);
   }
   if (cmd === 'tools') {
     const filters = hasBinary('ffmpeg') ? spawnSync('ffmpeg', ['-hide_banner', '-filters'], { encoding: 'utf8' }).stdout : '';
