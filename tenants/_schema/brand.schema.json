@@ -32,6 +32,19 @@
       }
     },
     "description": { "type": "string" },
+    "visual": {
+      "type": "object",
+      "description": "Identidad visual para portadas y gráficos (opcional). Colores en #RRGGBB.",
+      "additionalProperties": false,
+      "properties": {
+        "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Color de la palabra resaltada" },
+        "textColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "boxColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Caja detrás del título" },
+        "boxOpacity": { "type": "number", "minimum": 0 },
+        "font": { "type": "string", "description": "Tipografía instalada en el equipo que renderiza" },
+        "titlePosition": { "enum": ["arriba", "centro", "abajo"] }
+      }
+    },
     "voice": {
       "type": "object",
       "required": ["tone", "dos", "donts"],

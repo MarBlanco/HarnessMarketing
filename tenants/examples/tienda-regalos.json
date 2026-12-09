@@ -111,5 +111,13 @@
   "approval": {
     "required": true,
     "approvers": []
+  },
+  "visual": {
+    "accentColor": "#E8567A",
+    "textColor": "#FFFFFF",
+    "boxColor": "#2B1B2E",
+    "boxOpacity": 0.82,
+    "font": "Georgia",
+    "titlePosition": "arriba"
   }
 }
