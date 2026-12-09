@@ -390,3 +390,12 @@ test('variante de gancho: cambia el texto y el tramo sin mover la duración ni l
   assert.equal(t.captions[0].text, 'Original');
   assert.throws(() => hookVariant(t, {}), /texto nuevo/);
 });
+
+test('corrección de volumen: ganancia hacia el objetivo, acotada', async () => {
+  const { gainFor } = await import('../lib/loudfix.mjs');
+  assert.equal(gainFor(-18.88, -14), 4.88);
+  assert.equal(gainFor(-40, -14), 9);
+  assert.equal(gainFor(-3, -14), -11);
+  assert.equal(gainFor(0, -14), -12);
+  assert.equal(gainFor(-14, -14), 0);
+});

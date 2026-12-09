@@ -36,6 +36,7 @@ import { catalog, extractFrames, probe } from '../lib/catalog.mjs';
 import { safeBottom } from '../lib/profiles.mjs';
 import { checkCaptions, fromScript, parseSrt, toAss, toSrt, toVtt } from '../lib/captions.mjs';
 import { qcVideo } from '../lib/qc.mjs';
+import { fixLoudness } from '../lib/loudfix.mjs';
 import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
 import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
 import { colorMatch } from '../lib/color.mjs';
@@ -55,7 +56,7 @@ const flag = (n) => argv.includes(n);
 const positional = (skip = 0) => {
   const out = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final', '--single', '--write', '--preview'].includes(argv[i])) i++; continue; }
+    if (argv[i].startsWith('--')) { if (!['--json', '--run', '--final', '--single', '--write', '--preview', '--no-loudfix'].includes(argv[i])) i++; continue; }
     out.push(argv[i]);
   }
   return out.slice(skip);
@@ -228,6 +229,14 @@ async function main() {
     }
     // Render por etapas (por defecto): cada clip se procesa solo, en su propio ffmpeg, a un archivo intermedio; luego se unen con
     // las transiciones. Así nunca hay 14 tomas HEVC abiertas a la vez (se agotaba la memoria). --single = un solo ffmpeg.
+    // si el volumen final queda lejos del objetivo (audio escaso), se corrige regrabando solo el audio
+    const tuneLoudness = async (file, tl) => {
+      if (flag('--no-loudfix')) return;
+      try {
+        const { final, pasos } = fixLoudness(file, { target: tl.audio?.loudness ?? -14 });
+        if (pasos.length) console.log(`volumen corregido: ${pasos.map((p) => `${p.antes} -> ${p.despues} LUFS (${p.ganancia > 0 ? '+' : ''}${p.ganancia} dB)`).join('; ')}; pico real ${final?.truePeak} dBTP`);
+      } catch (e) { console.log(`aviso: no se pudo corregir el volumen (${e.message})`); }
+    };
     const runFfmpeg = (args) => new Promise((res) => {
       const c = spawn('ffmpeg', args, { cwd: baseDir, stdio: 'inherit' });
       try { setPriority(c.pid, constants.priority.PRIORITY_LOW); } catch { /* sin permiso: sigue con prioridad normal */ }
@@ -240,6 +249,7 @@ async function main() {
       if (!flag('--run')) return console.log('No se ejecutó nada: corré el comando desde esa carpeta, o repetí con --run.');
       const code = await runFfmpeg(r.args);
       if (code !== 0) die(`ffmpeg terminó con código ${code}`, code);
+      await tuneLoudness(resolve(baseDir, out), t);
       return console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
     }
     const segDir = resolve(baseDir, '.seg');
@@ -270,6 +280,7 @@ async function main() {
     console.log('uniendo...');
     const code2 = await runFfmpeg(r2.args);
     if (code2 !== 0) die(`ffmpeg falló al unir (código ${code2})`, code2);
+    await tuneLoudness(resolve(baseDir, out), t);
     console.log(`\nListo: ${resolve(baseDir, out)}. Falta: revisar el video completo, correr qc y la aprobación humana antes de publicar.`);
     return;
   }
