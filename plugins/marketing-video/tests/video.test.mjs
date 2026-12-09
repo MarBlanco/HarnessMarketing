@@ -429,3 +429,30 @@ test('portada: título con palabra resaltada, líneas, zona de la grilla y candi
   assert.ok(Math.abs(top[0].at - 5) < 0.3);
   assert.ok(Math.abs(top[0].at - top[1].at) >= 1.5);
 });
+
+test('checklist de publicación: lo medido bloquea o avisa y lo humano queda siempre pendiente', async () => {
+  const { buildChecklist, checklistStatus, renderChecklist, MANUAL } = await import('../lib/publish.mjs');
+  const qc = {
+    info: { kind: 'video', width: 1080, height: 1920, videoCodec: 'h264', duration: 30, hasAudio: true },
+    loudness: { integrated: -14.2, truePeak: -2.5, range: 8 }, black: [], frozen: [],
+  };
+  const t = sample();
+  t.captions = [{ start: 0.3, end: 2.5, text: 'Hola' }];
+  const items = buildChecklist({ qc, platform: 'reels', timeline: t, cover: { exists: true, path: 'p.png', width: 1080, height: 1920 } });
+  const st = checklistStatus(items);
+  assert.equal(st.falla, 0);
+  assert.ok(st.manual >= MANUAL.length);
+  assert.ok(items.some((i) => i.id === 'M4' && i.estado === 'manual'));
+  assert.match(renderChecklist(items, { platform: 'reels', video: 'v.mp4' }), /pendiente de aprobación humana/);
+  // fallas duras: pico alto, portada inexistente y duración sobre el máximo verificado
+  const mal = buildChecklist({ qc: { ...qc, info: { ...qc.info, duration: 400 }, loudness: { integrated: -9, truePeak: -0.2, range: 8 }, black: [{ start: 1, end: 2 }] }, platform: 'tiktok', cover: { exists: false, path: 'x.png' } });
+  const sm = checklistStatus(mal);
+  assert.ok(sm.falla >= 3 && !sm.listo);
+  assert.ok(mal.find((i) => i.id === 'negros').estado === 'revisar');
+  assert.match(renderChecklist(mal), /No está listo/);
+  // música de terceros: licencia a confirmar; sin portada: se avisa
+  t.audio = { ...(t.audio ?? {}), music: { src: 'musica.mp3' } };
+  const conMusica = buildChecklist({ qc, platform: 'reels', timeline: t });
+  assert.equal(conMusica.find((i) => i.id === 'musica').estado, 'manual');
+  assert.equal(conMusica.find((i) => i.id === 'portada').estado, 'revisar');
+});
