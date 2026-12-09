@@ -399,3 +399,33 @@ test('corrección de volumen: ganancia hacia el objetivo, acotada', async () => 
   assert.equal(gainFor(0, -14), -12);
   assert.equal(gainFor(-14, -14), 0);
 });
+
+test('portada: título con palabra resaltada, líneas, zona de la grilla y candidatos por impacto', async () => {
+  const { parseTitle, wrapWords, coverLayout, coverAss, coverWarnings } = await import('../lib/cover.mjs');
+  const { scoreCoverFrames } = await import('../lib/best.mjs');
+  const w = parseTitle('Velas *para regalar* hoy');
+  assert.deepEqual(w.map((x) => x.hi), [false, true, true, false]);
+  assert.deepEqual(w.map((x) => x.w), ['Velas', 'para', 'regalar', 'hoy']);
+  const lay = coverLayout(1080, 1920);
+  assert.equal(lay.gridTop, 240); // 3:4 centrado sobre 9:16: 1440 de alto visibles
+  assert.equal(lay.gridBottom, 1680);
+  const lines = wrapWords(w, lay.maxChars);
+  assert.ok(lines.length >= 2 && lines.every((l) => l.map((x) => x.w).join(' ').length <= lay.maxChars));
+  const ass = coverAss('Velas *para regalar*', { width: 1080, height: 1920 });
+  assert.match(ass, /Style: Cover,.*,3,/); // BorderStyle 3 = caja
+  assert.ok(ass.includes('&H0000E6FF}para'));
+  const y = Number(ass.match(/\pos\(\d+,(\d+)\)/)[1]);
+  assert.ok(y > lay.gridTop && y < lay.gridBottom);
+  assert.deepEqual(coverWarnings('Velas *para regalar*', 1080, 1920), []);
+  assert.ok(coverWarnings('uno dos tres cuatro cinco seis siete ocho', 1080, 1920).length >= 2);
+  assert.ok(coverWarnings('Supercalifragilisticoespialidoso *grande*', 1080, 1920).some((m) => /supera/.test(m)));
+  const frames = [];
+  for (let i = 0; i < 40; i++) {
+    const t = i / 4, good = Math.abs(t - 5) < 0.3;
+    frames.push({ t, YAVG: 120, SATAVG: good ? 60 : 20, YDIF: good ? 1 : 15, edge: good ? 50 : 10 });
+  }
+  const top = scoreCoverFrames(frames, { n: 2, minGap: 1.5 });
+  assert.equal(top.length, 2);
+  assert.ok(Math.abs(top[0].at - 5) < 0.3);
+  assert.ok(Math.abs(top[0].at - top[1].at) >= 1.5);
+});
