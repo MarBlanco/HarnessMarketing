@@ -68,6 +68,34 @@ function sample(path, vf) {
   return r.stdout + r.stderr;
 }
 
+// Candidatos de portada: fotogramas con sujeto grande en el centro (bordes del recorte central), color vivo, buena exposición y sin movimiento brusco.
+// frames: [{ t, YAVG, SATAVG, YDIF, edge }] a SAMPLE_FPS. Devuelve los mejores n separados al menos minGap segundos.
+export function scoreCoverFrames(frames, { n = 3, minGap = 1.5 } = {}) {
+  if (!frames.length) return [];
+  const maxEdge = Math.max(...frames.map((f) => f.edge ?? 0)) || 1;
+  const maxSat = Math.max(...frames.map((f) => f.SATAVG ?? 0)) || 1;
+  const scored = frames.map((f) => {
+    const expo = f.YAVG >= 45 && f.YAVG <= 215 ? 1 : 0;
+    const calm = 1 - Math.min(1, (f.YDIF ?? 0) / 10);
+    const score = 0.4 * ((f.edge ?? 0) / maxEdge) + 0.25 * ((f.SATAVG ?? 0) / maxSat) + 0.2 * expo + 0.15 * calm;
+    return { at: round(f.t, 2), score: round(score, 3), nitidez: round((f.edge ?? 0) / maxEdge, 3), color: round((f.SATAVG ?? 0) / maxSat, 3) };
+  });
+  const out = [];
+  for (const s of scored.sort((a, b) => b.score - a.score)) {
+    if (out.length >= n) break;
+    if (out.every((o) => Math.abs(o.at - s.at) >= minGap)) out.push(s);
+  }
+  return out;
+}
+
+export function coverCandidates(src, { n = 3 } = {}) {
+  const path = probe(src).path;
+  const a = parseFrames(sample(path, 'signalstats'), ['YAVG', 'SATAVG', 'YDIF']);
+  const b = parseFrames(sample(path, 'crop=iw/2:ih/2,edgedetect=low=0.1:high=0.3,signalstats'), ['YAVG']);
+  const frames = a.map((f, i) => ({ ...f, edge: b[i]?.YAVG ?? 0 }));
+  return scoreCoverFrames(frames, { n });
+}
+
 export function bestSegments(src, { len = 3, n = 3 } = {}) {
   const path = probe(src).path;
   const a = parseFrames(sample(path, 'signalstats'), ['YAVG', 'YDIF']);

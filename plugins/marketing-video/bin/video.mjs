@@ -17,7 +17,7 @@
 //   node bin/video.mjs timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]   alinea los cortes al pulso
 //   node bin/video.mjs timeline sfx-auto <timeline.json> [--write]     whoosh en transiciones y click en cortes secos
 //   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
-//   node bin/video.mjs cover <video> --out <portada.png> [--text "Título"] [--at s] [--size 1080x1920]   portada con el mejor fotograma y texto de marca
+//   node bin/video.mjs cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at s] [--size 1080x1920]   portadas candidatas con título grande, palabra clave resaltada y zona del feed
 //   node bin/video.mjs timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>   variante A/B del arranque
 //   node bin/video.mjs best <video> [--len 3] [--n 3] [--json]   mejores tramos de un crudo por nitidez, movimiento y exposición
 //   node bin/video.mjs sheet <video> --timeline <timeline.json> --out <hoja.png>   un fotograma por corte para revisar de una mirada
@@ -194,12 +194,13 @@ async function main() {
   }
   if (cmd === 'cover') {
     const [v] = positional(1);
-    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Título"] [--at <s>] [--font Arial]');
+    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at <s>] [--size 1080x1920] [--font Arial]');
     if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
     const sz = (opt('--size') ?? '').match(/^([0-9]+)x([0-9]+)$/);
     if (opt('--size') && !sz) die('--size es ANCHOxALTO, por ejemplo 1080x1920');
-    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial') });
-    return console.log(`portada: ${r.out} (fotograma a los ${r.at} s)`);
+    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial'), candidates: Number(opt('--candidates', 1)) });
+    r.portadas.forEach((p) => console.log(`portada: ${p.out} (fotograma a los ${p.at} s${p.score !== undefined ? `, puntaje ${p.score}` : ''})`));
+    return r.avisos.forEach((a) => console.log(`aviso: ${a}`));
   }
   if (cmd === 'best') {
     const [v] = positional(1);
