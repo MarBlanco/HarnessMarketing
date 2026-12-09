@@ -20,6 +20,9 @@
 //   node bin/video.mjs cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at s] [--size 1080x1920]   portadas candidatas con título grande, palabra clave resaltada y zona del feed
 //   node bin/video.mjs timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>   variante A/B del arranque
 //   node bin/video.mjs publish-check <video> [--platform reels] [--timeline <tl.json>] [--cover <portada.png>] [--out checklist.md]   checklist de publicación: lo medido y lo que confirma una persona
+//   node bin/video.mjs material-check <timeline.json>   cada clip existe y su tramo cabe en el crudo
+//   node bin/video.mjs legibility <video.mp4> --timeline <timeline.json>   fondo de cada subtítulo: avisa si es muy claro o cargado
+//   node bin/video.mjs registry add|metrics|report   qué gancho y portada llevó cada video publicado y cómo rindió (datos reales cargados a mano)
 //   node bin/video.mjs best <video> [--len 3] [--n 3] [--json]   mejores tramos de un crudo por nitidez, movimiento y exposición
 //   node bin/video.mjs sheet <video> --timeline <timeline.json> --out <hoja.png>   un fotograma por corte para revisar de una mirada
 //   node bin/video.mjs qc <video> [--platform reels]
@@ -43,7 +46,10 @@ import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
 import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
 import { colorMatch } from '../lib/color.mjs';
 import { bestSegments } from '../lib/best.mjs';
-import { makeCover } from '../lib/cover.mjs';
+import { makeCover, makeCoverAB } from '../lib/cover.mjs';
+import { checkMaterial, infoFromDisk } from '../lib/material.mjs';
+import { checkLegibility } from '../lib/legibility.mjs';
+import { addEntry, addMetrics, emptyRegistry, METRICS, renderReport, report as registryReport } from '../lib/registry.mjs';
 import { hookVariant } from '../lib/variants.mjs';
 import { contactSheet } from '../lib/review.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
@@ -196,13 +202,57 @@ async function main() {
   }
   if (cmd === 'cover') {
     const [v] = positional(1);
-    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at <s>] [--size 1080x1920] [--brand tenants/<id>/brand.json] [--font Arial]');
+    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--text-b "Otro título" (prueba A/B)] [--candidates 3] [--at <s>] [--size 1080x1920] [--brand tenants/<id>/brand.json] [--font Arial]');
     if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
     const sz = (opt('--size') ?? '').match(/^([0-9]+)x([0-9]+)$/);
     if (opt('--size') && !sz) die('--size es ANCHOxALTO, por ejemplo 1080x1920');
-    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial'), candidates: Number(opt('--candidates', 1)), visual: opt('--brand') ? (readJson(opt('--brand')).visual ?? {}) : undefined });
+    if (opt('--text-b')) {
+      const ab = makeCoverAB(v, opt('--out'), { textA: opt('--text'), textB: opt('--text-b'), width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, font: opt('--font', 'Arial'), visual: opt('--brand') ? (readJson(opt('--brand')).visual ?? {}) : undefined });
+      for (const k of ['A', 'B']) console.log(`portada ${k}: ${ab[k].out} (fotograma a los ${ab[k].at} s, «${ab[k].texto}»)`);
+      return ab.avisos.forEach((a) => console.log(`aviso: ${a}`));
+    }
+    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undef ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial'), candidates: Number(opt('--candidates', 1)), visual: opt('--brand') ? (readJson(opt('--brand')).visual ?? {}) : undefined });
     r.portadas.forEach((p) => console.log(`portada: ${p.out} (fotograma a los ${p.at} s${p.score !== undefined ? `, puntaje ${p.score}` : ''})`));
     return r.avisos.forEach((a) => console.log(`aviso: ${a}`));
+  }
+  if (cmd === 'material-check') {
+    const [f] = positional(1);
+    if (!f) die('Uso: material-check <timeline.json>');
+    if (!hasBinary('ffprobe')) die('Falta ffprobe.', 2);
+    const t = readJson(f);
+    const errs = validateTimeline(t);
+    if (errs.length) die(`timeline inválido: ${errs.join('; ')}`);
+    const r = checkMaterial(t, infoFromDisk(dirname(resolve(f))));
+    r.forEach((x) => console.log(`${x.nivel === 'falla' ? '[!]' : '[?]'} ${x.texto}`));
+    console.log(r.length ? `${r.filter((x) => x.nivel === 'falla').length} falla(s), ${r.filter((x) => x.nivel === 'aviso').length} aviso(s).` : `Material en orden: ${t.clips.length} clip(s) existen y sus tramos caben en los crudos. Que cada plano diga lo que el guion pretende lo confirma una persona.`);
+    process.exit(r.some((x) => x.nivel === 'falla') ? 1 : 0);
+  }
+  if (cmd === 'legibility') {
+    const [v] = positional(1);
+    if (!v || !opt('--timeline')) die('Uso: legibility <video.mp4> --timeline <timeline.json>');
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const w = checkLegibility(v, readJson(opt('--timeline')));
+    w.forEach((x) => console.log(`[?] ${x}`));
+    return console.log(w.length ? `${w.length} subtítulo(s) a revisar. Es una estimación sobre el video renderizado: mirá esos tramos.` : 'Sin avisos de legibilidad en la franja de subtítulos (estimación).');
+  }
+  if (cmd === 'registry') {
+    const sub = positional(1)[0];
+    const file = resolve(opt('--file', 'tenants/local/video/registry.json'));
+    const reg = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : emptyRegistry();
+    try {
+      if (sub === 'add') {
+        addEntry(reg, { id: opt('--id'), video: opt('--video'), platform: opt('--platform'), hookText: opt('--hook'), hookType: opt('--hook-type'), cover: opt('--cover'), coverVariant: opt('--variant'), published: opt('--published'), note: opt('--note') });
+        writeOut(file, JSON.stringify(reg, null, 2));
+        return console.log(`registrado ${opt('--id')} en ${file}`);
+      }
+      if (sub === 'metrics') {
+        addMetrics(reg, opt('--id'), { date: opt('--date'), ...Object.fromEntries(METRICS.map((k) => [k, opt(`--${k}`)]).filter(([, v]) => v !== undefined)) });
+        writeOut(file, JSON.stringify(reg, null, 2));
+        return console.log(`métricas cargadas para ${opt('--id')}`);
+      }
+      if (sub === 'report') { const by = opt('--by', 'hook'); return console.log(renderReport(registryReport(reg, by), by)); }
+    } catch (e) { die(e.message); }
+    die('Uso: registry add --id x --video v.mp4 --hook "texto" --hook-type pregunta --cover p.png --variant A --published AAAA-MM-DD | registry metrics --id x --date AAAA-MM-DD --views N [--likes --comments --shares --saves --avgWatchSeconds --retention3s] | registry report [--by hook|cover] [--file ruta]');
   }
   if (cmd === 'best') {
     const [v] = positional(1);

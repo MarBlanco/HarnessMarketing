@@ -26,3 +26,5 @@ Todo gratis y local; nada de servicios de pago ni descargas automáticas.
 ## Entrega
 
 Lista de lo agregado (subtítulos, efectos con tiempos, música con licencia) y lo que falta aprobar.
+
+Después de publicar (lo hace una persona): anotar el video en el registro con `registry add` (gancho, tipo de gancho, variante de portada, fecha) y cargar las métricas reales con `registry metrics`; `registry report` compara por gancho o portada y avisa cuando hay pocos datos.

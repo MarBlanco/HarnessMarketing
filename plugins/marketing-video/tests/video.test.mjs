@@ -475,3 +475,55 @@ test('portada por marca: colores, tipografía y posición salen de brand.visual'
   assert.ok(y(abajo) > y(arriba));
   assert.deepEqual(coverStyle({ titlePosition: 'otro', accentColor: 'x' }).position, 'arriba');
 });
+
+test('material: tramos que no caben, archivos que faltan y repetidos', async () => {
+  const { checkMaterial } = await import('../lib/material.mjs');
+  const t = sample();
+  const kindOf = (s) => (t.clips.find((c) => c.src === s)?.type === 'image' ? 'image' : 'video');
+  const ok = checkMaterial(t, (s) => ({ duration: 100, kind: kindOf(s) }));
+  assert.deepEqual(ok.filter((x) => x.nivel === 'falla'), []);
+  const corto = checkMaterial(t, () => ({ duration: 0.5, kind: 'video' }));
+  assert.ok(corto.some((x) => x.nivel === 'falla' && /pasa del final/.test(x.texto)));
+  assert.ok(checkMaterial(t, () => null).every((x) => x.nivel === 'falla'));
+  assert.ok(checkMaterial(t, () => ({ duration: 100, kind: 'image' })).some((x) => /no es un video/.test(x.texto)));
+  assert.ok(checkMaterial(t, () => ({ duration: 100, kind: 'video' })).some((x) => /no es una imagen/.test(x.texto)));
+  const rep = structuredClone(t);
+  rep.clips[1] = { ...rep.clips[0], id: 'dup' };
+  assert.ok(checkMaterial(rep, (s) => ({ duration: 100, kind: kindOf(s) })).some((x) => x.nivel === 'aviso' && /repiten/.test(x.texto)));
+});
+
+test('legibilidad: fondo claro o cargado se señala; zona de subtítulos según plataforma', async () => {
+  const { judgeCaption, captionBand } = await import('../lib/legibility.mjs');
+  assert.deepEqual(judgeCaption('hola', { YAVG: 120, edge: 20 }), []);
+  assert.equal(judgeCaption('hola', { YAVG: 210, edge: 20 }).length, 1);
+  assert.equal(judgeCaption('hola', { YAVG: 210, edge: 90 }).length, 2);
+  const tt = captionBand(1080, 1920, 'tiktok'), ig = captionBand(1080, 1920, 'reels');
+  assert.ok(tt.y + tt.h < ig.y + ig.h); // TikTok tapa más abajo
+});
+
+test('portada A/B: exige dos títulos distintos', async () => {
+  const { makeCoverAB } = await import('../lib/cover.mjs');
+  assert.throws(() => makeCoverAB('x.mp4', 'o.png', { textA: 'a' }), /dos títulos/);
+  assert.throws(() => makeCoverAB('x.mp4', 'o.png', { textA: 'a', textB: ' a ' }), /iguales/);
+});
+
+test('registro: valida datos, no inventa métricas y no concluye con pocos datos', async () => {
+  const { emptyRegistry, addEntry, addMetrics, report, renderReport, MIN_PER_GROUP } = await import('../lib/registry.mjs');
+  const reg = emptyRegistry();
+  addEntry(reg, { id: 'v1', video: 'a.mp4', hookText: '¿Qué regalar?', hookType: 'pregunta', coverVariant: 'A', published: '2026-12-01' });
+  assert.throws(() => addEntry(reg, { id: 'v1', video: 'a.mp4' }), /ya existe/);
+  assert.throws(() => addEntry(reg, { id: 'v2', video: 'a.mp4', hookType: 'magico' }), /desconocido/);
+  assert.throws(() => addEntry(reg, { id: 'v2', video: 'a.mp4', published: 'ayer' }), /AAAA-MM-DD/);
+  assert.deepEqual(report(reg), []); // sin métricas no hay filas
+  assert.throws(() => addMetrics(reg, 'v1', { date: '2026-12-03' }), /al menos una métrica/);
+  assert.throws(() => addMetrics(reg, 'v1', { date: '2026-12-03', views: -1 }), />= 0/);
+  assert.throws(() => addMetrics(reg, 'nada', { date: '2026-12-03', views: 1 }), /no existe/);
+  addMetrics(reg, 'v1', { date: '2026-12-03', views: 1000, saves: 20, retention3s: 0.6 });
+  const rows = report(reg);
+  assert.equal(rows[0].vistasPromedio, 1000);
+  assert.equal(rows[0].guardadosPorMilVistas, 20);
+  assert.equal(rows[0].concluyente, false);
+  assert.match(renderReport(rows, 'hook'), /pocos datos/);
+  assert.ok(MIN_PER_GROUP >= 5);
+  assert.equal(report(reg, 'cover')[0].grupo, 'A');
+});
