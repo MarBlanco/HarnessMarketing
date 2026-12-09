@@ -196,11 +196,11 @@ async function main() {
   }
   if (cmd === 'cover') {
     const [v] = positional(1);
-    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at <s>] [--size 1080x1920] [--font Arial]');
+    if (!v || !opt('--out')) die('Uso: cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at <s>] [--size 1080x1920] [--brand tenants/<id>/brand.json] [--font Arial]');
     if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
     const sz = (opt('--size') ?? '').match(/^([0-9]+)x([0-9]+)$/);
     if (opt('--size') && !sz) die('--size es ANCHOxALTO, por ejemplo 1080x1920');
-    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial'), candidates: Number(opt('--candidates', 1)) });
+    const r = makeCover(v, opt('--out'), { width: sz ? Number(sz[1]) : undefined, height: sz ? Number(sz[2]) : undefined, text: opt('--text'), at: opt('--at') === undefined ? undefined : Number(opt('--at')), font: opt('--font', 'Arial'), candidates: Number(opt('--candidates', 1)), visual: opt('--brand') ? (readJson(opt('--brand')).visual ?? {}) : undefined });
     r.portadas.forEach((p) => console.log(`portada: ${p.out} (fotograma a los ${p.at} s${p.score !== undefined ? `, puntaje ${p.score}` : ''})`));
     return r.avisos.forEach((a) => console.log(`aviso: ${a}`));
   }

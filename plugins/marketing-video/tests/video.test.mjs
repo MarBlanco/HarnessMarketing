@@ -456,3 +456,22 @@ test('checklist de publicación: lo medido bloquea o avisa y lo humano queda sie
   assert.equal(conMusica.find((i) => i.id === 'musica').estado, 'manual');
   assert.equal(conMusica.find((i) => i.id === 'portada').estado, 'revisar');
 });
+
+test('portada por marca: colores, tipografía y posición salen de brand.visual', async () => {
+  const { assColor, coverStyle, coverAss } = await import('../lib/cover.mjs');
+  assert.equal(assColor('#FF8800'), '&H000088FF'); // ASS usa BGR
+  assert.equal(assColor('#00ff00', 128), '&H8000FF00');
+  assert.equal(assColor('rojo'), null);
+  const def = coverStyle();
+  assert.equal(def.position, 'arriba');
+  const st = coverStyle({ accentColor: '#FF8800', textColor: '#101010', boxColor: '#FFFFFF', boxOpacity: 1, font: 'Georgia', titlePosition: 'abajo' });
+  assert.equal(st.accent, '&H000088FF');
+  assert.equal(st.box, '&H00FFFFFF');
+  const arriba = coverAss('Velas *para regalar*', { width: 1080, height: 1920 });
+  const abajo = coverAss('Velas *para regalar*', { width: 1080, height: 1920, style: st });
+  assert.ok(abajo.includes('Style: Cover,Georgia,'));
+  assert.ok(abajo.includes('&H000088FF}para'));
+  const y = (a) => Number(a.match(/\pos\(\d+,(\d+)\)/)[1]);
+  assert.ok(y(abajo) > y(arriba));
+  assert.deepEqual(coverStyle({ titlePosition: 'otro', accentColor: 'x' }).position, 'arriba');
+});

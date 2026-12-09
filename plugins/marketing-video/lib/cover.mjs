@@ -12,6 +12,26 @@ import { coverCandidates } from './best.mjs';
 export const GRID_RATIO = 3 / 4;
 const WHITE = '&H00FFFFFF', YELLOW = '&H0000E6FF', BOX = '&H4D000000';
 
+// #RRGGBB -> &HAABBGGRR de ASS (alpha 00 = opaco)
+export function assColor(hex, alpha = 0) {
+  const m = /^#([0-9A-Fa-f]{6})$/.exec(String(hex ?? ''));
+  if (!m) return null;
+  const [r, g, b] = [m[1].slice(0, 2), m[1].slice(2, 4), m[1].slice(4, 6)];
+  return `&H${alpha.toString(16).toUpperCase().padStart(2, '0')}${b}${g}${r}`.toUpperCase();
+}
+
+// Estilo de portada a partir del bloque `visual` de brand.json; lo que falta usa el estilo por defecto.
+export function coverStyle(visual = {}) {
+  const opacity = typeof visual.boxOpacity === 'number' ? Math.min(1, visual.boxOpacity) : 0.7;
+  return {
+    text: assColor(visual.textColor) ?? WHITE,
+    accent: assColor(visual.accentColor) ?? YELLOW,
+    box: assColor(visual.boxColor, Math.round((1 - opacity) * 255)) ?? BOX,
+    font: visual.font,
+    position: ['arriba', 'centro', 'abajo'].includes(visual.titlePosition) ? visual.titlePosition : 'arriba',
+  };
+}
+
 // «Velas *para regalar*» -> [{ w: 'Velas', hi: false }, { w: 'para', hi: true }, { w: 'regalar', hi: true }]
 export function parseTitle(text) {
   const words = [];
@@ -63,21 +83,23 @@ export function coverWarnings(text, W, H) {
   return w;
 }
 
-export function coverAss(text, { width, height, font = 'Arial' }) {
+export function coverAss(text, { width, height, font = 'Arial', style = coverStyle() }) {
+  font = style.font ?? font;
   const { fs, maxChars, gridTop, gridBottom } = coverLayout(width, height);
   const lines = wrapWords(parseTitle(text), maxChars);
-  const body = lines.map((l) => l.map((x) => `{\\c${x.hi ? YELLOW : WHITE}}${String(x.w).replace(/[{}\\]/g, '')}`).join(' ')).join('\\N');
+  const body = lines.map((l) => l.map((x) => `{\\c${x.hi ? style.accent : style.text}}${String(x.w).replace(/[{}\\]/g, '')}`).join(' ')).join('\\N');
   // bloque en el quinto superior de la franja visible en la grilla, sin pegarse a los bordes
   const lineH = fs * 1.35;
   const blockH = lines.length * lineH;
   const yMin = gridTop + Math.round(height * 0.05) + blockH / 2;
   const yMax = gridBottom - Math.round(height * 0.2) - blockH / 2;
-  const y = Math.round(Math.min(Math.max(gridTop + (gridBottom - gridTop) * 0.22, yMin), Math.max(yMin, yMax)));
+  const frac = { arriba: 0.22, centro: 0.45, abajo: 0.7 }[style.position];
+  const y = Math.round(Math.min(Math.max(gridTop + (gridBottom - gridTop) * frac, yMin), Math.max(yMin, yMax)));
   return [
     '[Script Info]', 'ScriptType: v4.00+', `PlayResX: ${width}`, `PlayResY: ${height}`, 'WrapStyle: 2', 'ScaledBorderAndShadow: yes', '',
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-    `Style: Cover,${font},${fs},${WHITE},${WHITE},${BOX},${BOX},-1,0,0,0,100,100,0,0,3,${Math.round(fs * 0.18)},0,5,${Math.round(width * 0.07)},${Math.round(width * 0.07)},0,1`,
+    `Style: Cover,${font},${fs},${style.text},${style.text},${style.box},${style.box},-1,0,0,0,100,100,0,0,3,${Math.round(fs * 0.18)},0,5,${Math.round(width * 0.07)},${Math.round(width * 0.07)},0,1`,
     '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
     `Dialogue: 0,0:00:00.00,0:00:05.00,Cover,,0,0,0,,{\\an5\\pos(${Math.round(width / 2)},${y})}${body}`,
     '',
@@ -90,7 +112,8 @@ function frameAt(path, when, vf, outPng, cwd) {
 }
 
 // candidates > 1: guarda las mejores N portadas como <nombre>-1.png, <nombre>-2.png... para elegir; si no, una sola.
-export function makeCover(videoPath, outPng, { text, at, width, height, font = 'Arial', candidates = 1 } = {}) {
+export function makeCover(videoPath, outPng, { text, at, width, height, font = 'Arial', candidates = 1, visual } = {}) {
+  const style = coverStyle(visual);
   const info = probe(videoPath);
   const path = info.path;
   const W = width ?? info.width ?? 1080, H = height ?? info.height ?? 1920;
@@ -100,7 +123,7 @@ export function makeCover(videoPath, outPng, { text, at, width, height, font = '
   try {
     let vf = `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`; // recorta al formato pedido sin deformar
     if (text) {
-      writeFileSync(join(dir, 'c.ass'), coverAss(text, { width: W, height: H, font }));
+      writeFileSync(join(dir, 'c.ass'), coverAss(text, { width: W, height: H, font, style }));
       vf += ',ass=c.ass'; // ruta relativa y cwd en la carpeta temporal: evita escapar la unidad de Windows
     }
     const ext = extname(outPng) || '.png';
