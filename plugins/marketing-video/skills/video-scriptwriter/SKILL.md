@@ -5,7 +5,7 @@ description: Escribir el guion de un video corto para redes a partir del materia
 
 # Guionista de video
 
-Convierte material y objetivo en una estructura que se pueda editar. Tipos de gancho y estructuras por objetivo (vender, mostrar un proceso, llevar al local, responder una duda) en [references/hooks-and-structures.md](references/hooks-and-structures.md). Se apoya en las skills de oficio ya incorporadas: `short-video-script` (plataforma y límites verificados), `reels-script`, `tiktok-script`, `story-writer`, `talking-head-and-piece-to-camera` y `scripting-and-storyboarding`. No las reemplaza: decide cuál usar según plataforma y formato.
+Convierte material y objetivo en una estructura que se pueda editar. Tipos de gancho y estructuras por objetivo (vender, mostrar un proceso, llevar al local, responder una duda, historia corta, escena) y el formato del guion por tramo (visual, audio y texto en pantalla con tiempos) en [references/hooks-and-structures.md](references/hooks-and-structures.md). Se apoya en las skills de oficio ya incorporadas: `short-video-script` (plataforma y límites verificados), `reels-script`, `tiktok-script`, `story-writer`, `talking-head-and-piece-to-camera` y `scripting-and-storyboarding`. No las reemplaza: decide cuál usar según plataforma y formato.
 
 ## Estructura
 

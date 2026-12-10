@@ -33,7 +33,7 @@ function videoFit(W, H, fit) {
 // Ruta de un .cube para el filtro lut3d: separadores / y los dos puntos de la unidad escapados.
 const lutPath = (p) => resolve(p).replace(/\\/g, '/').replace(/:/g, '\\:');
 // Cambiar al modificar la imagen que produce el render: invalida los intermedios guardados (.seg) para que no queden viejos.
-export const RENDER_REV = 7;
+export const RENDER_REV = 8;
 const even = (n) => Math.max(2, Math.round(n / 2) * 2);
 
 // segment: true => solo el video del primer clip, sin audio, en un archivo intermedio (render por etapas: un clip por vez, poca memoria).
@@ -75,6 +75,8 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
         chain.push(`setpts='(${D}/(${b}-${a}))*log((${a}+(${b}-${a})*(PTS-STARTPTS)*TB/${D})/${a})/TB'`);
       } else if (c.speed && c.speed !== 1) chain.push(`setpts=PTS/${c.speed}`);
       if (c.hold) chain.push(`tpad=stop_mode=clone:stop_duration=${c.hold}`);
+      // Grabación de pantalla: recorte a la región de interés (fracciones del cuadro de origen) antes de ajustar al formato de salida.
+      if (fx.focus) chain.push(`crop=iw*${fx.focus.w}:ih*${fx.focus.h}:iw*${fx.focus.x}:ih*${fx.focus.y}`);
       chain.push(...videoFit(W, H, fx.fit));
       if (fx.stabilize) chain.push('deshake=rx=32:ry=32:edge=mirror');
       if (fx.handheld) chain.push(`crop=iw*0.96:ih*0.96:x='(iw-ow)/2*(1+sin(t*2.3))':y='(ih-oh)/2*(1+sin(t*1.7+1))',scale=${W}:${H}`);
@@ -86,6 +88,8 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
         chain.push(`zoompan=z='${g}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=${fps}`);
       }
     }
+    // Resaltado de clics: marco amarillo de 0,6 s centrado en el punto (fracciones del cuadro de salida, después del ajuste).
+    if (c.type === 'video' && fx.clicks) for (const k of fx.clicks) chain.push(`drawbox=x=iw*${k.x}-iw*0.045:y=ih*${k.y}-iw*0.045:w=iw*0.09:h=iw*0.09:color=yellow@0.75:t=6:enable='between(t,${k.at},${round(k.at + 0.6)})'`);
     if (fx.sharpen) chain.push('unsharp=5:5:0.9:5:5:0.0');
     if (fx.punch) chain.push(`crop=iw/1.15:ih/1.15,scale=${W}:${H}`);
     if (fx.match && (fx.match.b || fx.match.s !== 1)) chain.push(`eq=brightness=${fx.match.b}:saturation=${fx.match.s}`);

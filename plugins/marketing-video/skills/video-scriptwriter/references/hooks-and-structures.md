@@ -46,6 +46,51 @@ Tiempos de referencia para un video de ~30 s; ajustar al brief.
 2. Respuesta en una frase, y luego la demostración.
 3. Cierre: invitar a preguntar el caso propio.
 
+## Más estructuras (hipótesis, sin medir)
+
+Tiempos de referencia; ajustar al brief y al material real.
+
+**Historia corta (45–60 s)**
+1. Gancho (0–3 s): adelantar el resultado o el conflicto.
+2. Contexto y apuesta (3–15 s): qué pasaba y qué estaba en juego.
+3. Recorrido (15–45 s): lo que se hizo, en orden, con un cambio visible por escena.
+4. Resolución y cierre (45–60 s): el resultado y un solo llamado a la acción.
+Sirve para casos reales del cliente. Solo con hechos confirmados por él: no se inventan testimonios ni resultados.
+
+**Escena (15–30 s)**
+1. Montaje (0–3 s): texto en pantalla que plantea la situación.
+2. Desarrollo (3–25 s): la situación reconocible, actuada o mostrada.
+3. Giro o remate (25–30 s): la vuelta que cierra la escena, con la marca presente sin forzarla.
+Sirve para humor y comunidades de nicho. Es de alto riesgo de sonar forzado: probar con una pieza antes de repetir.
+
+## Formato del guion por tramo
+
+El guion se entrega en tramos con tiempo, y cada tramo dice qué se ve, qué se oye y qué se lee. Así el plano de edición se puede armar sin adivinar.
+
+```markdown
+## Video: <título de trabajo>
+Plataforma: <reels|tiktok|shorts> · Duración objetivo: <s> · Formato: <proceso|producto|local|duda|historia|escena>
+
+### Gancho (0–3 s) — tipo: <tipo>  · variante B: <tipo distinto>
+- Visual: <qué se ve> · material: <archivo, in–out> o «por grabar»
+- Audio: <voz, música o silencio>
+- Texto en pantalla: <≤ 2 líneas de ~42 caracteres>
+
+### Cuerpo
+| Tramo | Tiempo | Visual (material) | Audio | Texto en pantalla |
+|---|---|---|---|---|
+| 1 | 3–8 s | … (archivo, in–out) | … | … |
+
+### Cierre (últimos 3–5 s)
+- Llamado a la acción (uno solo): <medio real de contacto o compra, tal cual lo da el cliente>
+- Texto final y duración en pantalla: <s>
+
+### Notas de producción
+- Música y licencia anotada · planos por grabar · permisos (personas, menores, marcas de terceros)
+```
+
+Cada fila de la tabla nombra un archivo real y su tramo, o está marcada «por grabar». Después de escribirlo, `material-check` comprueba lo medible; que cada plano diga lo que el guion pretende lo confirma una persona.
+
 ## Control antes de entregar el guion
 
 - Cada plano del guion existe en los crudos (archivo y `in`–`out`), o está marcado como «por grabar».

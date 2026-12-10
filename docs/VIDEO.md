@@ -33,6 +33,7 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - **Transiciones** (`transition.type`): todas las de ffmpeg `xfade` (más de 50: `fade`, `dissolve`, `pixelize`, `hblur`, `diagtl`, `hlslice`, `radial`, `zoomin`, `circleopen`, `coverleft`, `revealup`...) y tres propias: `whipleft`, `whipright`, `whipup` (deslizamiento rápido con desenfoque de movimiento).
 - **Por clip**: `ramp` {`from`,`to`} (rampa de velocidad dentro de la toma; sin audio original), `hold` (congela el último cuadro hasta 5 s), `fx.reverse`, `fx.stabilize` (deshake), `fx.handheld` (cámara en mano simulada), `fx.glitch`, `fx.leak` (luz que se cuela, `true` o 0–1), `fx.lut` (archivo .cube gratuito), `fx.grade` `teal`, `cine` y `studio` (luz de estudio: sombras levantadas, contraste limpio y blancos neutros, sin viñeta), `fx.clarity` (contraste local) y `fx.pulse` (parpadeo corto de luz; `true` cerca del final del clip o el segundo exacto del clip).
 - **Locución local** (solo Windows): `voice --text "..." --out voz.wav [--voice "Microsoft Sabina Desktop"] [--rate -10..10]` genera una voz sintética con las voces que ya trae el sistema (SAPI); no descarga nada, no usa red. `voice --list` muestra las voces instaladas. Se suma al timeline como `audio.voiceover { src, at, volume, synthetic: true }`. Es voz sintética: rotularla donde la plataforma lo pida (el checklist de publicación lo recuerda). Con música hay que poner `audio.music.duck: false` y volumen bajo (0,1–0,15): la música no baja sola bajo la locución. En otros sistemas, generar la locución con otra herramienta y pasarla como `audio.voiceover.src`. Las voces de Windows suenan robóticas: sirven para guía y borradores, no para reemplazar una voz humana.
+- **Grabaciones de pantalla** (solo videos): `fx.focus` `{ x, y, w, h }` recorta a una región del cuadro de origen (fracciones de 0 a 1, ancho y alto de al menos 0,1) antes de ajustar al formato; con `fx.fit: "blur"` la región queda completa sobre un fondo desenfocado. `fx.clicks` `[{ at, x, y }]` (hasta 20) dibuja un marco amarillo de 0,6 s en ese punto del cuadro de salida. Las coordenadas las pone la persona mirando el video: no hay seguimiento automático del cursor y el resaltado es un cuadrado, no un círculo.
 - **Audio**: `audio.denoise` (quita ruido de fondo del audio original).
 - `node plugins/marketing-video/bin/video.mjs tools` muestra qué filtros y herramientas opcionales hay en tu equipo.
 
@@ -53,10 +54,15 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - `legibility <video.mp4> --timeline <timeline.json>`: mide el fondo detrás de cada subtítulo en el video renderizado y avisa si es muy claro o muy cargado de detalle. Es una estimación (el texto quemado entra en la medida): señala dónde mirar.
 - `cover ... --text "A" --text-b "B"`: prueba A/B de portada, dos portadas del mismo video con distinto fotograma y título (`-A.png`, `-B.png`).
 - `registry add|metrics|report`: registro local (`tenants/local/video/registry.json`, o `--file`) de qué gancho y portada llevó cada video publicado y cómo rindió. Los datos los carga una persona desde la plataforma; el harness no estima métricas. El informe agrupa por tipo de gancho o variante de portada (`--by cover`) y no concluye con menos de 5 publicaciones por grupo.
+- `timeline style <timeline.json> --brand <id|brand.json> [--write]`: aplica el estilo de video de la marca (bloque `video` de `brand.json`: subtítulos con tipografía, tamaño y colores, gradación, zoom de fotos, transición y música). Solo rellena lo que el timeline no define; lo ya escrito manda y `--font` pisa la tipografía. Es la única forma de que cada cliente salga con su identidad sin repetirla pieza por pieza.
 - Ducking: la música baja sola cuando hay voz (`audio.music.duck`, activo por defecto; `false` lo apaga).
 - Transcripción local: `WHISPER_CPP_BIN` y `WHISPER_MODEL` apuntan al binario y al modelo de whisper.cpp; si no están definidas, `tools` dice qué falta.
 - Zoom con suavizado (arranca y frena sin tirones) y estilos de texto `title`, `price`, `cta`.
 - Los intermedios de `.seg/` se invalidan solos cuando cambia `RENDER_REV` en `lib/render.mjs`.
+
+## Receta de edición de una referencia
+
+La skill `edit-reference` descompone la edición de un video de referencia que ya tenés en un archivo (cortes, texto en pantalla, subtítulos, movimiento, sonido, gancho) en una hoja de ritmo y la traduce a parámetros del timeline y a un bloque `video` de `brand.json`. Mide con `catalog`, mira fotogramas, pide tu aprobación antes de aplicar nada y no copia guion ni planos. Nunca descarga videos.
 
 ## Herramientas opcionales externas (no se incluyen en el repo)
 
