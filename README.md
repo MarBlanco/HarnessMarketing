@@ -10,9 +10,8 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 |---|---|---|
 | `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, control de ventas sociales y de datos de leads, continuidad de sesión y sugerencia de skills; agentes de solo lectura (revisión de contenido, `outreach-reviewer`, `lead-qualifier`, `inbox-triager`); método de planificación |
 | `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M8, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes, autopsia de piezas, ciclo de aprendizaje, programación en Postiz con aprobación y `social-sales-flow` (venta por redes de punta a punta). Comandos: `/marketing-social:pieza`, `bandeja`, `leads`, `venta`, `reporte` |
-| `marketing-social-craft` | Oficio de redes | 106 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
-| `marketing-sales` | Ventas, CRM y soporte | Todo lo útil de las skills oficiales de Anthropic para ventas, marketing y atención al cliente (outreach, leads, pipeline, CRM, objeciones, campañas, reporte de rendimiento, tickets), voz de marca, revisión de patrones oscuros, precios y evidencia. Conectores oficiales en `.mcp.json` |
-| `marketing-smb` | Pequeños negocios | Skills oficiales de Anthropic Small Business para contenido social, anuncios, captación de leads, reactivación, reputación y reportes |
+| `marketing-social-craft` | Oficio de redes | 105 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
+| `marketing-sales` | Ventas y voz de marca | Skills oficiales de Anthropic útiles para vender por redes (outreach, leads, objeciones, inteligencia competitiva, campañas, psicología de la persuasión) y voz de marca. Sin CRM, reuniones ni soporte. |
 | `marketing-research` | Investigación y datos | Mercado, competencia, estadística, validación, análisis exploratorio, gráficos y tableros |
 | `marketing-intel` | Inteligencia de marketing | Busca contenido viral por nicho (YouTube por API oficial; Instagram y TikTok por carga manual), lo puntúa separando datos reales de estimados, lo analiza, lleva una biblioteca por cliente, radar de competidores y de tendencias, genera oportunidades originales con gate M8, mide las piezas propias de Instagram y TikTok frente a la propia cuenta (`own-performance`) atribuye conversaciones y ventas a cada pieza (`sales-attribution`) desarma videos propios en gancho, cortes y llamado a la acción (`av-breakdown`) y resume qué preguntan, objetan y necesitan los comentarios y mensajes de la cuenta (`audience-insights`) lleva el ciclo de hipótesis, medición y reglas aprobadas por una persona (`learning-loop`) y cruza productos, campañas y ventas del cliente para ver margen y retorno sin datos personales (`business-intel`). Ver `docs/FASE-C-INTELIGENCIA.md` |
 | `marketing-video` | Edición de video | Con imágenes o videos tuyos arma guion, plan, `timeline.json` neutro, subtítulos con palabra resaltada, efectos de sonido sintetizados, render con ffmpeg y control de calidad, con aprobación humana. Todo gratis y local; no genera video con IA. Ver `docs/VIDEO.md`. |
@@ -39,7 +38,7 @@ claude plugin install marketing-social-craft@marketing-harness
 claude plugin install marketing-sales@marketing-harness
 ```
 
-Opcionales: `marketing-smb`, `marketing-research`, `marketing-intel` y `marketing-web`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
+Opcionales: `marketing-research`, `marketing-intel` y `marketing-web`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
 
 Si ya tenés instalada otra copia de las mismas skills de redes sociales, desactivala para no cargarlas dos veces.
 
