@@ -7,9 +7,9 @@
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-green)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugins-orange)
 
-[![Video de presentación (34 s)](docs/demo/poster.png)](docs/demo/demo.mp4)
+[![Video de presentación (46 s)](docs/demo/poster.png)](docs/demo/demo.mp4)
 
-> Video de presentación (34 s, [guion](docs/demo/guion.md)). Video vertical de 34 s, sin audio. Se hizo con el propio módulo `marketing-video` (ffmpeg, sin servicios de pago): lo que muestra sale del repositorio y de comandos reales. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
+> Video de presentación (46 s, [guion](docs/demo/guion.md)). Video vertical de 46 s, con música original, efectos y subtítulos, sin locución. Se hizo con el propio módulo `marketing-video` (ffmpeg, sin servicios de pago): lo que muestra sale del repositorio y de comandos reales. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
 
 **English summary.** Marketing-Harness is an open-source (Apache-2.0) set of Claude Code plugins for **social media marketing**: it drafts, reviews and prepares posts, short videos, replies and sales messages for Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest and Reddit, for any brand and language. Brand profiles live in one JSON file per client, every format has a contract, an independent reviewer checks each piece, and a hook blocks publishing, sending or spending without explicit human approval. It includes 154 skills, 13 agents, a free local video editor (ffmpeg) and strict license tracking for all third-party content. Documentation is in Spanish; skills output follows each client's `locale`.
 
