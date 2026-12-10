@@ -57,6 +57,10 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - Zoom con suavizado (arranca y frena sin tirones) y estilos de texto `title`, `price`, `cta`.
 - Los intermedios de `.seg/` se invalidan solos cuando cambia `RENDER_REV` en `lib/render.mjs`.
 
+## Receta de edición de una referencia
+
+La skill `edit-reference` descompone la edición de un video de referencia que ya tenés en un archivo (cortes, texto en pantalla, subtítulos, movimiento, sonido, gancho) en una hoja de ritmo y la traduce a parámetros del timeline y a un bloque `video` de `brand.json`. Mide con `catalog`, mira fotogramas, pide tu aprobación antes de aplicar nada y no copia guion ni planos. Nunca descarga videos.
+
 ## Herramientas opcionales externas (no se incluyen en el repo)
 
 | Herramienta | Para qué | Licencia | Uso |
