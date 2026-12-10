@@ -7,9 +7,9 @@
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-green)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-plugins-orange)
 
-[![Video de presentación (1 min)](docs/demo/poster.png)](docs/demo/demo.mp4)
+[![Video de presentación (34 s)](docs/demo/poster.png)](docs/demo/demo.mp4)
 
-> Video de presentación (1 min, [guion](docs/demo/guion.md)). Se hizo con el propio módulo `marketing-video`: locución sintética local, subtítulos animados, música original generada con fórmulas de audio, transiciones y efectos de sonido, todo con ffmpeg y sin servicios de pago. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
+> Video de presentación (34 s, [guion](docs/demo/guion.md)). Video vertical de 34 s, sin audio. Se hizo con el propio módulo `marketing-video` (ffmpeg, sin servicios de pago): lo que muestra sale del repositorio y de comandos reales. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
 
 **English summary.** Marketing-Harness is an open-source (Apache-2.0) set of Claude Code plugins for **social media marketing**: it drafts, reviews and prepares posts, short videos, replies and sales messages for Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest and Reddit, for any brand and language. Brand profiles live in one JSON file per client, every format has a contract, an independent reviewer checks each piece, and a hook blocks publishing, sending or spending without explicit human approval. It includes 154 skills, 13 agents, a free local video editor (ffmpeg) and strict license tracking for all third-party content. Documentation is in Spanish; skills output follows each client's `locale`.
 
@@ -80,7 +80,7 @@ flowchart LR
 | `marketing-research` | Investigación y datos | 6 skills y un agente investigador de mercado. |
 | `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt. Ver su README. |
 
-En total: **154 skills, 13 agentes, 15 comandos, 17 contratos de formato y 8 hooks**.
+En total: **154 skills, 13 agentes, 15 comandos, 18 contratos de formato y 8 hooks**.
 
 ## Instalación
 

@@ -1,16 +1,18 @@
 # Guion del video de presentación
 
-Duración aproximada: 1 minuto. Formato horizontal 16:9. Locución sintética en español (Kokoro, voz ef_dora, con postproceso), música original generada con ffmpeg (La menor, Fa, Do, Sol a 100 BPM; baja sola mientras habla la voz), efectos de sonido suaves en cada corte, subtítulos y escenas animadas con contenido real del repositorio (archivos, salida de comandos). Las cifras salen del propio repositorio (se leen del repositorio al generar el video; ver `build-demo.mjs`).
+Video vertical 9:16 de 34 s, **sin audio**: el mensaje va en pantalla. La estructura toma la idea de las listas de bloques que se resaltan de a uno: un título fijo arriba, una ventana tipo terminal con una tarjeta de vista previa que cambia en cada bloque, una lista numerada con el ítem activo resaltado y una barra de progreso. Los cortes entre bloques son secos y el movimiento va dentro de cada bloque (entradas deslizadas, líneas que aparecen una por una, barra de selección que baja). Todo el contenido se lee del repositorio o de comandos reales al generar el video (`build-demo.mjs`).
 
-| # | En pantalla | Locución |
+| Tiempo | Bloque | En pantalla (contenido real) |
 |---|---|---|
-| 1 | **Marketing-Harness** · Un equipo de marketing para redes sociales, dentro de Claude Code | Marketing-Harness: un equipo de marketing para redes sociales, dentro de Claude Code. |
-| 2 | **El problema** · Vender, publicar y responder en redes consume horas, y se hace con apuro | Vender, publicar y responder en redes consume horas, y casi siempre se hace con apuro. |
-| 3 | **Qué trae** · 154 skills · 13 agentes · 17 contratos por formato | Trae ciento cincuenta y cuatro skills, trece agentes y diecisiete contratos, uno por cada formato de pieza. |
-| 4 | **Cada cliente es un archivo** · marca, voz, público, idioma y límites | Cada cliente es un archivo: su marca, su voz, su público, su idioma y sus límites. Nada queda fijo en el código. |
-| 5 | **Del borrador a la aprobación** · redacta, revisa con gates M1 a M8, vos aprobás | Cada pieza se redacta, la revisa un revisor independiente con ocho controles, y recién después la aprobás vos. |
-| 6 | **Nada sale sin tu OK** · publicar, enviar o gastar siempre pide confirmación | Nada se publica, se envía ni se gasta sin tu aprobación. Lo hace cumplir un hook, no solo una instrucción. |
-| 7 | **Video gratis y local** · guion, edición, subtítulos, locución y control de calidad con ffmpeg | También edita video, gratis y en tu computadora. Este mismo video se hizo con ese módulo. |
-| 8 | **Abierto** · Apache-2.0 · licencias permisivas verificadas · GitHub: MarBlanco/HarnessMarketing | Es de código abierto, con licencias permisivas verificadas archivo por archivo. Probalo desde GitHub. |
+| 0:00 | Intro | MARKETING HARNESS, «un equipo de marketing para redes, dentro de Claude Code» y el comando de instalación |
+| 0:03 | 01 Marca | `/brand-onboarding` y el JSON de un cliente de ejemplo (`tenants/examples/tienda-regalos.json`) |
+| 0:06 | 02 Contratos | `contracts/`: un contrato por formato de pieza |
+| 0:10 | 03 Revisión | `content-review`: controles M1 a M8 |
+| 0:13 | 04 Aprobación | cabecera de `hooks/guard-publish.mjs`: qué pide confirmar |
+| 0:17 | 05 Ventas | cabecera de `hooks/sales-lint.mjs`: qué avisa en mensajes de venta |
+| 0:20 | 06 Video | comandos del módulo `marketing-video` |
+| 0:23 | 07 Inteligencia | comandos de `marketing-intel` |
+| 0:27 | 08 Verificación | salida real de `node scripts/verify-all.mjs` |
+| 0:30 | Cierre | PROBALO, gratis y abierto: `git clone`, Apache-2.0, nada se publica sin aprobación |
 
-Notas de honestidad: no se muestran métricas de resultados ni testimonios (no existen); las cifras son conteos del repositorio. La voz es sintética y el video lo dice en su descripción.
+Honestidad: no hay métricas de resultados ni testimonios (no existen). Las cifras (skills, agentes, contratos) son conteos del repositorio.
