@@ -704,3 +704,40 @@ test('plantillas: cantidades, nombres y rutas peligrosas se rechazan', async () 
   assert.throws(() => buildTemplate('otra', { images: ['a.jpg'] }), /desconocida/);
   assert.throws(() => buildTemplate('promo', { images: ['a.jpg', "b'.jpg"] }), /comillas/);
 });
+
+test('láminas con la marca: contraste, formatos, avisos y límites del carrusel', async () => {
+  const { contrastRatio, cardStyle, cardWarnings, cardAss, CARD_FORMATS, makeCarousel } = await import('../lib/cards.mjs');
+  assert.equal(contrastRatio('#000000', '#ffffff'), 21);
+  assert.ok(contrastRatio('#777777', '#888888') < 2);
+  assert.deepEqual(Object.keys(CARD_FORMATS), ['feed', 'square', 'story']);
+  assert.equal(CARD_FORMATS.feed.height, 1350);
+  const st = cardStyle({ accentColor: '#E8456F', textColor: 'nope', font: "Ar'ial" });
+  assert.equal(st.accent, '#E8456F');
+  assert.equal(st.text, '#ffffff', 'un color inválido vuelve al valor por defecto');
+  assert.equal(st.font, 'Arial', 'una tipografía con comillas se descarta');
+  const flat = { ...cardStyle(), text: '#808080', bg: '#858585' };
+  assert.ok(cardWarnings('Hola', { width: 1080, height: 1350, style: flat }).some((w) => /contraste/.test(w)));
+  assert.ok(cardWarnings('', { width: 1080, height: 1350, style: cardStyle() }).some((w) => /vacío/.test(w)));
+  assert.ok(cardWarnings('x'.repeat(60), { width: 1080, height: 1350, style: cardStyle() }).some((w) => /supera/.test(w)));
+  assert.deepEqual(cardWarnings('Una *idea* clara', { width: 1080, height: 1350, style: cardStyle() }), []);
+  const ass = cardAss('Una *idea* {\\fs999}', { width: 1080, height: 1350, style: cardStyle(), footer: '@marca', counter: '1/3' });
+  assert.ok(!/\\fs999/.test(ass) && ass.includes('@marca') && ass.includes('1/3'), 'el texto no inyecta etiquetas de estilo');
+  assert.throws(() => makeCarousel(['solo una'], 'x'), /entre 2 y 20/);
+  assert.throws(() => makeCarousel(Array(21).fill('a'), 'x'), /entre 2 y 20/);
+});
+
+test('láminas: render real de una cita y de un carrusel con manifiesto', { skip: !ff, timeout: 120000 }, async () => {
+  const { makeCard, makeCarousel } = await import('../lib/cards.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'cards-'));
+  const one = makeCard(join(dir, 'q.png'), { text: 'Una *idea* por lámina', format: 'square', footer: '@marca' });
+  assert.equal(one.width, 1080);
+  assert.ok(existsSync(one.out) && statSync(one.out).size > 2000);
+  const r = makeCarousel(['Uno *dos*', 'Tres'], join(dir, 'car'), { format: 'feed', footer: '@marca' });
+  assert.equal(r.pieces.length, 2);
+  assert.ok(existsSync(join(dir, 'car', '01.png')) && existsSync(join(dir, 'car', '02.png')));
+  const m = JSON.parse(readFileSync(r.manifest, 'utf8'));
+  assert.equal(m.slides[0].text, 'Uno dos');
+  assert.ok(m.slides[1].textoAlternativo);
+  assert.throws(() => makeCard(join(dir, 'x.png'), { text: 'a', format: 'otro' }), /formato desconocido/);
+  assert.throws(() => makeCard(join(dir, 'x.png'), { text: ' ' }), /falta el texto/);
+});

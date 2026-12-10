@@ -19,6 +19,8 @@
 //   node bin/video.mjs timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]   alinea los cortes al pulso
 //   node bin/video.mjs timeline sfx-auto <timeline.json> [--write]     whoosh en transiciones y click en cortes secos
 //   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
+//   node bin/video.mjs card --text "Una *idea*" --out <lamina.png> [--format feed|square|story] [--footer "@marca"] [--bg foto.jpg] [--brand <brand.json>]   lámina con la marca (cita, dato, aviso)
+//   node bin/video.mjs carousel --texts "uno|dos|tres" --outdir <carpeta> [--brand <brand.json>]   carrusel de láminas numeradas con manifiesto
 //   node bin/video.mjs cover <video> --out <portada.png> [--text "Velas *para regalar*"] [--candidates 3] [--at s] [--size 1080x1920]   portadas candidatas con título grande, palabra clave resaltada y zona del feed
 //   node bin/video.mjs timeline hook <timeline.json> --text "otro gancho" [--src <video> --in <s>] --as <variante.json>   variante A/B del arranque
 //   node bin/video.mjs publish-check <video> [--platform reels] [--timeline <tl.json>] [--cover <portada.png>] [--out checklist.md]   checklist de publicación: lo medido y lo que confirma una persona
@@ -49,6 +51,7 @@ import { buildRender, quoteForShell, RENDER_REV } from '../lib/render.mjs';
 import { autoSfx, detectBeats, snapToBeats } from '../lib/beats.mjs';
 import { colorMatch } from '../lib/color.mjs';
 import { bestSegments } from '../lib/best.mjs';
+import { CARD_FORMATS, makeCard, makeCarousel } from '../lib/cards.mjs';
 import { makeCover, makeCoverAB } from '../lib/cover.mjs';
 import { checkMaterial, infoFromDisk } from '../lib/material.mjs';
 import { checkLegibility } from '../lib/legibility.mjs';
@@ -231,6 +234,25 @@ async function main() {
     const t = readJson(opt('--timeline'));
     const pts = contactSheet(v, t, resolve(opt('--out')), { cols: Number(opt('--cols', 6)) });
     return console.log(`hoja de contacto: ${resolve(opt('--out'))}\n${pts.map((p, i) => `  ${i + 1}. ${p.label} (${p.at} s)`).join('\n')}`);
+  }
+  if (cmd === 'card' || cmd === 'carousel') {
+    const usage = 'Uso: card --text "Una *idea* por lámina" --out <lamina.png> | carousel --texts "uno|dos|tres" (o --slides slides.json) --outdir <carpeta>  [--format feed|square|story] [--footer "@marca"] [--bg foto.jpg] [--brand <ruta/brand.json>]';
+    if (!hasBinary('ffmpeg')) die('Falta ffmpeg.', 2);
+    const visual = opt('--brand') ? (readJson(opt('--brand')).visual ?? {}) : undefined;
+    const common = { format: opt('--format', 'feed'), footer: opt('--footer'), background: opt('--bg'), visual };
+    try {
+      if (cmd === 'card') {
+        if (!opt('--text') || !opt('--out')) die(usage);
+        const r = makeCard(opt('--out'), { text: opt('--text'), ...common });
+        console.log(`lámina: ${r.out} (${r.width}x${r.height})`);
+        return r.avisos.forEach((a) => console.log(`aviso: ${a}`));
+      }
+      if (!opt('--outdir') || (!opt('--texts') && !opt('--slides'))) die(usage);
+      const slides = opt('--slides') ? readJson(opt('--slides')) : opt('--texts').split('|');
+      const r = makeCarousel(slides, opt('--outdir'), common);
+      r.pieces.forEach((p) => { console.log(`lámina ${p.n}: ${p.file}`); p.avisos.forEach((a) => console.log(`  aviso: ${a}`)); });
+      return console.log(`manifiesto: ${r.manifest}. Formatos: ${Object.keys(CARD_FORMATS).join(', ')}. Texto aprobado por una persona; nada se publica desde acá.`);
+    } catch (x) { die(x.message); }
   }
   if (cmd === 'cover') {
     const [v] = positional(1);

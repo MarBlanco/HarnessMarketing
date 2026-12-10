@@ -298,3 +298,10 @@
 - **`campaign-concepts` (marketing-social):** tres conceptos para elegir antes del plan. Es el paso previo a `marketing-sales:campaign-plan` (Apache-2.0, sin modificar), que sigue armando el brief completo.
 - **Plantillas de video (marketing-video):** `timeline template promo|reel|motion` genera el timeline desde fotos y se apoya en `timeline style`, `sfx-auto` y los controles que ya existían.
 - **Fuera de alcance:** fotos de producto de estudio con un modelo de imágenes (no verificado que corra en el equipo) y animar con modelos de video generativos.
+
+## ADR-041 — Láminas con la marca (card y carousel) y comandos /marca-web y /campana (2026-12-10)
+
+- **Decisión:** `marketing-video` suma `card` y `carousel`, que renderizan PNG con ffmpeg y subtítulos ASS (el mismo motor de la portada): cita o dato en una lámina y carruseles numerados, con los colores y la tipografía del bloque `visual` de `brand.json`. Gratis, local y sin servicios. Solo renderizan texto ya aprobado; las skills de redacción y la revisión (M1 a M6) siguen mandando.
+- **Controles:** contraste mínimo 4,5:1 entre texto y fondo (WCAG), aviso si el texto no entra o una palabra se sale del ancho, 2 a 20 láminas por carrusel (el máximo vigente de cada plataforma se verifica en su referencia) y un manifiesto con el texto de cada lámina como base del texto alternativo.
+- **Comandos:** `/marca-web` (brand-dna) y `/campana` (campaign-concepts), para no depender de que el enrutador reconozca la frase.
+- **Fuera de alcance:** imágenes generadas por modelos y recorte de fondo de fotos de producto (requieren modelos y descargas; no verificado que corran en el equipo).
