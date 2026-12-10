@@ -560,4 +560,42 @@ test('grabación de pantalla: render real con focus y clicks (si hay ffmpeg)', {
   const r = spawnSync('node', [cli, 'render', join(dir, 'timeline.json'), '--out', join(dir, 'out.mp4'), '--run', '--width', '360', '--fps', '12'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.ok(existsSync(join(dir, 'out.mp4')));
+test('estilo por cliente: rellena lo no definido y respeta lo que ya está en el timeline', async () => {
+  const { applyStyle, captionOpts, validateVideoStyle, loadVideoStyle } = await import('../lib/style.mjs');
+  const t = newTimeline({ project: 'demo', platform: 'reels' });
+  t.clips = [
+    { id: 'a', type: 'video', src: 'a.mp4', in: 0, out: 3, fx: { grade: 'cool' } },
+    { id: 'b', type: 'image', src: 'b.png', duration: 2 },
+    { id: 'c', type: 'image', src: 'c.png', duration: 2, fx: { zoom: 'out' }, transition: { type: 'cut' } },
+  ];
+  t.audio.music = { src: 'm.mp3', license: 'propia', volume: 0.5 };
+  const v = { captions: { font: 'Georgia', primaryColor: '#FFFFFF', highlightColor: '#E8567A' }, grade: 'warm', zoom: 'in', transition: { type: 'fade', dur: 0.3 }, music: { volume: 0.2, duck: true } };
+  const { timeline: o, changes } = applyStyle(t, v);
+  assert.equal(o.clips[0].fx.grade, 'cool'); // lo definido manda
+  assert.equal(o.clips[1].fx.grade, 'warm');
+  assert.equal(o.clips[1].fx.zoom, 'in');
+  assert.equal(o.clips[2].fx.zoom, 'out');
+  assert.equal(o.clips[1].transition.type, 'fade');
+  assert.equal(o.clips[2].transition.type, 'cut'); // ya tenía transición
+  assert.equal(o.clips[0].transition, undefined); // el primer clip no lleva
+  assert.equal(o.audio.music.volume, 0.5);
+  assert.equal(o.audio.music.duck, true);
+  assert.deepEqual(validateTimeline(o), []);
+  assert.ok(changes.length > 3);
+  assert.equal(t.clips[1].fx, undefined); // no muta la original
+  const co = captionOpts(o);
+  assert.equal(co.font, 'Georgia');
+  assert.equal(co.primary, '&H007A56E8'); // #E8567A -> BGR
+  assert.equal(captionOpts(o, 'Arial').font, 'Arial'); // --font pisa
+  assert.deepEqual(applyStyle(t, undefined).changes, []);
+  assert.match(validateVideoStyle({ grade: 'rosa' })[0], /grade/);
+  assert.match(validateVideoStyle({ captions: { font: "a'b" } })[0], /tipografía/);
+  assert.match(validateVideoStyle({ inventado: 1 })[0], /desconocido/);
+  assert.throws(() => applyStyle(t, { zoom: 'zzz' }), /inválido/);
+  // timeline a mano con tipografía peligrosa: se ignora
+  assert.equal(captionOpts({ style: { captions: { font: 'x,y' } } }).font, undefined);
+  // el ejemplo de la tienda trae un bloque video válido
+  const r = loadVideoStyle('tienda-regalos', join(here, '..', '..', '..'));
+  assert.deepEqual(validateVideoStyle(r.video), []);
+  assert.throws(() => loadVideoStyle('no-existe', join(here, '..', '..', '..')), /no encuentro/);
 });

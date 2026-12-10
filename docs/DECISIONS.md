@@ -211,3 +211,38 @@
 
 - **Decisión:** `fx.focus` (recorte a región) y `fx.clicks` (marco amarillo de 0,6 s) para clips de video, con ffmpeg (`crop` y `drawbox`). `RENDER_REV` pasa a 8. Gratis y local.
 - **Límites:** coordenadas manuales, sin seguimiento del cursor ni zoom animado (el filtro `crop` no anima su tamaño); resaltado cuadrado. Se mira un fotograma antes de dar por bueno el resultado.
+## ADR-030 — Plantilla de guion por tramo y dos estructuras más (2026-12-10)
+
+- **Decisión:** `hooks-and-structures.md` suma las estructuras «historia corta» y «escena» y un formato de guion por tramo (tiempo, visual con archivo e `in`–`out`, audio, texto en pantalla). Redactado desde cero; sin texto de terceros.
+- **Límite:** todo son hipótesis editoriales, sin cifras de rendimiento. «Historia» exige hechos confirmados por el cliente.
+## ADR-029 — Hoja de ritmo de una edición de referencia (2026-12-10)
+
+- **Contexto:** comparado con `coreyhaines31/marketingskills` (MIT), que trae una referencia para descomponer una edición en una hoja de ritmo, nos faltaba esa receta. Nuestro `av-breakdown` mide piezas propias con métricas; no arma una receta aplicable a material nuevo.
+- **Decisión:** skill propia `edit-reference` en `marketing-video`, escrita desde cero (no se copia texto del repositorio comparado). Usa `catalog`, `frames` y `transcribe`; exige puerta de aprobación; traduce la receta a parámetros del timeline y a `brand.video`.
+- **Límites:** solo archivos locales que la persona ya tiene, nunca descarga. Lo que se ve a ojo se rotula. Que la receta rinda se mide después con `registry`.
+- **Evals:** 4 casos de disparo y 2 de honestidad. Con modelo gratuito (FreeLLMAPI, simulación): 4 de 4 y 2 de 2.
+## ADR-028 — Estilo de video por cliente (2026-12-10)
+
+- **Contexto:** el estilo de edición se decidía pieza por pieza; `brand.visual` solo cubría portadas. Uso personal y local; sin servicio.
+- **Decisión:** bloque opcional `video` en `brand.json` (subtítulos, gradación, zoom de fotos, transición, música) y comando `timeline style`. Lo definido en `timeline.json` manda; el estilo solo rellena. Los subtítulos leen `timeline.style.captions`; `--font` los pisa.
+- **Límite:** es un punto de partida, no una medida de calidad. Las tipografías deben estar instaladas en el equipo que renderiza.
+## ADR-026 — Poda por alcance: menos skills, sin solapamiento (2026-12-10)
+
+- **Contexto:** el harness es exclusivo de redes sociales (ADR-006), pero ADR-008 había incorporado todo lo oficial de Anthropic, incluidas skills de CRM, reuniones y soporte. Llegó a 238 skills, con nombres repetidos entre plugins. Decisión del autor: preferir menos skills antes que más con solapamiento.
+- **Quitado** (nada se modificó; solo se dejó de incorporar, y `scripts/vendor.mjs` las omite al regenerar):
+  - `marketing-sales`: 35 skills de CRM, pipeline, cuentas, reuniones, rutina diaria, soporte y SEO web, más `performance-report`, `content-creation` y `draft-content` (duplicaban skills propias o de oficio). Quedan 22; se conserva `customer-escalation` porque `inbox-triager` y `social-sales-flow` la usan como derivación.
+  - Plugin `marketing-smb` completo (19 skills y `shared`): CRM, anuncios y SEO para negocios chicos, con solapamiento con lo propio.
+  - `marketing-research`: `analyze`, `explore-data`, `create-viz`, `data-visualization` y `build-dashboard` (datos genéricos).
+  - `marketing-social-craft`: `content-calendar` (hay una skill propia con el mismo nombre en `marketing-social`).
+- **Enrutador:** se quitaron las rutas a `ticket-triage` y `crm-hygiene-check`.
+- **Evidencia:** los 32 casos «no debe disparar» pasaron con modelo gratuito el 2026-12-10, así que la poda no responde a un fallo medido sino a alcance y tamaño de contexto.
+- **No se tocó:** `marketing-web` (tiene scripts con pruebas); queda como decisión aparte. Los conectores de `marketing-sales/.mcp.json` siguen igual.
+- **Reversible:** quitar los nombres de `OMIT` en `scripts/vendor.mjs` y regenerar desde los commits fijados.
+
+## ADR-027 — Skills MIT de marketingskills que cubren huecos de redes (2026-12-10)
+
+- **Origen:** `coreyhaines31/marketingskills`, licencia MIT (LICENSE leída), commit fijado `e3c5fbbd53ff`. Comparado en nombre y descripción contra las 57 skills de ese repositorio; el contenido solo se leyó al incorporar.
+- **Incorporadas** (en `marketing-sales`, sin modificar, hash por archivo): `sms` (WhatsApp y SMS: cuándo conviene y qué está permitido), `referrals` (referidos y afiliados), `offers` (diseño de la oferta y urgencia honesta) y `public-relations` (prensa y manejo de crisis).
+- **No incorporadas por solaparse con lo que ya hay:** `social` (posts, hilos y carruseles: `post-writer` y las skills por plataforma), `ab-testing` (`experimentation-and-ab-testing`), `influencer-marketing` (`ugc-and-influencer`), `marketing-psychology` (ya incorporada de otra fuente) y `lead-magnets` (`lead-magnets-and-funnels`). Si los evals muestran un hueco, se reconsideran.
+- **No incorporadas por alcance:** CRO, precios, paywalls, onboarding, signup, popups, churn, ASO, link building, SEO programático, schema, directorios y anuncios pagos.
+- **Revisión:** se buscó texto oculto (caracteres invisibles, comentarios HTML, instrucciones al modelo) en los 36 archivos; sin hallazgos. Eso no sustituye leerlas antes de usarlas.

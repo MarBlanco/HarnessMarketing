@@ -28,3 +28,6 @@ Decide cada plano y deja todo en `timeline.json`, el contrato que puede consumir
 ## Grabaciones de pantalla
 
 Para demos de apps o software: `fx.focus` recorta a la zona que importa y `fx.clicks` marca dónde se hace clic (ver `docs/VIDEO.md`). Las coordenadas se sacan mirando fotogramas con `frames`; no se infieren. Con material horizontal y salida vertical usar `fx.fit: "blur"` para no perder la región. Probar con `render --preview`.
+## Estilo de la marca
+
+Si el cliente tiene bloque `video` en `brand.json`, aplicalo antes de ajustar a mano: `node ${CLAUDE_PLUGIN_ROOT}/bin/video.mjs timeline style <timeline.json> --brand <cliente> --write`. Solo completa lo que el timeline no define. Revisá el resultado con `render --preview`: el estilo es un punto de partida, no un juicio de calidad.
