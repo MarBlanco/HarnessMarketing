@@ -25,7 +25,7 @@ No es un servicio ni un bot que publica por su cuenta. Prepara, revisa y deja li
 
 | Área | Qué entrega |
 |---|---|
-| **Estrategia y piezas** | Perfil de marca (con borrador desde el sitio web del cliente), conceptos de campaña para elegir, calendario, posts, carruseles, historias, guiones de video corto, metadatos de YouTube y mensajes de WhatsApp, cada uno según el contrato de su formato. |
+| **Estrategia y piezas** | Perfil de marca (con borrador desde el sitio web del cliente), conceptos de campaña para elegir, carruseles y citas en imagen con la marca del cliente, calendario, posts, carruseles, historias, guiones de video corto, metadatos de YouTube y mensajes de WhatsApp, cada uno según el contrato de su formato. |
 | **Revisión** | `content-review` con controles M1 a M8: estructura, afirmaciones y fuentes, voz, cumplimiento, búsqueda social, medición, originalidad y paquete para aprobar. |
 | **Ventas sociales** | Mensajes directos, seguimiento, respuesta a objeciones y secuencias, con avisos si falta una forma de decir que no, hay presión o se inventa un contacto previo. |
 | **Comunidad** | Respuestas a comentarios y mensajes en la voz del cliente, con triaje de bandeja. |
@@ -80,7 +80,7 @@ flowchart LR
 | `marketing-research` | Investigación y datos | 6 skills y un agente investigador de mercado. |
 | `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt. Ver su README. |
 
-En total: **156 skills, 13 agentes, 15 comandos, 18 contratos de formato y 8 hooks**.
+En total: **156 skills, 13 agentes, 17 comandos, 18 contratos de formato y 8 hooks**.
 
 ## Instalación
 

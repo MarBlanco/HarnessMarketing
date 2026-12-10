@@ -11,6 +11,8 @@ Todo gratis y local. Necesitás **ffmpeg** (incluye ffprobe), de código abierto
 
 ## Comandos útiles
 
+- **Láminas con la marca:** `card --text "Una *idea* por lámina" --out lamina.png` y `carousel --texts "uno|dos|tres" --outdir carpeta [--brand brand.json] [--format feed|square|story] [--footer "@marca"] [--bg foto.jpg]`. PNG de 1080x1350 (feed), 1080x1080 o 1080x1920, con colores y tipografía del bloque `visual` del perfil, palabra clave resaltada con *asteriscos*, contador «n/total» y un `carrusel.json` con el texto de cada lámina. Avisa si el contraste entre texto y fondo es menor a 4,5:1. Solo renderiza texto ya aprobado; no lo redacta.
+
 - **Plantillas desde fotos:** `timeline template <promo|reel|motion> --images a.jpg,b.jpg --out timeline.json [--texts "uno|dos"] [--cta "texto"] [--brand <id>]`. `promo` (2 a 8 fotos): 2,6 s por foto, transición suave y llamado a la acción al final. `reel` (3 a 12): cortes de 1,3 s con un deslizamiento cada tres fotos. `motion` (1 foto): zoom lento de 6 s. Arman un timeline válido; la música (con su licencia), `timeline style` y `timeline sfx-auto` se suman después. Son fotos: no se presentan como grabación.
 
 ```powershell
