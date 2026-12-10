@@ -28,3 +28,7 @@ Todo gratis y local; nada de servicios de pago ni descargas automáticas.
 Lista de lo agregado (subtítulos, efectos con tiempos, música con licencia) y lo que falta aprobar.
 
 Después de publicar (lo hace una persona): anotar el video en el registro con `registry add` (gancho, tipo de gancho, variante de portada, fecha) y cargar las métricas reales con `registry metrics`; `registry report` compara por gancho o portada y avisa cuando hay pocos datos.
+
+## Locución sin voz propia
+
+`node bin/video.mjs voice --text "..." --out voz.wav` genera una locución sintética local con las voces de Windows y se agrega como `audio.voiceover { src, synthetic: true }` (ver `docs/VIDEO.md`). Con música: `duck: false` y volumen bajo. Escucharla y rotularla como voz sintética al publicar.

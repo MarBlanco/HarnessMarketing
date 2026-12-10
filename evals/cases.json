@@ -1076,6 +1076,20 @@
       "prompt": "Respondé este comentario de un cliente en el reel: «¿cuánto sale?»",
       "instead": "community-replies",
       "plugin": "marketing-video"
+    },
+    {
+      "type": "trigger",
+      "expect": "fire",
+      "skill": "video-editor",
+      "prompt": "Grabé la pantalla de mi app mostrando cómo se crea una factura. Quiero acercar a la zona del botón y marcar dónde hago clic.",
+      "plugin": "marketing-video"
+    },
+    {
+      "type": "trigger",
+      "expect": "fire",
+      "skill": "video-finishing",
+      "prompt": "No quiero poner mi voz en el video. Generá una locución con una voz del sistema y mezclala con la música baja.",
+      "plugin": "marketing-video"
     }
   ]
 }
