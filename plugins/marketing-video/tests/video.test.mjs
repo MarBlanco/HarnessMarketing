@@ -527,3 +527,53 @@ test('registro: valida datos, no inventa métricas y no concluye con pocos datos
   assert.ok(MIN_PER_GROUP >= 5);
   assert.equal(report(reg, 'cover')[0].grupo, 'A');
 });
+
+test('locución: valida el timeline, mezcla en el render y avisa en el checklist', async () => {
+  const { validateVoiceOptions } = await import('../lib/voice.mjs');
+  const { buildChecklist } = await import('../lib/publish.mjs');
+  const QC = { info: { kind: 'video', width: 1080, height: 1920, videoCodec: 'h264', duration: 30, hasAudio: true }, loudness: { integrated: -14.2, truePeak: -2.5, range: 8 }, black: [], frozen: [] };
+  const t = sample();
+  t.audio.music = null;
+  t.audio.voiceover = { src: 'voz.wav', at: 0.3, volume: 1, synthetic: true };
+  assert.deepEqual(validateTimeline(t), []);
+  const { filter } = buildRender(t, { verifyFiles: false });
+  assert.match(filter, /adelay=300\|300,apad=whole_dur=/);
+  assert.match(filter, /amix=inputs=2/);
+  // con música, el ducking bajo locución no está soportado: se exige duck false
+  t.audio.music = { src: 'm.mp3', license: 'propia', volume: 0.12 };
+  assert.ok(validateTimeline(t).some((m) => /duck en false/.test(m)));
+  t.audio.music.duck = false;
+  assert.deepEqual(validateTimeline(t), []);
+  t.audio.voiceover = { src: '', at: -1, volume: 3, synthetic: 'si' };
+  const errs = validateTimeline(t).join('|');
+  for (const re of [/src faltante/, /at debe ser/, /volume entre/, /synthetic debe ser/]) assert.match(errs, re);
+  // checklist: la voz sintética se rotula y la grabada pide consentimiento
+  t.audio.voiceover = { src: 'voz.wav', synthetic: true };
+  const ck = buildChecklist({ qc: QC, timeline: t });
+  assert.match(ck.find((i) => i.id === 'voz').texto, /sintética/);
+  t.audio.voiceover = { src: 'yo.wav' };
+  assert.match(buildChecklist({ qc: QC, timeline: t }).find((i) => i.id === 'voz').texto, /consentimiento/);
+  // opciones de síntesis
+  assert.deepEqual(validateVoiceOptions({ text: 'hola', rate: 0 }), []);
+  assert.ok(validateVoiceOptions({ text: ' ' }).length);
+  assert.ok(validateVoiceOptions({ text: 'x'.repeat(4001) }).length);
+  assert.ok(validateVoiceOptions({ text: 'x', rate: 11 }).length);
+  assert.ok(validateVoiceOptions({ text: 'x', rate: 1.5 }).length);
+});
+
+test('locución: render real con una voz grabada y música baja (si hay ffmpeg)', { skip: !ff }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'locucion-'));
+  const run = (args) => spawnSync('ffmpeg', ['-y', '-v', 'error', ...args], { encoding: 'utf8' });
+  assert.equal(run(['-f', 'lavfi', '-i', 'testsrc=size=640x640:rate=1:duration=1', '-frames:v', '1', join(dir, 'a.png')]).status, 0);
+  assert.equal(run(['-f', 'lavfi', '-i', 'sine=frequency=300:duration=3', '-ar', '48000', join(dir, 'voz.wav')]).status, 0);
+  assert.equal(run(['-f', 'lavfi', '-i', 'sine=frequency=120:duration=6', '-ar', '48000', join(dir, 'musica.wav')]).status, 0);
+  const t = newTimeline({ project: 'locucion', platform: 'reels' });
+  t.clips = [{ id: 'a', type: 'image', src: 'a.png', duration: 2 }, { id: 'b', type: 'image', src: 'a.png', duration: 2 }];
+  t.audio.music = { src: 'musica.wav', volume: 0.12, duck: false, license: 'tono de prueba' };
+  t.audio.voiceover = { src: 'voz.wav', at: 0.2, synthetic: true };
+  writeFileSync(join(dir, 'timeline.json'), JSON.stringify(t));
+  const r = spawnSync('node', [cli, 'render', join(dir, 'timeline.json'), '--out', join(dir, 'out.mp4'), '--run', '--width', '270', '--fps', '10'], { encoding: 'utf8', timeout: 90000 });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  const vd = spawnSync('ffmpeg', ['-hide_banner', '-i', join(dir, 'out.mp4'), '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
+  assert.doesNotMatch(vd.stderr, /mean_volume: -91/); // no quedó en silencio
+});

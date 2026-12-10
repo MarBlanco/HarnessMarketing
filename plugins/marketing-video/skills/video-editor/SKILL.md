@@ -24,3 +24,7 @@ Decide cada plano y deja todo en `timeline.json`, el contrato que puede consumir
 - Transiciones con sentido: corte seco por defecto; `fade`/`dissolve` para paso de tiempo; `slide`/`wipe` para cambio de tema. Máximo una transición decorativa cada 3 cortes.
 - Gradación (`warm`, `cool`, `contrast`, `mono`) igual en todo el video para unificar fuentes distintas.
 - Lo que ffmpeg **no** hace aquí: gráficos animados, rastreo de caras, reencuadre automático inteligente. Decir qué se simplificó.
+
+## Locución
+
+Sin voz propia: `voice --text ... --out voz.wav` (voces de Windows, local y gratis) y `audio.voiceover` con `synthetic: true`. Escuchar el resultado antes de publicar; rotular la voz sintética. Con música: `duck: false` y volumen bajo.

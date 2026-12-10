@@ -163,12 +163,23 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
   let idx = t.clips.length;
   const mix = [];
   let voice = ca;
+  const vo = t.audio?.voiceover;
   const music = t.audio?.music;
+  if (vo) {
+    // Locución: se suma al audio de los clips. Con música, esta combinación no baja la música sola (el ducking bajo locución
+    // traba el grafo de ffmpeg; validateTimeline exige audio.music.duck en false y un volumen bajo).
+    if (t.audio?.denoise) { f.push(`[${voice}]afftdn=nf=-25[dn0]`); voice = 'dn0'; }
+    args.push('-protocol_whitelist', 'file', '-i', abs(vo.src));
+    const vi = idx++;
+    const at = Math.round((vo.at ?? 0) * 1000);
+    f.push(`[${vi}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${vo.volume ?? 1},adelay=${at}|${at},apad=whole_dur=${round(total)},atrim=0:${round(total)}[vn]`, `[${voice}][vn]amix=inputs=2:duration=first:dropout_transition=0:weights='1 1'[cvo]`);
+    voice = 'cvo';
+  }
   if (music) {
     args.push('-protocol_whitelist', 'file', '-stream_loop', '-1', '-i', abs(music.src));
     const mi = idx++;
     f.push(`[${mi}:a]atrim=0:${round(total)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=${music.volume ?? 0.25},afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1.2))}:d=1.2[m0]`);
-    if (music.duck !== false) {
+    if (music.duck !== false && !vo) {
       f.push(`[${ca}]asplit=2[vo][vsc]`, `[m0][vsc]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=350[md]`);
       voice = 'vo'; mix.push('md');
     } else mix.push('m0');
@@ -187,7 +198,7 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     f.push(`[${ai}:a]lowpass=f=900,highpass=f=80,volume=0.035,afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1))}:d=1[amb]`);
     mix.push('amb');
   }
-  if (t.audio?.denoise && voice === ca) { f.push(`[${voice}]afftdn=nf=-25[dn]`); voice = 'dn'; }
+  if (t.audio?.denoise && voice === ca && !vo) { f.push(`[${voice}]afftdn=nf=-25[dn]`); voice = 'dn'; }
   let alabel = voice;
   if (mix.length) {
     f.push(`[${voice}]${mix.map((m) => `[${m}]`).join('')}amix=inputs=${mix.length + 1}:duration=first:dropout_transition=0:weights='${['1', ...mix.map((m) => (m.startsWith('s') ? '0.7' : '1'))].join(' ')}'[mix]`);
