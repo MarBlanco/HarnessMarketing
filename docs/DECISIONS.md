@@ -219,3 +219,11 @@
 - **Evidencia:** los 32 casos «no debe disparar» pasaron con modelo gratuito el 2026-12-10, así que la poda no responde a un fallo medido sino a alcance y tamaño de contexto.
 - **No se tocó:** `marketing-web` (tiene scripts con pruebas); queda como decisión aparte. Los conectores de `marketing-sales/.mcp.json` siguen igual.
 - **Reversible:** quitar los nombres de `OMIT` en `scripts/vendor.mjs` y regenerar desde los commits fijados.
+
+## ADR-027 — Skills MIT de marketingskills que cubren huecos de redes (2026-12-10)
+
+- **Origen:** `coreyhaines31/marketingskills`, licencia MIT (LICENSE leída), commit fijado `e3c5fbbd53ff`. Comparado en nombre y descripción contra las 57 skills de ese repositorio; el contenido solo se leyó al incorporar.
+- **Incorporadas** (en `marketing-sales`, sin modificar, hash por archivo): `sms` (WhatsApp y SMS: cuándo conviene y qué está permitido), `referrals` (referidos y afiliados), `offers` (diseño de la oferta y urgencia honesta) y `public-relations` (prensa y manejo de crisis).
+- **No incorporadas por solaparse con lo que ya hay:** `social` (posts, hilos y carruseles: `post-writer` y las skills por plataforma), `ab-testing` (`experimentation-and-ab-testing`), `influencer-marketing` (`ugc-and-influencer`), `marketing-psychology` (ya incorporada de otra fuente) y `lead-magnets` (`lead-magnets-and-funnels`). Si los evals muestran un hueco, se reconsideran.
+- **No incorporadas por alcance:** CRO, precios, paywalls, onboarding, signup, popups, churn, ASO, link building, SEO programático, schema, directorios y anuncios pagos.
+- **Revisión:** se buscó texto oculto (caracteres invisibles, comentarios HTML, instrucciones al modelo) en los 36 archivos; sin hallazgos. Eso no sustituye leerlas antes de usarlas.
