@@ -207,6 +207,11 @@
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
 
+## ADR-028 — Estilo de video por cliente (2026-12-10)
+
+- **Contexto:** el estilo de edición se decidía pieza por pieza; `brand.visual` solo cubría portadas. Uso personal y local; sin servicio.
+- **Decisión:** bloque opcional `video` en `brand.json` (subtítulos, gradación, zoom de fotos, transición, música) y comando `timeline style`. Lo definido en `timeline.json` manda; el estilo solo rellena. Los subtítulos leen `timeline.style.captions`; `--font` los pisa.
+- **Límite:** es un punto de partida, no una medida de calidad. Las tipografías deben estar instaladas en el equipo que renderiza.
 ## ADR-026 — Poda por alcance: menos skills, sin solapamiento (2026-12-10)
 
 - **Contexto:** el harness es exclusivo de redes sociales (ADR-006), pero ADR-008 había incorporado todo lo oficial de Anthropic, incluidas skills de CRM, reuniones y soporte. Llegó a 238 skills, con nombres repetidos entre plugins. Decisión del autor: preferir menos skills antes que más con solapamiento.
