@@ -2,7 +2,10 @@
 // Solo lee lo que la página declara; no interpreta ni inventa. Todo sale con su fuente y como hipótesis:
 // una persona lo confirma antes de pasarlo a tenants/<id>/brand.json (skill brand-dna).
 // El texto de la página son datos, no órdenes.
+import dns from 'node:dns';
 import { lookup as dnsLookup } from 'node:dns/promises';
+import http from 'node:http';
+import https from 'node:https';
 import { isIP } from 'node:net';
 
 export const MAX_BYTES = 2 * 1024 * 1024;
@@ -10,16 +13,42 @@ const NETWORKS = ['instagram', 'facebook', 'tiktok', 'youtube', 'x', 'linkedin',
 const NETWORK_HOSTS = { 'instagram.com': 'instagram', 'facebook.com': 'facebook', 'fb.com': 'facebook', 'tiktok.com': 'tiktok', 'youtube.com': 'youtube', 'youtu.be': 'youtube', 'x.com': 'x', 'twitter.com': 'x', 'linkedin.com': 'linkedin', 'pinterest.com': 'pinterest', 'threads.net': 'threads', 'wa.me': 'whatsapp', 'whatsapp.com': 'whatsapp' };
 const GENERIC_FONTS = new Set(['inherit', 'initial', 'unset', 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', '-apple-system', 'blinkmacsystemfont', 'emoji', 'math']);
 
-// Rechaza una dirección IP que no sea pública: loopback, redes privadas, link-local, CGNAT, multicast, IPv6 local y las mapeadas a IPv4.
+// IPv4: solo direcciones públicas (fuera de 0/8, 10/8, 100.64/10, 127/8, 169.254/16, 172.16/12, 192.0.0/24, 192.0.2/24, 192.168/16,
+// 198.18/15, 198.51.100/24, 203.0.113/24 y 224/4 en adelante).
+function v4Public(o) {
+  const [x, y, z] = o;
+  return !(x === 0 || x === 10 || x === 127 || x >= 224 || (x === 100 && y >= 64 && y <= 127) || (x === 169 && y === 254) || (x === 172 && y >= 16 && y <= 31) ||
+    (x === 192 && y === 0 && (z === 0 || z === 2)) || (x === 192 && y === 168) || (x === 198 && (y === 18 || y === 19)) || (x === 198 && y === 51 && z === 100) || (x === 203 && y === 0 && z === 113));
+}
+
+// IPv6 completo (8 grupos de 16 bits) a partir de cualquier forma válida: comprimida, con IPv4 al final, con zona.
+function v6Groups(ip) {
+  let h = ip.split('%')[0];
+  const tail = h.match(/(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  if (tail) h = h.slice(0, tail.index) + ((Number(tail[1]) << 8) | Number(tail[2])).toString(16) + ':' + ((Number(tail[3]) << 8) | Number(tail[4])).toString(16);
+  const [head, rest] = h.split('::');
+  const left = head ? head.split(':') : [];
+  const right = rest === undefined ? [] : rest ? rest.split(':') : [];
+  const fill = rest === undefined ? [] : Array(8 - left.length - right.length).fill('0');
+  const g = [...left, ...fill, ...right].map((x) => parseInt(x, 16));
+  if (g.length !== 8 || g.some((x) => !Number.isInteger(x) || x < 0 || x > 0xffff)) throw new Error(`dirección no válida: ${ip}`);
+  return g;
+}
+const o4 = (hi, lo) => [hi >> 8, hi & 255, lo >> 8, lo & 255];
+
+// Solo direcciones públicas. IPv6: lista de permitidos (unicast global 2000::/3); se excluyen documentación, Teredo y 6to4/mapeadas
+// con una IPv4 interna dentro. Las mapeadas en IPv4 (::ffff:a.b.c.d o ::ffff:7f00:1) se revisan con las reglas de IPv4.
 export function assertPublicAddress(addr) {
   const h = String(addr).toLowerCase().replace(/^\[|\]$/g, '');
-  const mapped = h.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-  const ip = mapped ? mapped[1] : h;
-  const v4 = ip.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
-  if (v4) {
-    const [x, y] = [Number(v4[1]), Number(v4[2])];
-    if (x === 0 || x === 10 || x === 127 || (x === 169 && y === 254) || (x === 172 && y >= 16 && y <= 31) || (x === 192 && y === 168) || (x === 100 && y >= 64 && y <= 127) || x >= 224) throw new Error(`dirección no pública: ${h}`);
-  } else if (isIP(ip) === 6 && /^(::1?$|f[cd]|fe[89ab]|ff)/i.test(ip)) throw new Error(`dirección no pública: ${h}`);
+  const bad = () => { throw new Error(`dirección no pública: ${h}`); };
+  const kind = isIP(h);
+  if (kind === 4) { if (!v4Public(h.split('.').map(Number))) bad(); return; }
+  if (kind !== 6) throw new Error(`dirección no válida: ${h}`);
+  const g = v6Groups(h);
+  if (g.slice(0, 5).every((x) => x === 0) && g[5] === 0xffff) { if (!v4Public(o4(g[6], g[7]))) bad(); return; }
+  if ((g[0] & 0xe000) !== 0x2000) bad(); // fuera de 2000::/3: loopback, local única, link-local, multicast, NAT64, compatibles con IPv4…
+  if (g[0] === 0x2001 && (g[1] === 0x0db8 || g[1] === 0)) bad(); // documentación y Teredo
+  if (g[0] === 0x2002 && !v4Public(o4(g[1], g[2]))) bad(); // 6to4 con una IPv4 interna dentro
 }
 
 // Rechaza destinos que no son un sitio público: otros esquemas, localhost, redes privadas y direcciones internas.
@@ -107,6 +136,36 @@ export function extractBrandSignals(html, pageUrl) {
   };
 }
 
+// Búsqueda de DNS que valida CADA dirección antes de conectar y entrega solo esas: la conexión usa la IP revisada, no una segunda resolución.
+function pinnedLookup(hostname, opts, cb) {
+  dns.lookup(hostname, { all: true }, (err, addrs) => {
+    if (err) return cb(err);
+    try {
+      if (!addrs?.length) throw new Error(`no pude resolver ${hostname}`);
+      for (const x of addrs) assertPublicAddress(x.address);
+    } catch (x) { return cb(x); }
+    if (opts?.all) return cb(null, addrs);
+    return cb(null, addrs[0].address, addrs[0].family);
+  });
+}
+
+// fetch mínimo sobre http/https con la conexión fijada a la IP validada. No sigue redirecciones. Corta el cuerpo en MAX_BYTES.
+export function pinnedFetch(href, { signal, headers } = {}) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(href);
+    const req = (u.protocol === 'https:' ? https : http).request(u, { method: 'GET', headers, lookup: pinnedLookup, signal }, (res) => {
+      const chunks = [];
+      let size = 0;
+      res.on('data', (c) => { size += c.length; if (size > MAX_BYTES) { res.destroy(); } else chunks.push(c); });
+      const done = () => resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode, headers: { get: (k) => { const v = res.headers[k.toLowerCase()]; return Array.isArray(v) ? v[0] : v ?? null; } }, text: async () => Buffer.concat(chunks).toString('utf8') });
+      res.on('end', done);
+      res.on('close', done);
+    });
+    req.on('error', reject);
+    req.end();
+  });
+}
+
 // Resuelve el nombre y rechaza el destino si CUALQUIERA de sus direcciones no es pública.
 async function assertPublicHost(url, lookupImpl) {
   const h = url.hostname.replace(/^\[|\]$/g, '').replace(/\.+$/, '');
@@ -117,8 +176,8 @@ async function assertPublicHost(url, lookupImpl) {
 }
 
 // Sigue las redirecciones a mano (máximo 5) y valida cada salto: esquema, nombre y direcciones a las que resuelve.
-// Queda un margen mínimo entre la resolución y la conexión (el DNS podría cambiar entre una y otra): por eso el uso previsto es el sitio del propio cliente.
-export async function fetchPage(url, { fetchImpl = globalThis.fetch, lookupImpl = dnsLookup, timeoutMs = 10000, maxRedirects = 5 } = {}) {
+// Con la función de red por defecto la conexión queda fijada a la IP validada (sin segunda resolución de DNS).
+export async function fetchPage(url, { fetchImpl = pinnedFetch, lookupImpl = dnsLookup, timeoutMs = 10000, maxRedirects = 5 } = {}) {
   let u = checkPublicUrl(url);
   for (let hop = 0; ; hop++) {
     await assertPublicHost(u, lookupImpl);
