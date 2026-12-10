@@ -9,6 +9,7 @@
 //   node bin/video.mjs captions from-srt <archivo.srt> --out <captions.json>
 //   node bin/video.mjs captions export <timeline.json> --format srt|vtt|ass --out <archivo> [--font Arial]
 //   node bin/video.mjs timeline new --project <nombre> --platform reels|tiktok|shorts|stories|feed|horizontal --out <timeline.json>
+//   node bin/video.mjs timeline template <promo|reel|motion> --images a.jpg,b.jpg --out <timeline.json> [--texts "uno|dos"] [--cta "texto"] [--brand <id>]   plantilla desde fotos
 //   node bin/video.mjs timeline validate <timeline.json>
 //   node bin/video.mjs timeline stats <timeline.json>
 //   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run] [--final] [--width 720] [--threads 2]
@@ -52,6 +53,7 @@ import { makeCover, makeCoverAB } from '../lib/cover.mjs';
 import { checkMaterial, infoFromDisk } from '../lib/material.mjs';
 import { checkLegibility } from '../lib/legibility.mjs';
 import { addEntry, addMetrics, emptyRegistry, METRICS, renderReport, report as registryReport } from '../lib/registry.mjs';
+import { TEMPLATE_KINDS, buildTemplate } from '../lib/templates.mjs';
 import { kokoroAvailable, listKokoroVoices, listVoices, speechRanges, synthesize, synthesizeKokoro } from '../lib/voice.mjs';
 import { applyStyle, captionOpts, loadVideoStyle } from '../lib/style.mjs';
 import { hookVariant } from '../lib/variants.mjs';
@@ -135,6 +137,22 @@ async function main() {
       if (!opt('--out')) die('Uso: timeline new --project <nombre> --platform <p> --out <timeline.json>');
       writeOut(opt('--out'), JSON.stringify(newTimeline({ project: opt('--project'), platform: opt('--platform', 'reels') }), null, 2));
       return console.log(`creado ${opt('--out')}`);
+    }
+    if (sub === 'template') {
+      const kind = positional(2)[0];
+      if (!kind || !opt('--images') || !opt('--out')) die('Uso: timeline template <' + TEMPLATE_KINDS.join('|') + '> --images a.jpg,b.jpg --out <timeline.json> [--project <nombre>] [--platform reels] [--texts "uno|dos"] [--cta "texto"] [--brand <id-del-cliente|brand.json>]');
+      let r;
+      try {
+        r = buildTemplate(kind, { images: opt('--images').split(','), project: opt('--project', kind), platform: opt('--platform', 'reels'), texts: opt('--texts', '').split('|'), cta: opt('--cta') });
+        if (opt('--brand')) {
+          const b = loadVideoStyle(opt('--brand'));
+          if (b.video) r.timeline = applyStyle(r.timeline, b.video).timeline;
+          else r.notes.unshift(`la marca (${b.file}) no tiene bloque video: se dejó el estilo por defecto`);
+        }
+      } catch (x) { die(x.message); }
+      writeOut(opt('--out'), JSON.stringify(r.timeline, null, 2));
+      console.log(`plantilla ${kind} -> ${opt('--out')} (${r.timeline.clips.length} clips)\n- ` + r.notes.join('\n- '));
+      return;
     }
     const file = positional(2)[0];
     if (!file) die('Pasá el timeline.json');

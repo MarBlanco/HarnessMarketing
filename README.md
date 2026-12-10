@@ -11,7 +11,7 @@
 
 > Video de presentación (46 s, [guion](docs/demo/guion.md)). Video vertical de 46 s, con música original, efectos y subtítulos, sin locución. Se hizo con el propio módulo `marketing-video` (ffmpeg, sin servicios de pago): lo que muestra sale del repositorio y de comandos reales. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
 
-**English summary.** Marketing-Harness is an open-source (Apache-2.0) set of Claude Code plugins for **social media marketing**: it drafts, reviews and prepares posts, short videos, replies and sales messages for Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest and Reddit, for any brand and language. Brand profiles live in one JSON file per client, every format has a contract, an independent reviewer checks each piece, and a hook blocks publishing, sending or spending without explicit human approval. It includes 154 skills, 13 agents, a free local video editor (ffmpeg) and strict license tracking for all third-party content. Documentation is in Spanish; skills output follows each client's `locale`.
+**English summary.** Marketing-Harness is an open-source (Apache-2.0) set of Claude Code plugins for **social media marketing**: it drafts, reviews and prepares posts, short videos, replies and sales messages for Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest and Reddit, for any brand and language. Brand profiles live in one JSON file per client, every format has a contract, an independent reviewer checks each piece, and a hook blocks publishing, sending or spending without explicit human approval. It includes 156 skills, 13 agents, a free local video editor (ffmpeg) and strict license tracking for all third-party content. Documentation is in Spanish; skills output follows each client's `locale`.
 
 ---
 
@@ -25,7 +25,7 @@ No es un servicio ni un bot que publica por su cuenta. Prepara, revisa y deja li
 
 | Área | Qué entrega |
 |---|---|
-| **Estrategia y piezas** | Perfil de marca, calendario, posts, carruseles, historias, guiones de video corto, metadatos de YouTube y mensajes de WhatsApp, cada uno según el contrato de su formato. |
+| **Estrategia y piezas** | Perfil de marca (con borrador desde el sitio web del cliente), conceptos de campaña para elegir, calendario, posts, carruseles, historias, guiones de video corto, metadatos de YouTube y mensajes de WhatsApp, cada uno según el contrato de su formato. |
 | **Revisión** | `content-review` con controles M1 a M8: estructura, afirmaciones y fuentes, voz, cumplimiento, búsqueda social, medición, originalidad y paquete para aprobar. |
 | **Ventas sociales** | Mensajes directos, seguimiento, respuesta a objeciones y secuencias, con avisos si falta una forma de decir que no, hay presión o se inventa un contacto previo. |
 | **Comunidad** | Respuestas a comentarios y mensajes en la voz del cliente, con triaje de bandeja. |
@@ -80,7 +80,7 @@ flowchart LR
 | `marketing-research` | Investigación y datos | 6 skills y un agente investigador de mercado. |
 | `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt. Ver su README. |
 
-En total: **154 skills, 13 agentes, 15 comandos, 18 contratos de formato y 8 hooks**.
+En total: **156 skills, 13 agentes, 15 comandos, 18 contratos de formato y 8 hooks**.
 
 ## Instalación
 

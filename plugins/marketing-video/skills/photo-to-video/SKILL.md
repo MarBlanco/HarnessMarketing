@@ -12,3 +12,13 @@ description: Cuando el material son solo imágenes (sin clips de video), convert
 5. Transiciones suaves (`fade`/`dissolve` 0,3–0,5 s) o corte seco al ritmo; evitar una transición distinta por foto.
 6. Construir `timeline.json` con `video-editor`, subtítulos/sonido con `video-finishing`, control con `video-qc`. Todas las puertas de `video-producer` aplican.
 7. Honestidad: una foto con movimiento sigue siendo una foto; no se simula video ni se presenta como grabación. No se inventan imágenes.
+
+## Plantillas de arranque
+
+Para no armar el timeline a mano hay tres plantillas (el resto del proceso de arriba aplica igual: orden narrativo, permisos, control de calidad):
+
+- `node ${CLAUDE_PLUGIN_ROOT}/bin/video.mjs timeline template promo --images a.jpg,b.jpg,c.jpg --texts "uno|dos|tres" --cta "Escribinos" --brand <id> --out timeline.json`: promo de varias escenas (2,6 s por foto, transición suave, llamado a la acción al final).
+- `... template reel --images ...` (3 a 12 fotos): resumen de lo mejor, cortes de 1,3 s.
+- `... template motion --images una.jpg`: una foto con movimiento lento de zoom, 6 s.
+
+`--brand` aplica el bloque `video` del perfil (subtítulos, gradación, transición). La plantilla no pone música: sumala con su licencia o dejala en silencio. Después: `timeline sfx-auto`, `material-check`, `render`, `qc`.

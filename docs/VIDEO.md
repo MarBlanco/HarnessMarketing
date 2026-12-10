@@ -11,6 +11,8 @@ Todo gratis y local. Necesitás **ffmpeg** (incluye ffprobe), de código abierto
 
 ## Comandos útiles
 
+- **Plantillas desde fotos:** `timeline template <promo|reel|motion> --images a.jpg,b.jpg --out timeline.json [--texts "uno|dos"] [--cta "texto"] [--brand <id>]`. `promo` (2 a 8 fotos): 2,6 s por foto, transición suave y llamado a la acción al final. `reel` (3 a 12): cortes de 1,3 s con un deslizamiento cada tres fotos. `motion` (1 foto): zoom lento de 6 s. Arman un timeline válido; la música (con su licencia), `timeline style` y `timeline sfx-auto` se suman después. Son fotos: no se presentan como grabación.
+
 ```powershell
 node plugins/marketing-video/bin/video.mjs catalog clip1.mp4 foto1.jpg --json
 node plugins/marketing-video/bin/video.mjs timeline new --project demo --platform reels --out timeline.json

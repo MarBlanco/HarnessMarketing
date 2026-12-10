@@ -672,3 +672,35 @@ test('locución con Kokoro: valida opciones sin necesitar el modelo y sintetiza 
   const out = synthesizeKokoro('Hola, esto es una prueba.', join(dir, 'v.wav'), { voice: 'ef_dora' });
   assert.ok(existsSync(out) && statSync(out).size > 10000);
 });
+
+test('plantillas de fotos: promo, reel y motion arman un timeline válido sin captions pisados', async () => {
+  const { buildTemplate, TEMPLATE_KINDS } = await import('../lib/templates.mjs');
+  const { validateTimeline, totalDuration } = await import('../lib/timeline.mjs');
+  assert.deepEqual(TEMPLATE_KINDS, ['promo', 'reel', 'motion']);
+  const imgs = ['a.jpg', 'b.jpg', 'c.jpg'];
+  const promo = buildTemplate('promo', { images: imgs, texts: ['Uno', 'Dos', 'Tres'], cta: 'Escribinos' });
+  assert.deepEqual(validateTimeline(promo.timeline), []);
+  assert.equal(promo.timeline.clips[1].transition.type, 'smoothleft');
+  assert.equal(promo.timeline.clips[0].fx.zoom, 'in');
+  assert.equal(promo.timeline.clips[1].fx.zoom, 'out');
+  const caps = promo.timeline.captions;
+  for (let i = 1; i < caps.length; i++) assert.ok(caps[i].start >= caps[i - 1].end, 'los textos no se pisan');
+  assert.equal(caps.at(-1).style, 'cta');
+  assert.ok(caps.at(-1).end <= totalDuration(promo.timeline));
+  const reel = buildTemplate('reel', { images: [...imgs, 'd.jpg', 'e.jpg', 'f.jpg'] });
+  assert.deepEqual(validateTimeline(reel.timeline), []);
+  assert.equal(reel.timeline.clips[3].transition.type, 'whipleft');
+  assert.equal(reel.timeline.clips[1].transition.type, 'cut');
+  const motion = buildTemplate('motion', { images: ['a.jpg'], texts: ['Nuevo'] });
+  assert.equal(motion.timeline.clips[0].duration, 6);
+  assert.ok(motion.notes.some((n) => /fotos/i.test(n)));
+});
+
+test('plantillas: cantidades, nombres y rutas peligrosas se rechazan', async () => {
+  const { buildTemplate } = await import('../lib/templates.mjs');
+  assert.throws(() => buildTemplate('promo', { images: ['a.jpg'] }), /entre 2 y 8/);
+  assert.throws(() => buildTemplate('motion', { images: ['a.jpg', 'b.jpg'] }), /entre 1 y 1/);
+  assert.throws(() => buildTemplate('reel', { images: Array(13).fill('a.jpg') }), /entre 3 y 12/);
+  assert.throws(() => buildTemplate('otra', { images: ['a.jpg'] }), /desconocida/);
+  assert.throws(() => buildTemplate('promo', { images: ['a.jpg', "b'.jpg"] }), /comillas/);
+});
