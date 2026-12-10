@@ -12,7 +12,7 @@ export const RULES = [
   { skill: `marketing-video:video-producer`, why: 'producir o editar un video para redes', re: /\b(edit(a|ar|ame|en) (el |este |un |los |estos |mis )?(video|videos|reel|reels|clips)|(armame|armar|hace(me)?|haceme|crear?|producir) (un |el )?(video|reel|historia) (con|a partir de|de) (estas |mis |los |varios |unas )?(fotos|imagenes|videos|clips)|cortar (y unir|el video largo|este video)|unir (los |estos |varios )?(clips|videos)|montaje de (video|reel)|subtitulos? (para|del|de) (el |este |mi )?(video|reel)|timeline de (video|edicion)|sac(a|ar|ame) cortes de|videos? profesional(es)?)\b/ },
   { skill: `${S}:content-calendar`, why: 'calendario de contenido', re: /\b(calendario (de contenido|editorial)|grilla de contenido|plan semanal de posts)\b/ },
   { skill: `${C}:instagram-growth`, why: 'Instagram', re: /\b(instagram|reels?|stories|historias de ig)\b/ },
-  { skill: `${C}:tiktok-script`, why: 'TikTok', re: /\b(tiktok|tik tok)\b/ },
+  { skill: `${C}:tiktok-growth`, why: 'TikTok', re: /\b(tiktok|tik tok)\b/ },
   { skill: `${C}:youtube-publishing-and-metadata`, why: 'YouTube', re: /\b(youtube|shorts|miniatura|thumbnail)\b/ },
   { skill: `${C}:facebook-strategy`, why: 'Facebook', re: /\b(facebook|fan ?page|pagina de facebook)\b/ },
   { skill: `${S}:whatsapp-messages`, why: 'WhatsApp', re: /\b(whatsapp|plantilla de whatsapp|mensaje masivo)\b/ },

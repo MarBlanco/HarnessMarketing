@@ -4,7 +4,7 @@ Todo lo listado es copia **byte a byte, sin modificar** del commit indicado. El 
 
 | Plugin | Fuente | Licencia | Copyright | Commit | Unidades | Archivos |
 |---|---|---|---|---|---|---|
-| marketing-social-craft | social-media-skills/skills | MIT | Frank Heijdenrijk | `6e30eeb2f673` | 105 | 638 |
+| marketing-social-craft | social-media-skills/skills | MIT | Frank Heijdenrijk | `6e30eeb2f673` | 84 | 509 |
 | marketing-sales | anthropics/knowledge-work-plugins | Apache-2.0 | Anthropic, PBC (según el repositorio de origen) | `93a4bd1e3f6d` | 20 | 20 |
 | marketing-sales | anthropics/knowledge-work-plugins | MIT | Tribe AI | `93a4bd1e3f6d` | 11 | 17 |
 | marketing-sales | grayskripko/marketing-skills (plugins/marketing-psychology) | MIT | Sergey Skripko | `887b162a5756` | 5 | 37 |

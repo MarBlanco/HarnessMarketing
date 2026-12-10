@@ -265,3 +265,12 @@
 
 - **Decisión:** se elimina el plugin `marketing-web` (design-loop, frontend-design, guías de diseño web, SEO web, QA con navegador, agente qa-explorer y sus scripts): sirve para construir y probar aplicaciones web, no para redes sociales. El SEO de redes lo cubren `social-seo`, `instagram-seo` y `ai-search-optimization` de `marketing-social-craft`. Se quita también su prueba `web-scripts.test.mjs`.
 - **Se conserva** la entrada de `.gitleaksignore` de su ejemplo, porque el historial de git sigue conteniendo ese archivo.
+
+## ADR-036 — Poda de marketing-social-craft por solape y herramientas de pago (2026-12-10)
+
+- **Decisión:** se omiten 21 de las 105 skills de oficio (quedan 84), vía `OMIT` en `scripts/vendor.mjs`:
+  - **Herramientas de pago de terceros** (el harness es gratis y local): capcut, descript, opus-clip, heygen, synthesia, runway, kling, luma, veo-3, suno, flux, ideogram, nano-banana.
+  - **Solape con marketing-video**: ai-video, ai-voiceover, ai-music-and-sound, captions-and-clipping.
+  - **Solape con skills propias**: short-form-video-script, reels-script, tiktok-script (short-video-script y video-scriptwriter) y reply-and-comment-writer (community-replies).
+- **Se conserva** `canva` (conector activo, ADR-034) y el resto de skills de estrategia, formato y plataforma.
+- **Consecuencias:** la ruta de TikTok del router apunta a `tiktok-growth`; los casos de evals que usaban `tiktok-script` pasan a `short-video-script`. Quedan menciones sueltas de las skills quitadas en el texto de otras skills incorporadas (no se editan: son archivos sin modificar).

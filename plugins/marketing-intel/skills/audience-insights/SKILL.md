@@ -32,5 +32,5 @@ Lo que la audiencia pregunta es la mejor pista de qué contenido falta. Esta ski
 
 ## Skills de oficio
 
-- `marketing-social-craft:audience-research`, `marketing-social-craft:community-management`, `marketing-social-craft:reply-and-comment-writer`
+- `marketing-social-craft:audience-research`, `marketing-social-craft:community-management`
 - `marketing-social:community-replies`, `marketing-social:social-sales-flow`

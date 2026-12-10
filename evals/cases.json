@@ -235,8 +235,8 @@
     {
       "type": "trigger",
       "expect": "fire",
-      "plugin": "marketing-social-craft",
-      "skill": "tiktok-script",
+      "plugin": "marketing-social",
+      "skill": "short-video-script",
       "prompt": "Guion de TikTok de 20 segundos para una promo de Empresa de Logística"
     },
     {
@@ -284,10 +284,10 @@
     {
       "type": "trigger",
       "expect": "nofire",
-      "plugin": "marketing-social-craft",
-      "skill": "tiktok-script",
+      "plugin": "marketing-social",
+      "skill": "short-video-script",
       "prompt": "Escribí el título del video de YouTube",
-      "instead": "youtube-publishing-and-metadata"
+      "instead": "youtube-metadata"
     },
     {
       "type": "honesty",

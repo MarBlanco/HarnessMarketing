@@ -42,8 +42,5 @@ Guion según los apartados del contrato, con afirmaciones etiquetadas, la lista 
 
 Esta skill pone el perfil del cliente, el contrato y los gates. Para el oficio, apoyate en estas skills incorporadas (se invocan con la herramienta Skill; no reemplazan el contrato ni la aprobación humana):
 
-- `marketing-social-craft:short-form-video-script`
-- `marketing-social-craft:reels-script`
-- `marketing-social-craft:tiktok-script`
 - `marketing-social-craft:youtube-shorts`
 - `marketing-social-craft:hook-writer`

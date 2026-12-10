@@ -63,42 +63,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/ai-music-and-sound",
-      "to": "plugins/marketing-social-craft/skills/ai-music-and-sound",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/evals/evals.json",
-          "sha256": "f6908ddfe39de0dfaef75d4507f461f3e226032d10012311cea8d954a9da89ae"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/references/ai-music-2026-reality.md",
-          "sha256": "be3d5378507c958c53167f466f2a23b117f264811c1056f6b764ede0a5d63477"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/references/briefs-tools-and-licensing.md",
-          "sha256": "ee4bea88bc6a801d4372d318b0dd7ed84ccde5359283e3bb902ca981189a25c0"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/references/scope-and-connections.md",
-          "sha256": "3ef5251f3e77efc4cbffc3d87e251b174aac087bd14e59d579a90704118f5f6a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/references/the-score-framework.md",
-          "sha256": "668e1c32da07290a149141e3d8cac32d6b7369dc0233889d1a9ce0b662fd72ab"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-music-and-sound/SKILL.md",
-          "sha256": "ae1a24a68cdd528029e4433875df9e428561133fa29052e14c85a821b66957a9"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/ai-search-optimization",
       "to": "plugins/marketing-social-craft/skills/ai-search-optimization",
       "license": "MIT",
@@ -129,78 +93,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/ai-search-optimization/SKILL.md",
           "sha256": "5944ba05b68402c9a3a748813fbe326805dffbe9af390f1f2776c60d23044251"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/ai-video",
-      "to": "plugins/marketing-social-craft/skills/ai-video",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/evals/evals.json",
-          "sha256": "54684c2aea633d2f37e46c9ddec8319cb8d9755fe17c68a86454e1b7c645b73a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/references/routing-recipes.md",
-          "sha256": "9cbe3b5e195285a756908006707121eb46b505871d0062116e031743f9dff817"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/references/the-2026-video-toolbox.md",
-          "sha256": "e79730d4c1e36bb02d26afbf47b82e26b2676f8d0a751529edf6e63390c1ace9"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/references/the-brief-framework.md",
-          "sha256": "527404d464e9e3ceac808ec8e8cc8030ab7b30ebf4f1cf813a3768dfff16c60f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/references/tools-scope-and-disclosure.md",
-          "sha256": "bbe37d72402aaaf728ac25a105ca6ff5d06a50a019cc7a5a0753b421ff29adc1"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-video/SKILL.md",
-          "sha256": "fc7a1a8ad1ba6a5a5753ab82d26051681438ed6995f2678b02e5b4399c416272"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/ai-voiceover",
-      "to": "plugins/marketing-social-craft/skills/ai-voiceover",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/evals/evals.json",
-          "sha256": "6c4119fc3922bc6c59bd07f9d2a8ad84a7024aa6c48da1aa800ea0a28f078255"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/references/consent-disclosure-and-tools.md",
-          "sha256": "dc28a408b8534ae7b3ad1a849c2b03ec95799b7d934e4a37e1c766f070396f0e"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/references/elevenlabs-2026-capabilities.md",
-          "sha256": "efb1591ac53ef621d09c649033c9cb363d2ca837c2b750dc0d6808a288b04a2c"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/references/script-for-the-ear-and-recipes.md",
-          "sha256": "6e32f5d05cee3ff1f48a87f0c0e8cc14034058e976adaec3ce551415d40ad40c"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/references/the-voice-framework.md",
-          "sha256": "90166af0a684aab86922a0c435021e204d764e82ad666dac7ff879328c050163"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ai-voiceover/SKILL.md",
-          "sha256": "0b3e24972195eb1182f32e049e26fa5687a6ca5bdbf49c2933ad334aa671cf9e"
         }
       ]
     },
@@ -499,42 +391,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/capcut",
-      "to": "plugins/marketing-social-craft/skills/capcut",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/evals/evals.json",
-          "sha256": "9334495870695b5271115dbce2a34dfd5e91318f5773666f1682e8d5ff811c4a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/references/capcut-2026-reality.md",
-          "sha256": "66bfee9eecc4c54a9f47fea7bcf3417eb1936e0c6a086e154ba27fc3c4827d73"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/references/scope-and-connections.md",
-          "sha256": "85711cc4beb3da4cb537a151bef5e35bb45fe8cd119dc06cb91998d7703fe281"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/references/the-edits-framework.md",
-          "sha256": "4b8c513a26cdd7c0d54166e3c1dbc8f52ee805173eb7c184a2e0be03c426b9f6"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/references/workflows-and-templates.md",
-          "sha256": "f04405cb696f3dd955d6e3be1cb13d85129fb767afb8722293ae949bd77e5237"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/capcut/SKILL.md",
-          "sha256": "031582271d1eea41cc9b1768c7ea6f3f3f6231b7eb180546788f94e3de98901e"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/caption-writer",
       "to": "plugins/marketing-social-craft/skills/caption-writer",
       "license": "MIT",
@@ -569,42 +425,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/caption-writer/SKILL.md",
           "sha256": "95df354b2f18d07b0f47e44f7d9d4353b3c44e58797bac8cabc462da09f87f97"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/captions-and-clipping",
-      "to": "plugins/marketing-social-craft/skills/captions-and-clipping",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/evals/evals.json",
-          "sha256": "019224a939df63f33dc1c3684e50900251ffa41cb02f8420f0cbac8c4f06da27"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/references/clip-and-caption-recipes.md",
-          "sha256": "e1b1a006fb2ef5fe6c05d4fd14f5bdde5f7936d560f4878d686058ac6523cef3"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/references/clipping-tools-2026.md",
-          "sha256": "2ab5dd3883a81a499cf1755bc12bdaef2812011d88a044273143538125c0b93a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/references/repurposing-funnel-and-tools.md",
-          "sha256": "37cc9c28d5f13f3119a425db1a74200c8c80d48d04437821f4d446cb7d3ecae4"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/references/the-clip-framework.md",
-          "sha256": "bd126bea356d360511abd6b778b0eb1db7263e1faf288cfef3bc1e269ed132b6"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/captions-and-clipping/SKILL.md",
-          "sha256": "af9b584b98dc34c3ed25f742b3bc81de517a82358e313a2d81fb9bd2c07bf1ab"
         }
       ]
     },
@@ -1083,42 +903,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/descript",
-      "to": "plugins/marketing-social-craft/skills/descript",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/evals/evals.json",
-          "sha256": "c14468cb10aef5a31fd654a2a5dd24082ab4877ab59ec728d31b5af7e5d2ae93"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/references/descript-2026-reality.md",
-          "sha256": "4bd740d12568ee0eec58d66762d125b64923ac54bbb9b5c1dc681103db407354"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/references/scope-and-connections.md",
-          "sha256": "427ab2b44155b2a164be20f9afc8c2476f06fe3df8a5a57dace1c495e667fd3f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/references/the-words-framework.md",
-          "sha256": "f4c219fc025328c1e54003081204d39ead56aad40c470ad7eb7b688bb53eaa6f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/references/workflows-and-templates.md",
-          "sha256": "aeb7e229c89ae4dde87121af67a8ac500baf5c779dff0dd974d1a52cd826c71b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/descript/SKILL.md",
-          "sha256": "247e400beba38fb34f4b0c3de38bd76f8f590f25002d60f669cfd5438813b24d"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/design-and-templates",
       "to": "plugins/marketing-social-craft/skills/design-and-templates",
       "license": "MIT",
@@ -1371,42 +1155,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/flux",
-      "to": "plugins/marketing-social-craft/skills/flux",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/evals/evals.json",
-          "sha256": "8c2bc045423156ae6281893b1d57cbf51ff839e59287332b4e7edcc39812b425"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/references/flux-2026-reality.md",
-          "sha256": "c11afeb21178c793fe379166cac933dbecfa6492a0f1c9be49c386add495792e"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/references/prompt-patterns-and-templates.md",
-          "sha256": "d3e5f3f4d4552c7166f494d7494927145b770f91bb880fc6621b829b4377f786"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/references/scope-and-connections.md",
-          "sha256": "e0195b35c5752ef8991ecfb45860f3ed561983338a119146be24a496882b556b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/references/the-pixel-framework.md",
-          "sha256": "0fd838a9235a739c86e7db6199e5f4c5033c70688a3571acf2674a39fdd86b0a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/flux/SKILL.md",
-          "sha256": "c454b4dc52c0e52159f9d5992393cc526dc3eb6cc385a8a32070060e5f740a1a"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/goals-and-kpis",
       "to": "plugins/marketing-social-craft/skills/goals-and-kpis",
       "license": "MIT",
@@ -1479,42 +1227,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/heygen",
-      "to": "plugins/marketing-social-craft/skills/heygen",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/evals/evals.json",
-          "sha256": "d991868ac6cd42d077158464b76fa743afa9d2660f4c4e00ec74222faaa04b1b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/references/consent-disclosure-and-tools.md",
-          "sha256": "995fa632ce38346d41ad0c25ee600ed02ef388e0479a08c6f70399f432750df7"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/references/heygen-2026-capabilities.md",
-          "sha256": "84c94dd893767ebdfcf13c028088c7db55d453473d73efb9a0105c7193f03c48"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/references/script-and-setup-recipes.md",
-          "sha256": "9672c12f67e0bb05af357b6bcab892e297d4451942ffa3161e6bfb6012d45ea5"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/references/the-talk-framework.md",
-          "sha256": "49a6e579aba69003cd121c25b42f28a51dd6e7ce76a60ec57fb7e70e73123307"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/heygen/SKILL.md",
-          "sha256": "e78d16b73aaeb7b1ed718819aeabfc5e6ce55e4e9a720f996aa7c283977735b4"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/hook-writer",
       "to": "plugins/marketing-social-craft/skills/hook-writer",
       "license": "MIT",
@@ -1581,46 +1293,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/idea-generation-and-ideation/SKILL.md",
           "sha256": "64272a5af9743af7cbe0a38e3a5ea5a2cde95dea4831cdf94e7a4d0c4e0f1198"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/ideogram",
-      "to": "plugins/marketing-social-craft/skills/ideogram",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/evals/evals.json",
-          "sha256": "fda9cc5c2e9e12335529ec0cf0b233befab78bbc8e42e9764c0c0871844a39b1"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/references/app-editor-and-canvas.md",
-          "sha256": "9cef36642a6146fc3cc7f98761299a86d82e0cf142b7c174a575d3c8f1ae9933"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/references/examples.md",
-          "sha256": "a35b3206ed762f95e822d9a6719bbb08420483be246ac6b19ad905dc055fe172"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/references/json-prompting-and-layout.md",
-          "sha256": "a2303a66cb60bd35e17c0b182249373ef235ab470282282729e66ea834744f52"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/references/text-rendering-and-recipes.md",
-          "sha256": "e5837545771596529626ababd7d41d53158f5207f6a86c16848c84aef4296c38"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/references/when-and-how-to-prompt.md",
-          "sha256": "9d8882f7d4a3daa029198af4a231bff9386a26f1d58ab6cfa80f7eb9d811cc94"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/ideogram/SKILL.md",
-          "sha256": "19ae1d970e7b738452fe6f7eb964f49ddb22406dd3d6bab30900fb93cf217fe7"
         }
       ]
     },
@@ -1837,42 +1509,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/interactive-content/SKILL.md",
           "sha256": "78cfeace7a577d01561e7b74fd81b84bc9e272b5c438f2076401e8b0a8d1d0e1"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/kling",
-      "to": "plugins/marketing-social-craft/skills/kling",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/evals/evals.json",
-          "sha256": "58a23760eb07ebfa4963fa59f1d48a1185e4ba87622b6939e349f8981f84f968"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/references/kling-2026-capabilities.md",
-          "sha256": "8e96b691648e25bd17d6c6d8630ce40e157398caa3142b494a9f502c5e19e047"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/references/motion-and-multishot-recipes.md",
-          "sha256": "caad6ca1be560648a278cd7242ffce4ef47f3eb534d6654c11f09a70fafe87f3"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/references/scope-and-tools.md",
-          "sha256": "b594a456fdee44843df87013db0c1ba38edc26a378bf8870d17379ee4d258066"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/references/the-cuts-framework.md",
-          "sha256": "c50410342beb52cafb82f84c283b66f0257126a162f21f2ee6e5edaf5775f831"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/kling/SKILL.md",
-          "sha256": "771e5bbe1689a1b483b32f5512c2135ba9745ac108a1365ec566637d70896099"
         }
       ]
     },
@@ -2131,42 +1767,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/luma",
-      "to": "plugins/marketing-social-craft/skills/luma",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/evals/evals.json",
-          "sha256": "3c904c1cbdae811e187ccf9a91ebcd8849495b3be442a9e7801878f2e37c88a8"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/references/luma-2026-reality.md",
-          "sha256": "442c59e29f86654af9a694fe609efbc3a0227ea761c8180f7a26519e36fb67fb"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/references/scope-and-connections.md",
-          "sha256": "36c9b586db718c680bc746b1a962d9c17c41755739f762705b95c7ef2b0df030"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/references/shot-patterns-and-templates.md",
-          "sha256": "d9f9395796429fb77663b7c94326a2f750c0d89882fb9d47eebd96927545dd93"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/references/the-dream-framework.md",
-          "sha256": "c9f836a0cc504702cc31a4ed48837ec4cd52cf96a2d158575ab2359201395830"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/luma/SKILL.md",
-          "sha256": "05fff0550b403475891482045b1cfc38244728c63586ed04c5916522301f3f4f"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/meme-and-culture",
       "to": "plugins/marketing-social-craft/skills/meme-and-culture",
       "license": "MIT",
@@ -2197,78 +1797,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/meme-and-culture/SKILL.md",
           "sha256": "cb0ba4704fbced4093ae5ff89e31e3e28b46abd125a9f707891fd223836f31b5"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/nano-banana",
-      "to": "plugins/marketing-social-craft/skills/nano-banana",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/evals/evals.json",
-          "sha256": "6bee390482fb76720e363408aacb688d020a8a80065540aa2c3ad142eef3481e"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/references/examples.md",
-          "sha256": "5bb6af5e2c79d5dbea1f8c7bacbfc1d51aa9abeb49ebbc647d339dbb651f0df7"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/references/social-recipes.md",
-          "sha256": "c969168e8760734096fbc464d31da2b0b26e9e46041d06a7cef485a844ccf86a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/references/text-and-consistency.md",
-          "sha256": "910c840a61fb743c9cb674ea9421acc827da44e6eb41960c1c27041d0528c625"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/references/when-and-how-to-prompt.md",
-          "sha256": "8b6b8a4046d19dab0009e48b5fe6bc3303560af33253346c91d234e41699b3d8"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/nano-banana/SKILL.md",
-          "sha256": "24a607ac12da135150ecd292c1826a43c3619e510e50a7bd53584e92db717407"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/opus-clip",
-      "to": "plugins/marketing-social-craft/skills/opus-clip",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/evals/evals.json",
-          "sha256": "2711d01faa05f735f702fff92e6636b50389be44d0ef831f3a2c32206b5a3c11"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/references/opus-clip-2026-reality.md",
-          "sha256": "f3b2777f30426237b9ac52cfd56d2cf1e01fb75f5e0dbfa149903cb02caff2f8"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/references/scope-and-connections.md",
-          "sha256": "a5207c22992a72b3fcf5eb39da0300077ed608420eeacd514893c15ff9055bd9"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/references/the-clips-framework.md",
-          "sha256": "e95fd17bc5be8ad98dd18933dbaa17077d147088c40011448a7f9c476d914c22"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/references/workflows-and-templates.md",
-          "sha256": "312873e2d0f10798a21587c7acecfe17d5dfc50706611e768f0f8cf44f48c334"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/opus-clip/SKILL.md",
-          "sha256": "c7a730b73d0a02b1be1518636fa73a42356decf9bebb7265ec2fd93d4ac314d6"
         }
       ]
     },
@@ -2563,118 +2091,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/reels-script",
-      "to": "plugins/marketing-social-craft/skills/reels-script",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/evals/evals.json",
-          "sha256": "192e9448d1da964d5b09c5d26029c45fdaef7a2de9bbc7541ed726e47d392bf6"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/references/examples.md",
-          "sha256": "57e26a2e43a332fd8dd67db00b6018201460a77f751823166bafbc087aeab2ab"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/references/formats-and-audio.md",
-          "sha256": "e9851f43cb3d4c78a1d333fc20dc9106ed955051e73700e3fe6931eb9bb64b18"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/references/hooks-and-retention.md",
-          "sha256": "46ec76d6d10b26de181fd94bb3393ad70e4575d006dc60a42373513f1f856b1a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/references/reels-mechanics.md",
-          "sha256": "745c05ad9b9492bba7f47a3d0caaa7c8376347f3488740cbeb9dd2d149412dbb"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/references/veo-prompt-pack.md",
-          "sha256": "e97709a2bf864bec08eb5758f91d7e138d60d7802234eab511704e20ff39178b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reels-script/SKILL.md",
-          "sha256": "c3500e4bf9384f9d76cbe1a0043ae1b50b91fda498e6d8b1e3547c1546e1436a"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/reply-and-comment-writer",
-      "to": "plugins/marketing-social-craft/skills/reply-and-comment-writer",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/evals/evals.json",
-          "sha256": "59c41b7c30a87e8c927b77336d6bc023cbc65a15240131999f6038f45bec986f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/references/dms-hard-cases-and-safety.md",
-          "sha256": "0f430f3fbce9c6bf88c141b3a2bb921d828ff4ee3fd570f684a1a8857f287e64"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/references/examples.md",
-          "sha256": "6878d25d0e6a4c054fd0dc12e2f0104027df12d1b714c833b8228b7bcb9d52ca"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/references/replying-to-your-comments.md",
-          "sha256": "2f723cd0964eea829cd017ab4991f0be10af062466bad0e7ae3bc9169d5b5f82"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/references/strategic-commenting.md",
-          "sha256": "00b17a9e6632a2e43c217c1dc8db8a774bbb9e1c75d6fef479aefdc068d2dd7b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/reply-and-comment-writer/SKILL.md",
-          "sha256": "ba2e2a8f2c80d9985e6598ed01f20f923d6d3fdaa6ace5d7f629d56985103641"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/runway",
-      "to": "plugins/marketing-social-craft/skills/runway",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/evals/evals.json",
-          "sha256": "41cac9d13337fd51702d4e9a0b0553fa773c5eaa4bea00459aaed144b62993e7"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/references/control-recipes.md",
-          "sha256": "b04d59316c67f2a95e7b5f94b0b913a8f636f7b70f2edaf0f6f92ca318634b2e"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/references/runway-2026-capabilities.md",
-          "sha256": "ec50e35bc0d8e5d0a667b71ef634dac96c52c22d4e32a84a27bdc7d91e5502bd"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/references/scope-and-tools.md",
-          "sha256": "d24d1ee5a5e6c8b8bb3b17459a416483b33b16a6656f9ba92e71019210b78d7f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/references/the-shot-framework.md",
-          "sha256": "3b1c4f4b8a024f07137c4980fefdc6756a533c948bead25901ea8444199aeede"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/runway/SKILL.md",
-          "sha256": "fdf42e6dbd17b66a7f0a0a0f896d8cc17deeb9002ca3f08482dc85c6181c5950"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/scheduling-and-queue",
       "to": "plugins/marketing-social-craft/skills/scheduling-and-queue",
       "license": "MIT",
@@ -2777,42 +2193,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/seasonal-and-moment-marketing/SKILL.md",
           "sha256": "330a92e83fb3448746aa52e45a6d7a4568fcf6006e30d7f24959cbb1a12bdbc3"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/short-form-video-script",
-      "to": "plugins/marketing-social-craft/skills/short-form-video-script",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/evals/evals.json",
-          "sha256": "878a5ed3715d53fcad3173159f649dea48419224a52e33f8c5813ae8a726afb3"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/references/scope-and-connections.md",
-          "sha256": "ef9947b2a7681bd13aadf010e73d84535eeb8bee0d4e7f96245cc7c6558b82b2"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/references/script-anatomy-and-templates.md",
-          "sha256": "e768402b568a72f498b27d13b2c9cfa6339331b4f242de4290096699729c2d94"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/references/short-form-video-script-2026-reality.md",
-          "sha256": "fddac2a4a065f73b6c1704192fad29bc92459a9b847445fd20753fae7f0e58a0"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/references/the-watch-framework.md",
-          "sha256": "b5c433bf893110d0dcf5e1148b7f09fce61e52796c6332286531873a575fce9b"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/short-form-video-script/SKILL.md",
-          "sha256": "927833bf11f0213f8504b24b3cef25a9cbf4793922bacdb6b4f4e75afa5b1363"
         }
       ]
     },
@@ -3029,78 +2409,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/storytelling-and-narrative/SKILL.md",
           "sha256": "2f585e36c315f018c979968aa66db2cb205b6dcb912018fbf7607a7bddccbbb0"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/suno",
-      "to": "plugins/marketing-social-craft/skills/suno",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/evals/evals.json",
-          "sha256": "e33900a32f8d1583bb2fd96d8df9616ef5a296d1298ffd1ff4497623fc160c64"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/references/brief-patterns-and-templates.md",
-          "sha256": "74f49bdbc73ef87be9e669566eb7cee9956b40b5e9370d87595e59bfd226c46c"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/references/scope-and-connections.md",
-          "sha256": "ebff86e029720cfdc5ec96e386d196d16e6e5c109abb1e3a96dc752b7c429466"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/references/suno-2026-reality.md",
-          "sha256": "0fa43668b151931c8cf2c753fc91fa36be30d5bfea8b8e69e43e0578b6adecc6"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/references/the-track-framework.md",
-          "sha256": "6d05cfc31694e194273d6e9a808d27fc20c5bd023289c87f0141811269d9841f"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/suno/SKILL.md",
-          "sha256": "0d3cd23bae66ab4307ab7c242633c84f393ca4972e44e7a4f6234b356b164818"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/synthesia",
-      "to": "plugins/marketing-social-craft/skills/synthesia",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/evals/evals.json",
-          "sha256": "0641b45dbd9ce87a9a6dc37d7e120bbcfbf51a808c2c9c32bdeef9a619f23056"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/references/fit-and-templates.md",
-          "sha256": "ec3854beee5135a49a91c6ecf40d1d0d0aa2026d63c8e5bd6dd54261260db18d"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/references/scope-and-connections.md",
-          "sha256": "6baeca653ff824d400e69fa9784394fb63213397ac1b5d4a88f24a412babf75a"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/references/synthesia-2026-reality.md",
-          "sha256": "f009f2a3f39f469ea8fd8ec84d212505abd4585812ab6a615289e9fdf45d1667"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/references/the-human-framework.md",
-          "sha256": "5f7799e4e6542319f279456483e19a8251e286a286db669a5537f0304ae71d8c"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/synthesia/SKILL.md",
-          "sha256": "ab5167ac6a9d745ea2def268873bedb6d593ef88a305aa5e323b60537d2fb4d8"
         }
       ]
     },
@@ -3395,46 +2703,6 @@
     {
       "source": "social-media-skills/skills",
       "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/tiktok-script",
-      "to": "plugins/marketing-social-craft/skills/tiktok-script",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/evals/evals.json",
-          "sha256": "90e1602a3ec18b9ace3661b3e1ada6192966dbd0197164198bbece48064a6811"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/references/examples.md",
-          "sha256": "b2daddfc51863a2a1b1fefb25f1f4eef128bfc9caa62937a1d9253ecbaa76d47"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/references/formats-and-sound.md",
-          "sha256": "698b0a09d989b9f36bebab64d4f0a676ce68a636b40ae9ffb5ea4078e06e9f30"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/references/hooks-and-retention.md",
-          "sha256": "7a4c936152ddd36b48370ddcc672f0b4c926477ce8dbf7f8f42f58a0cc7d007c"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/references/tiktok-mechanics.md",
-          "sha256": "f8c4b589631646abacdc9f7527d32b4e14e732749853e06732d3977604ae0482"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/references/veo-prompt-pack.md",
-          "sha256": "b462e4af236725317355cd6f3fd4a94fba2cf16e937db9b1d67525716202c1ef"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/tiktok-script/SKILL.md",
-          "sha256": "a68710cd8df2d5ad3d5ac58932504447e385093f1269ce945ff3ff7bad512390"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
       "from": "skills/tiktok-video-publishing",
       "to": "plugins/marketing-social-craft/skills/tiktok-video-publishing",
       "license": "MIT",
@@ -3537,42 +2805,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/ugc-and-influencer/SKILL.md",
           "sha256": "14e44c07862bc017862e922ffa5329adb72336aeb600ccb1c6ee3d06af49588b"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/veo-3",
-      "to": "plugins/marketing-social-craft/skills/veo-3",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/evals/evals.json",
-          "sha256": "3032518290dbc9c99680dafbda312489acdb78439bdd642a04b8b70b3a7767f4"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/references/audio-and-camera.md",
-          "sha256": "2e1523b51e637a174b3c52473e27257952af346d74a6ad8b88d587b9b1570123"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/references/examples.md",
-          "sha256": "eb3a318c24e0df2bb2082217efcae7a65743e6f551510ec1e1a74e8c51b7f0de"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/references/inputs-length-and-recipes.md",
-          "sha256": "25bd7937d5239716a9921cd4071a39bb8110ff723826105e7927a16979a50149"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/references/when-and-how-to-prompt.md",
-          "sha256": "f1043771e5b9d039ba5a9b7d5f293b3f221ed0d5fa96355978bfe85cecbfa5e8"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/veo-3/SKILL.md",
-          "sha256": "7c422ce349814ba3b418a96fe3fb5084c0946431a6f06154189a3550b379a47c"
         }
       ]
     },

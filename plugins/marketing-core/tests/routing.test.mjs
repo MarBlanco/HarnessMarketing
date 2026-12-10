@@ -19,7 +19,7 @@ test('router: toda skill sugerida existe en algún plugin', () => {
 test('router: cada plataforma prioritaria enruta a su skill; máximo 3 sugerencias', () => {
   const has = (p, s) => route(p).some((r) => r.skill.endsWith(`:${s}`));
   assert.ok(has('Armá un reel para Instagram', 'instagram-growth'));
-  assert.ok(has('Guion para TikTok de 30 segundos', 'tiktok-script'));
+  assert.ok(has('Guion para TikTok de 30 segundos', 'tiktok-growth'));
   assert.ok(has('Título y miniatura para YouTube', 'youtube-publishing-and-metadata'));
   assert.ok(has('Post para la página de Facebook', 'facebook-strategy'));
   assert.ok(has('Plantilla de WhatsApp para recordatorio', 'whatsapp-messages'));
