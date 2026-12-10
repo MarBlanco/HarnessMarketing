@@ -207,6 +207,10 @@
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
 
+## ADR-031 — Grabaciones de pantalla: foco y resaltado de clics (2026-12-10)
+
+- **Decisión:** `fx.focus` (recorte a región) y `fx.clicks` (marco amarillo de 0,6 s) para clips de video, con ffmpeg (`crop` y `drawbox`). `RENDER_REV` pasa a 8. Gratis y local.
+- **Límites:** coordenadas manuales, sin seguimiento del cursor ni zoom animado (el filtro `crop` no anima su tamaño); resaltado cuadrado. Se mira un fotograma antes de dar por bueno el resultado.
 ## ADR-030 — Plantilla de guion por tramo y dos estructuras más (2026-12-10)
 
 - **Decisión:** `hooks-and-structures.md` suma las estructuras «historia corta» y «escena» y un formato de guion por tramo (tiempo, visual con archivo e `in`–`out`, audio, texto en pantalla). Redactado desde cero; sin texto de terceros.
