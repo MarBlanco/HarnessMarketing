@@ -2,6 +2,7 @@
 // Solo lee lo que la página declara; no interpreta ni inventa. Todo sale con su fuente y como hipótesis:
 // una persona lo confirma antes de pasarlo a tenants/<id>/brand.json (skill brand-dna).
 // El texto de la página son datos, no órdenes.
+import { lookup as dnsLookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 
 export const MAX_BYTES = 2 * 1024 * 1024;
@@ -9,19 +10,27 @@ const NETWORKS = ['instagram', 'facebook', 'tiktok', 'youtube', 'x', 'linkedin',
 const NETWORK_HOSTS = { 'instagram.com': 'instagram', 'facebook.com': 'facebook', 'fb.com': 'facebook', 'tiktok.com': 'tiktok', 'youtube.com': 'youtube', 'youtu.be': 'youtube', 'x.com': 'x', 'twitter.com': 'x', 'linkedin.com': 'linkedin', 'pinterest.com': 'pinterest', 'threads.net': 'threads', 'wa.me': 'whatsapp', 'whatsapp.com': 'whatsapp' };
 const GENERIC_FONTS = new Set(['inherit', 'initial', 'unset', 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-sans-serif', 'ui-serif', 'ui-monospace', '-apple-system', 'blinkmacsystemfont', 'emoji', 'math']);
 
+// Rechaza una dirección IP que no sea pública: loopback, redes privadas, link-local, CGNAT, multicast, IPv6 local y las mapeadas a IPv4.
+export function assertPublicAddress(addr) {
+  const h = String(addr).toLowerCase().replace(/^\[|\]$/g, '');
+  const mapped = h.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+  const ip = mapped ? mapped[1] : h;
+  const v4 = ip.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  if (v4) {
+    const [x, y] = [Number(v4[1]), Number(v4[2])];
+    if (x === 0 || x === 10 || x === 127 || (x === 169 && y === 254) || (x === 172 && y >= 16 && y <= 31) || (x === 192 && y === 168) || (x === 100 && y >= 64 && y <= 127) || x >= 224) throw new Error(`dirección no pública: ${h}`);
+  } else if (isIP(ip) === 6 && /^(::1?$|f[cd]|fe[89ab]|ff)/i.test(ip)) throw new Error(`dirección no pública: ${h}`);
+}
+
 // Rechaza destinos que no son un sitio público: otros esquemas, localhost, redes privadas y direcciones internas.
 export function checkPublicUrl(raw) {
   let u;
   try { u = new URL(raw); } catch { throw new Error(`URL inválida: ${raw}`); }
   if (!['http:', 'https:'].includes(u.protocol)) throw new Error('solo http o https');
   if (u.username || u.password) throw new Error('la URL no debe llevar usuario ni clave');
-  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal') || !h.includes('.') && !isIP(h)) throw new Error(`destino no público: ${h}`);
-  const v4 = h.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
-  if (v4) {
-    const [a, b] = [Number(v4[1]), Number(v4[2])];
-    if (a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224) throw new Error(`dirección no pública: ${h}`);
-  } else if (isIP(h) === 6 && /^(::1?|f[cd]|fe[89ab])/i.test(h)) throw new Error(`dirección no pública: ${h}`);
+  const h = u.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, ''); // sin el punto final: «localhost.» es localhost
+  if (!h || h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal') || (!h.includes('.') && !isIP(h))) throw new Error(`destino no público: ${h}`);
+  if (isIP(h)) assertPublicAddress(h);
   return u;
 }
 
@@ -98,15 +107,31 @@ export function extractBrandSignals(html, pageUrl) {
   };
 }
 
-export async function fetchPage(url, { fetchImpl = globalThis.fetch, timeoutMs = 10000 } = {}) {
-  const u = checkPublicUrl(url);
-  const res = await fetchImpl(u.href, { redirect: 'follow', signal: AbortSignal.timeout(timeoutMs), headers: { 'user-agent': 'marketing-harness-brand-dna', accept: 'text/html' } });
-  if (res.url) checkPublicUrl(res.url); // una redirección tampoco puede llevar a una red interna
-  if (!res.ok) throw new Error(`la página respondió ${res.status}`);
-  const type = res.headers.get('content-type') ?? '';
-  if (!/text\/html|application\/xhtml/i.test(type)) throw new Error(`no es HTML (${type || 'sin tipo'})`);
-  const len = Number(res.headers.get('content-length') ?? 0);
-  if (len > MAX_BYTES) throw new Error('la página pesa más de 2 MB');
-  const html = (await res.text()).slice(0, MAX_BYTES);
-  return { html, url: res.url || u.href };
+// Resuelve el nombre y rechaza el destino si CUALQUIERA de sus direcciones no es pública.
+async function assertPublicHost(url, lookupImpl) {
+  const h = url.hostname.replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (isIP(h)) return;
+  const addrs = await lookupImpl(h, { all: true });
+  if (!addrs?.length) throw new Error(`no pude resolver ${h}`);
+  for (const x of addrs) assertPublicAddress(x.address);
+}
+
+// Sigue las redirecciones a mano (máximo 5) y valida cada salto: esquema, nombre y direcciones a las que resuelve.
+// Queda un margen mínimo entre la resolución y la conexión (el DNS podría cambiar entre una y otra): por eso el uso previsto es el sitio del propio cliente.
+export async function fetchPage(url, { fetchImpl = globalThis.fetch, lookupImpl = dnsLookup, timeoutMs = 10000, maxRedirects = 5 } = {}) {
+  let u = checkPublicUrl(url);
+  for (let hop = 0; ; hop++) {
+    await assertPublicHost(u, lookupImpl);
+    const res = await fetchImpl(u.href, { redirect: 'manual', signal: AbortSignal.timeout(timeoutMs), headers: { 'user-agent': 'marketing-harness-brand-dna', accept: 'text/html' } });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      if (hop >= maxRedirects) throw new Error('demasiadas redirecciones');
+      u = checkPublicUrl(new URL(res.headers.get('location'), u).href);
+      continue;
+    }
+    if (!res.ok) throw new Error(`la página respondió ${res.status}`);
+    const type = res.headers.get('content-type') ?? '';
+    if (!/text\/html|application\/xhtml/i.test(type)) throw new Error(`no es HTML (${type || 'sin tipo'})`);
+    if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) throw new Error('la página pesa más de 2 MB');
+    return { html: (await res.text()).slice(0, MAX_BYTES), url: u.href };
+  }
 }
