@@ -46,11 +46,6 @@ for (const n of list(join(clones, KWP.dir, 'sales/skills'))) if (!already.has(n)
 for (const n of ['performance-report', 'seo-audit']) ANTH('marketing/skills/' + n, 'plugins/marketing-sales/skills/' + n, 'marketing');
 for (const n of list(join(clones, KWP.dir, 'customer-support/skills'))) ANTH('customer-support/skills/' + n, 'plugins/marketing-sales/skills/' + n, 'customer-support');
 // statistical-analysis y validate-data ya vienen en marketing-research (copia del harness propio).
-// Small Business: solo lo de marketing y venta; finanzas, nómina, impuestos y RR. HH. quedan fuera. Cada skill apunta a ../../shared.
-const SMB = ['social-content-engine', 'content-strategy', 'ad-manager', 'brand-style', 'canva-creator', 'outreach-composer', 'lead-finder', 'lead-triage', 'speed-to-lead', 'reactivate', 'review-reputation', 'seo-ai-visibility', 'crm-autopilot', 'grow-pipeline', 'growth-pulse', 'marketing-monday', 'ticket-deflector', 'inbox-manager', 'call-list'];
-const SMBLIC = { license: 'Apache-2.0', licenseFrom: 'LICENSE', licenseTo: 'plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt', copyright: AP };
-for (const n of SMB) units.push({ src: KWP, from: 'small-business/skills/' + n, to: 'plugins/marketing-smb/skills/' + n, ...SMBLIC });
-units.push({ src: KWP, from: 'small-business/shared', to: 'plugins/marketing-smb/shared', ...SMBLIC });
 // Conectores oficiales: copia de referencia, sin activar (el .mcp.json activo es propio y curado).
 for (const a of ['marketing', 'sales', 'customer-support']) {
   ANTH(a + '/.mcp.json', 'plugins/marketing-sales/connectors/' + a + '.mcp.json', a, { file: true });
@@ -73,6 +68,10 @@ for (const n of ['memory-policy']) own('plugins/harness-core/skills/' + n, 'plug
 
 // Datos de Anthropic: después del bloque propio, que reemplaza la carpeta entera de marketing-research.
 for (const n of ['analyze', 'explore-data', 'create-viz', 'data-visualization', 'build-dashboard']) ANTH('data/skills/' + n, 'plugins/marketing-research/skills/' + n, 'data');
+
+// ADR-013: poda por alcance (solo redes sociales). Se omiten al regenerar: CRM, reuniones, soporte, datos genéricos y duplicados.
+const OMIT = new Set([...'crm-hygiene-check log-activity update-opportunity pipeline-review team-pipeline forecast deal-review deal-signals deal-advance-gap deal-slip-scenario renewal-radar rep-context daily-briefing end-of-day weekly-wrap schedule-meeting call-prep call-summary account-plan account-tiering account-context route-lead ticket-triage kb-article inbox-sweep expansion-whitespace customer-health stakeholder-map setup draft-response customer-research seo-audit performance-report content-creation draft-content'.split(' ').map((n) => `plugins/marketing-sales/skills/${n}`), ...'analyze explore-data create-viz data-visualization build-dashboard'.split(' ').map((n) => `plugins/marketing-research/skills/${n}`), 'plugins/marketing-social-craft/skills/content-calendar']);
+for (let i = units.length - 1; i >= 0; i--) if (OMIT.has(units[i].to)) units.splice(i, 1);
 
 const sha = (p) => { let b = readFileSync(p); if (!/\.(png|jpe?g|gif|pdf|woff2?)$/i.test(p)) b = Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1'); return createHash('sha256').update(b).digest('hex'); }; // hash sin depender de CRLF/LF (git normaliza finales de línea)
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));

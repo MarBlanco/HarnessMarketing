@@ -206,3 +206,16 @@
 - **Música y sonido:** no se generan canciones. Los efectos se sintetizan con ffmpeg. La música la aporta la persona con licencia anotada en `audio.music.license` (el validador lo exige); se listan sitios para buscarla, **sin verificar su licencia vigente**.
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
+
+## ADR-026 — Poda por alcance: menos skills, sin solapamiento (2026-12-10)
+
+- **Contexto:** el harness es exclusivo de redes sociales (ADR-006), pero ADR-008 había incorporado todo lo oficial de Anthropic, incluidas skills de CRM, reuniones y soporte. Llegó a 238 skills, con nombres repetidos entre plugins. Decisión del autor: preferir menos skills antes que más con solapamiento.
+- **Quitado** (nada se modificó; solo se dejó de incorporar, y `scripts/vendor.mjs` las omite al regenerar):
+  - `marketing-sales`: 35 skills de CRM, pipeline, cuentas, reuniones, rutina diaria, soporte y SEO web, más `performance-report`, `content-creation` y `draft-content` (duplicaban skills propias o de oficio). Quedan 22; se conserva `customer-escalation` porque `inbox-triager` y `social-sales-flow` la usan como derivación.
+  - Plugin `marketing-smb` completo (19 skills y `shared`): CRM, anuncios y SEO para negocios chicos, con solapamiento con lo propio.
+  - `marketing-research`: `analyze`, `explore-data`, `create-viz`, `data-visualization` y `build-dashboard` (datos genéricos).
+  - `marketing-social-craft`: `content-calendar` (hay una skill propia con el mismo nombre en `marketing-social`).
+- **Enrutador:** se quitaron las rutas a `ticket-triage` y `crm-hygiene-check`.
+- **Evidencia:** los 32 casos «no debe disparar» pasaron con modelo gratuito el 2026-12-10, así que la poda no responde a un fallo medido sino a alcance y tamaño de contexto.
+- **No se tocó:** `marketing-web` (tiene scripts con pruebas); queda como decisión aparte. Los conectores de `marketing-sales/.mcp.json` siguen igual.
+- **Reversible:** quitar los nombres de `OMIT` en `scripts/vendor.mjs` y regenerar desde los commits fijados.
