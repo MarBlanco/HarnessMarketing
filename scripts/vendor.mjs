@@ -61,9 +61,6 @@ for (const n of list(join(clones, MSK.dir, 'plugins/marketing-psychology/skills'
 const OWNLIC = { license: 'Apache-2.0 (propio; terceros internos con su licencia en el árbol)', copyright: 'Martin Blanco' };
 const own = (from, to, extra = {}) => units.push({ src: OWN, root: ownRoot, from, to, ...OWNLIC, licenseFrom: 'LICENSE', licenseTo: 'plugins/' + to.split('/')[1] + '/licenses/apache-2.0-harness-propio.txt', ...extra });
 own('plugins/harness-research', 'plugins/marketing-research', { exclude: ['.claude-plugin', 'skills/campaign-plan', 'skills/competitive-brief'] });
-for (const n of ['design-loop', 'frontend-design', 'web-design-guidelines', 'seo', 'playwright-cli', 'chrome-devtools', 'web-qa', 'qa-explore']) own('plugins/harness-web/skills/' + n, 'plugins/marketing-web/skills/' + n);
-own('plugins/harness-web/agents/qa-explorer.md', 'plugins/marketing-web/agents/qa-explorer.md', { file: true });
-own('plugins/harness-web/scripts', 'plugins/marketing-web/scripts');
 // ADR-012: las skills y agentes de código (plan, work, review, spec, docs, code-reviewer, qa-verifier) no se incorporan; viven en harness-core.
 for (const n of ['memory-policy']) own('plugins/harness-core/skills/' + n, 'plugins/marketing-core/skills/' + n);
 

@@ -16,7 +16,6 @@ Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes soci
 | `marketing-intel` | Inteligencia de marketing | Busca contenido viral por nicho (YouTube por API oficial; Instagram y TikTok por carga manual), lo puntúa separando datos reales de estimados, lo analiza, lleva una biblioteca por cliente, radar de competidores y de tendencias, genera oportunidades originales con gate M8, mide las piezas propias de Instagram y TikTok frente a la propia cuenta (`own-performance`) atribuye conversaciones y ventas a cada pieza (`sales-attribution`) desarma videos propios en gancho, cortes y llamado a la acción (`av-breakdown`) y resume qué preguntan, objetan y necesitan los comentarios y mensajes de la cuenta (`audience-insights`) lleva el ciclo de hipótesis, medición y reglas aprobadas por una persona (`learning-loop`) y cruza productos, campañas y ventas del cliente para ver margen y retorno sin datos personales (`business-intel`). Ver `docs/FASE-C-INTELIGENCIA.md` |
 | `marketing-video` | Edición de video | Con imágenes o videos tuyos arma guion, plan, `timeline.json` neutro, subtítulos con palabra resaltada, efectos de sonido sintetizados, render con ffmpeg y control de calidad, con aprobación humana. Todo gratis y local; no genera video con IA. Ver `docs/VIDEO.md`. |
 | `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt: escriben su línea al inicio de la caja sin enviar. Ver su README |
-| `marketing-web` | Páginas y creatividades | Diseño, SEO, QA con navegador |
 
 ## Cómo funciona
 
@@ -38,7 +37,7 @@ claude plugin install marketing-social-craft@marketing-harness
 claude plugin install marketing-sales@marketing-harness
 ```
 
-Opcionales: `marketing-research`, `marketing-intel` y `marketing-web`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
+Opcionales: `marketing-research` y `marketing-intel`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
 
 Si ya tenés instalada otra copia de las mismas skills de redes sociales, desactivala para no cargarlas dos veces.
 

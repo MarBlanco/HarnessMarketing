@@ -260,3 +260,8 @@
 
 - **Decisión:** `marketing-sales/.mcp.json` queda con Canva (diseño de piezas). Se quitan los conectores de CRM, automatización de email, analítica y datos de ventas (HubSpot, Klaviyo, Amplitud, Intercom, Clay, Apollo, Supermetrics, Similarweb, Ahrefs, Notion): sus skills ya se podaron (ADR-026) y el uso es local, sin servicios de terceros por defecto. Las copias de referencia siguen en `connectors/`.
 - **`marketing-web`:** se mantiene (landing pages y creatividades para campañas de redes, con pruebas propias); si se quiere un harness solo de redes, es el siguiente candidato a salir.
+
+## ADR-035 — Se quita marketing-web (2026-12-10)
+
+- **Decisión:** se elimina el plugin `marketing-web` (design-loop, frontend-design, guías de diseño web, SEO web, QA con navegador, agente qa-explorer y sus scripts): sirve para construir y probar aplicaciones web, no para redes sociales. El SEO de redes lo cubren `social-seo`, `instagram-seo` y `ai-search-optimization` de `marketing-social-craft`. Se quita también su prueba `web-scripts.test.mjs`.
+- **Se conserva** la entrada de `.gitleaksignore` de su ejemplo, porque el historial de git sigue conteniendo ese archivo.

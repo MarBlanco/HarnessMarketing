@@ -37,12 +37,6 @@
       "category": "productivity"
     },
     {
-      "name": "marketing-web",
-      "description": "Páginas de destino y creatividades: design-loop, frontend-design, guías de diseño web, SEO, QA con navegador y agente qa-explorer. Del harness propio.",
-      "source": "./plugins/marketing-web",
-      "category": "productivity"
-    },
-    {
       "name": "marketing-intel",
       "description": "Inteligencia de marketing: busca contenido viral por nicho, lo puntúa con datos reales y estimados separados, lo analiza, lleva una biblioteca por cliente y genera oportunidades originales con aprobación humana.",
       "source": "./plugins/marketing-intel",
