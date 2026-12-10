@@ -9,7 +9,6 @@ Todo lo listado es copia **byte a byte, sin modificar** del commit indicado. El 
 | marketing-sales | anthropics/knowledge-work-plugins | MIT | Tribe AI | `93a4bd1e3f6d` | 11 | 17 |
 | marketing-sales | grayskripko/marketing-skills (plugins/marketing-psychology) | MIT | Sergey Skripko | `887b162a5756` | 5 | 37 |
 | marketing-research | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 19 |
-| marketing-web | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 10 | 47 |
 | marketing-core | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 1 |
 | marketing-sales | coreyhaines31/marketingskills | MIT | Corey Haines | `e3c5fbbd53ff` | 4 | 36 |
 

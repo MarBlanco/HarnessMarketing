@@ -144,15 +144,6 @@
         }
       ]
     },
-    "marketing-web": {
-      "version": "0.1.0",
-      "components": [
-        {
-          "type": "vendored",
-          "origin": "ver third-party.manifest.json"
-        }
-      ]
-    },
     "marketing-intel": {
       "version": "0.1.0",
       "components": [
