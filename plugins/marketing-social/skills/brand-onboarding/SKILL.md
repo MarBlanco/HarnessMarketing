@@ -14,6 +14,8 @@ Toda skill de este plugin se apoya en el perfil de marca del cliente. Sin perfil
 
 ## Proceso
 
+Si el cliente tiene sitio web público, corré antes `brand-dna`: deja un borrador con colores, tipografías, descripción y redes, con la fuente de cada dato. Aquí se confirma con el cliente y se completa lo que la web no dice (voz, público, límites).
+
 1. **Identidad.** Nombre, `id` (minúsculas, números y guiones), qué ofrece, a quién.
 2. **Mercado e idioma.** País(es), moneda, idioma y si usa voseo (campo `locale`). Anotá en `regulatoryNotes` solo áreas a revisar con un profesional; no afirmes qué dice la ley.
 3. **Voz.** Tono en 2–4 adjetivos, 3 cosas que sí hace, 3 que nunca hace, palabras prohibidas y frases propias. Pedí 3–5 piezas reales del cliente como muestra; si no hay, dejá `signaturePhrases` vacío y no inventes.

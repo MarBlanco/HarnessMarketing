@@ -8,6 +8,8 @@ const V = 'marketing-sales';
 const R = 'marketing-research';
 
 export const RULES = [
+  { skill: `${S}:brand-dna`, why: 'ADN de marca desde su sitio web', re: /\b(adn de (la )?marca|brand dna|colores y tipografias de (la|su) (web|marca|pagina)|analiz(a|ar|ame) (el|la|su) (sitio|web|pagina) (de|del) (la )?(marca|cliente))\b/ },
+  { skill: `${S}:campaign-concepts`, why: 'conceptos de campana para elegir', re: /\b(ideas de campana|conceptos de campana|propone(me|r)? (una |unas )?campanas?|que campana (hago|armamos|conviene))\b/ },
   { skill: `${S}:brand-onboarding`, why: 'perfil del cliente', re: /\b(nuevo cliente|alta de cliente|perfil de marca|onboarding de marca|brand\.json)\b/ },
   { skill: `marketing-video:video-producer`, why: 'producir o editar un video para redes', re: /\b(edit(a|ar|ame|en) (el |este |un |los |estos |mis )?(video|videos|reel|reels|clips)|(armame|armar|hace(me)?|haceme|crear?|producir) (un |el )?(video|reel|historia) (con|a partir de|de) (estas |mis |los |varios |unas )?(fotos|imagenes|videos|clips)|cortar (y unir|el video largo|este video)|unir (los |estos |varios )?(clips|videos)|montaje de (video|reel)|subtitulos? (para|del|de) (el |este |mi )?(video|reel)|timeline de (video|edicion)|sac(a|ar|ame) cortes de|videos? profesional(es)?)\b/ },
   { skill: `${S}:content-calendar`, why: 'calendario de contenido', re: /\b(calendario (de contenido|editorial)|grilla de contenido|plan semanal de posts)\b/ },

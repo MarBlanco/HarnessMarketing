@@ -62,6 +62,16 @@
         },
         {
           "type": "skill",
+          "name": "brand-dna",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
+          "name": "campaign-concepts",
+          "origin": "original"
+        },
+        {
+          "type": "skill",
           "name": "content-strategy",
           "origin": "original"
         },

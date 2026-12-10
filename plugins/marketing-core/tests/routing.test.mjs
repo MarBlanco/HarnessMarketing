@@ -24,6 +24,8 @@ test('router: cada plataforma prioritaria enruta a su skill; máximo 3 sugerenci
   assert.ok(has('Post para la página de Facebook', 'facebook-strategy'));
   assert.ok(has('Plantilla de WhatsApp para recordatorio', 'whatsapp-messages'));
   assert.ok(has('Cómo respondo a una objeción: es caro', 'handle-objection'));
+  assert.ok(has('Sacá el ADN de la marca desde su web', 'brand-dna'));
+  assert.ok(has('Proponeme ideas de campaña para el Día del Padre', 'campaign-concepts'));
   assert.equal(route('hola, ¿cómo estás?').length, 0);
   assert.ok(route('instagram tiktok youtube facebook whatsapp hashtags').length <= 3);
 });

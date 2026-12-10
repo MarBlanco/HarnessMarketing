@@ -290,3 +290,11 @@
 
 - **Decisión:** el video pasa a 9:16, 46 s, sin locución (la voz sintética no convenció). Se conservan la música original, los efectos de sonido suaves, las transiciones y los subtítulos. Se organiza en bloques: título fijo, ventana tipo terminal con tarjeta de vista previa y lista numerada con ítem activo, tomando la idea de un video de referencia local (solo su estructura, no su contenido ni su estilo). El generador sigue siendo `docs/demo/build-demo.mjs` y todo el contenido se lee del repositorio.
 - **Se conserva** el motor de voz (SAPI y Kokoro) como capacidad de `marketing-video`; solo deja de usarse en este video. Los cortes caen en el primer tiempo de la música (100 BPM, bloques de 2 compases).
+
+## ADR-040 — ADN de marca desde la web, conceptos de campaña y plantillas de video (2026-12-10)
+
+- **Origen de la idea:** Pomelli (Google Labs), un servicio cerrado sin API ni código: se toma solo la idea, reimplementada gratis y local. Nada de Pomelli se copia ni se redistribuye.
+- **`brand-dna` (marketing-social):** el script `bin/brand-dna.mjs` lee una página pública y devuelve colores, tipografías, títulos, descripción, redes y logo, cada uno con su fuente y como hipótesis. Completa a `brand-onboarding` (que valida el perfil y arma voz, público y límites); no lo reemplaza. Solo sitios públicos: rechaza localhost, redes privadas, esquemas distintos de http(s), credenciales en la URL y redirecciones a destinos internos. No resuelve el DNS, así que un dominio público que apunte a una dirección interna no se detecta; el uso es sobre el sitio del propio cliente.
+- **`campaign-concepts` (marketing-social):** tres conceptos para elegir antes del plan. Es el paso previo a `marketing-sales:campaign-plan` (Apache-2.0, sin modificar), que sigue armando el brief completo.
+- **Plantillas de video (marketing-video):** `timeline template promo|reel|motion` genera el timeline desde fotos y se apoya en `timeline style`, `sfx-auto` y los controles que ya existían.
+- **Fuera de alcance:** fotos de producto de estudio con un modelo de imágenes (no verificado que corra en el equipo) y animar con modelos de video generativos.
