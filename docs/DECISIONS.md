@@ -279,3 +279,9 @@
 
 - **Decisión:** README reescrito para quien lo descarga (qué hace, alcance, arquitectura, instalación, límites), resumen en inglés, `llms.txt` y palabras clave en `package.json` para que buscadores y asistentes lo encuentren. El video de presentación (`docs/demo/`) se genera con el propio `marketing-video` (script reproducible `build-demo.mjs`), en lugar de Remotion: Remotion usa una licencia propia que no es MIT ni Apache-2.0 y exige descargar dependencias; el repositorio solo incorpora material permisivo.
 - **Límites:** la locución es sintética (voz de Windows) y el script solo corre en Windows; todo lo que se ve en pantalla se lee del repositorio al generarlo.
+
+## ADR-038 — Motor de voz Kokoro como opción local (2026-12-10)
+
+- **Decisión:** `voice --engine kokoro` usa Kokoro-82M (pesos Apache-2.0, <https://huggingface.co/hexgrad/Kokoro-82M>) con `kokoro-onnx` (MIT, <https://github.com/thewh1teagle/kokoro-onnx>). Se instala fuera del repositorio (`.tts/`, ignorada por git): ni el modelo ni los paquetes se redistribuyen. Si no está instalado, se mantiene la voz de Windows.
+- **Alternativas descartadas:** Piper (código GPL-3.0); Qwen3-TTS (Apache-2.0, pero más pesado y orientado a GPU, no verificado en este equipo).
+- **Límites:** voces de español neutro o mexicano, sin clonación ni acento rioplatense; sigue siendo voz sintética. La calidad se juzgó por medición, no escuchando.

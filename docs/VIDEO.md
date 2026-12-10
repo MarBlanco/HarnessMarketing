@@ -34,6 +34,17 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - **Por clip**: `ramp` {`from`,`to`} (rampa de velocidad dentro de la toma; sin audio original), `hold` (congela el último cuadro hasta 5 s), `fx.reverse`, `fx.stabilize` (deshake), `fx.handheld` (cámara en mano simulada), `fx.glitch`, `fx.leak` (luz que se cuela, `true` o 0–1), `fx.lut` (archivo .cube gratuito), `fx.grade` `teal`, `cine` y `studio` (luz de estudio: sombras levantadas, contraste limpio y blancos neutros, sin viñeta), `fx.clarity` (contraste local) y `fx.pulse` (parpadeo corto de luz; `true` cerca del final del clip o el segundo exacto del clip).
 - **Locución local** (solo Windows): `voice --text "..." --out voz.wav [--voice "Microsoft Sabina Desktop"] [--rate -10..10]` genera una voz sintética con las voces que ya trae el sistema (SAPI); no descarga nada, no usa red. `voice --list` muestra las voces instaladas. Se suma al timeline como `audio.voiceover { src, at, volume, synthetic: true }`. Es voz sintética: rotularla donde la plataforma lo pida (el checklist de publicación lo recuerda). Con música: `voice --ranges voz.wav` mide los tramos con voz; copiarlos a `audio.voiceover.speech` y la música baja a un quinto solo mientras habla (sin sidechain). Sin `speech`, poner `audio.music.duck: false` y volumen bajo (0,1–0,15). En otros sistemas, generar la locución con otra herramienta y pasarla como `audio.voiceover.src`. Las voces de Windows suenan robóticas: sirven para guía y borradores, no para reemplazar una voz humana.
 - **Grabaciones de pantalla** (solo videos): `fx.focus` `{ x, y, w, h }` recorta a una región del cuadro de origen (fracciones de 0 a 1, ancho y alto de al menos 0,1) antes de ajustar al formato; con `fx.fit: "blur"` la región queda completa sobre un fondo desenfocado. `fx.clicks` `[{ at, x, y }]` (hasta 20) dibuja un marco amarillo de 0,6 s en ese punto del cuadro de salida. Las coordenadas las pone la persona mirando el video: no hay seguimiento automático del cursor y el resaltado es un cuadrado, no un círculo.
+- **Voz de mejor calidad (Kokoro, opcional):** `voice --engine kokoro --text "..." --out voz.wav [--voice ef_dora|em_alex|em_santa] [--speed 0.5..1.5]`. Kokoro-82M (pesos Apache-2.0) corre en CPU, sin red, con voces en español neutro o mexicano; no clona voces ni tiene acento argentino. Instalación local, fuera del repositorio (carpeta `.tts/`, ignorada por git; con `MARKETING_TTS_DIR` se cambia):
+
+  ```powershell
+  py -3.10 -m venv .tts/venv
+  .tts/venv/Scripts/python.exe -m pip install kokoro-onnx soundfile numpy
+  mkdir .tts/modelos
+  gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx --pattern kokoro-v1.0.onnx --dir .tts/modelos
+  gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx --pattern voices-v1.0.bin --dir .tts/modelos
+  ```
+
+  Descarga unos 350 MB (modelo 310 MiB y voces 26 MiB) más unos 200 MB de paquetes. Sin esta instalación, `voice` sigue usando las voces de Windows. Sigue siendo voz sintética: rotularla al publicar.
 - **Audio**: `audio.denoise` (quita ruido de fondo del audio original).
 - `node plugins/marketing-video/bin/video.mjs tools` muestra qué filtros y herramientas opcionales hay en tu equipo.
 

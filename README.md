@@ -129,7 +129,7 @@ Corre en GitHub Actions (Linux y Windows) y comprueba:
 
 ## Estado y límites conocidos
 
-Probado con validadores, pruebas automáticas y escaneo de seguridad, y simulado con evals contra un modelo gratuito. Todavía **no** se corrieron todos los casos de `evals/cases.json` con Claude Code real, ni se usó de punta a punta con una marca real. Los datos de plataformas hay que re-verificarlos cada trimestre. La locución de video usa las voces de Windows (calidad básica). Detalle en [docs/EVALS.md](docs/EVALS.md).
+Probado con validadores, pruebas automáticas y escaneo de seguridad, y simulado con evals contra un modelo gratuito. Todavía **no** se corrieron todos los casos de `evals/cases.json` con Claude Code real, ni se usó de punta a punta con una marca real. Los datos de plataformas hay que re-verificarlos cada trimestre. La locución de video usa las voces de Windows o, opcionalmente, Kokoro (instalación local, mejor calidad); en ambos casos es voz sintética. Detalle en [docs/EVALS.md](docs/EVALS.md).
 
 ## Estructura del repositorio
 

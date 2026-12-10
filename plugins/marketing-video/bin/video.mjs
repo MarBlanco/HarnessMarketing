@@ -30,7 +30,7 @@
 //   node bin/video.mjs tools                                           qué herramientas y filtros hay disponibles
 //   node bin/video.mjs autocut <video> --out <salida.mp4> [--margin 0.2]  quita silencios y pausas (auto-editor, opcional)
 //   node bin/video.mjs title --text "<texto>" [--subtitle ..] [--from #ff3d6e --to #ff9a4d --color #fff] [--seconds 3] --out <t.mp4> [--width 1080]  título/cierre animado (Remotion, opcional)
-//   node bin/video.mjs voice --text "<locución>" --out <voz.wav> [--voice "<nombre>"] [--rate -10..10] | voice --ranges <voz.wav> | voice --list   locución local con las voces de Windows (voz sintética)
+//   node bin/video.mjs voice --text "<locución>" --out <voz.wav> [--voice "<nombre>"] [--rate -10..10] | voice --engine kokoro --text ... --out ... [--voice ef_dora|em_alex|em_santa] [--speed 0.5..1.5] | voice --ranges <voz.wav> | voice --list   locución local con las voces de Windows (voz sintética)
 //   node bin/video.mjs sounds                                          efectos disponibles y dónde buscar música con licencia
 //   node bin/video.mjs sfx <whoosh|pop|click|hit|riser> --out <archivo.wav>
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, statSync } from 'node:fs';
@@ -52,7 +52,7 @@ import { makeCover, makeCoverAB } from '../lib/cover.mjs';
 import { checkMaterial, infoFromDisk } from '../lib/material.mjs';
 import { checkLegibility } from '../lib/legibility.mjs';
 import { addEntry, addMetrics, emptyRegistry, METRICS, renderReport, report as registryReport } from '../lib/registry.mjs';
-import { listVoices, speechRanges, synthesize } from '../lib/voice.mjs';
+import { kokoroAvailable, listKokoroVoices, listVoices, speechRanges, synthesize, synthesizeKokoro } from '../lib/voice.mjs';
 import { applyStyle, captionOpts, loadVideoStyle } from '../lib/style.mjs';
 import { hookVariant } from '../lib/variants.mjs';
 import { contactSheet } from '../lib/review.mjs';
@@ -427,9 +427,10 @@ async function main() {
   if (cmd === 'voice') {
     try {
       if (opt('--ranges')) return console.log(JSON.stringify({ speech: speechRanges(opt('--ranges')) }));
-      if (flag('--list')) return console.log(JSON.stringify(listVoices(), null, 2));
+      const kok = opt('--engine', 'windows') === 'kokoro';
+      if (flag('--list')) return console.log(JSON.stringify(kok ? listKokoroVoices() : listVoices(), null, 2));
       if (!opt('--text') || !opt('--out')) die('Uso: voice --text "<locución>" --out <voz.wav> [--voice "Microsoft Sabina Desktop"] [--rate -10..10] | voice --list');
-      const file = synthesize(opt('--text'), opt('--out'), { voice: opt('--voice'), rate: Number(opt('--rate', 0)) });
+      const file = kok ? synthesizeKokoro(opt('--text'), opt('--out'), { voice: opt('--voice', 'ef_dora'), speed: Number(opt('--speed', 1)) }) : synthesize(opt('--text'), opt('--out'), { voice: opt('--voice'), rate: Number(opt('--rate', 0)) });
       let dur = '';
       try { dur = ` (${round(probe(file).duration, 1)} s)`; } catch { /* sin ffprobe */ }
       return console.log(`locución sintética -> ${file}${dur}. Agregala al timeline como audio.voiceover { src, synthetic: true }; es voz sintética: rotulala al publicar.`);

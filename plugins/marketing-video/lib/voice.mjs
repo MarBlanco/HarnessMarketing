@@ -3,7 +3,9 @@
 // El texto, la voz y la salida viajan por variables de entorno, nunca dentro del comando de PowerShell.
 import { spawnSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const MAX_CHARS = 4000;
 const PS = [
@@ -75,3 +77,38 @@ export function speechRanges(file, { noise = -35, minSilence = 0.25 } = {}) {
   return out.slice(0, 40);
 }
 const round2 = (x) => Math.round(x * 100) / 100;
+
+// ---- Motor Kokoro (opcional, mejor calidad que las voces de Windows) ----
+// Instalación local, fuera del repositorio (carpeta .tts/, ignorada por git): entorno de Python con kokoro-onnx y los archivos
+// kokoro-v1.0.onnx y voices-v1.0.bin (GitHub thewh1teagle/kokoro-onnx, release model-files-v1.0). Ver docs/VIDEO.md.
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+export const ttsDir = () => resolve(process.env.MARKETING_TTS_DIR || join(repoRoot, '.tts'));
+export function kokoroPaths() {
+  const d = ttsDir();
+  const python = join(d, 'venv', process.platform === 'win32' ? 'Scripts' : 'bin', process.platform === 'win32' ? 'python.exe' : 'python');
+  return { python, model: join(d, 'modelos', 'kokoro-v1.0.onnx'), voices: join(d, 'modelos', 'voices-v1.0.bin'), script: join(dirname(fileURLToPath(import.meta.url)), 'kokoro_tts.py') };
+}
+export const kokoroAvailable = () => { const p = kokoroPaths(); return existsSync(p.python) && existsSync(p.model) && existsSync(p.voices); };
+
+function kokoro(payload) {
+  const p = kokoroPaths();
+  if (!kokoroAvailable()) throw new Error('Kokoro no está instalado: faltan el entorno de Python o los archivos del modelo en ' + ttsDir() + ' (ver docs/VIDEO.md)');
+  const r = spawnSync(p.python, [p.script], { input: JSON.stringify({ model: p.model, voices: p.voices, ...payload }), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.error) throw new Error(`no pude ejecutar Kokoro: ${r.error.message}`);
+  if (r.status !== 0) throw new Error(`falló la síntesis con Kokoro: ${(r.stderr || '').trim().split('\n').pop()}`);
+  return r.stdout;
+}
+export const KOKORO_VOICES = ['ef_dora', 'em_alex', 'em_santa'];
+export const listKokoroVoices = () => JSON.parse(kokoro({ list: true })).filter((v) => /^e[fm]_/.test(v));
+
+// Sintetiza con Kokoro. speed: 0.5 a 1.5 (1 = normal).
+export function synthesizeKokoro(text, out, { voice = 'ef_dora', speed = 1 } = {}) {
+  const errs = validateVoiceOptions({ text, voice });
+  if (typeof speed !== 'number' || !(speed >= 0.5 && speed <= 1.5)) errs.push('speed debe estar entre 0.5 y 1.5');
+  if (!/^[a-z]{2}_[a-z]+$/.test(voice)) errs.push('voice de Kokoro con el formato ef_dora');
+  if (errs.length) throw new Error(errs.join('; '));
+  const file = resolve(out);
+  mkdirSync(dirname(file), { recursive: true });
+  kokoro({ text, voice, speed, out: file, lang: 'es' });
+  return file;
+}

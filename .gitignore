@@ -21,3 +21,4 @@ plugins/evals/
 # Resultados locales de escaneos de seguridad
 CLAUDE-SECURITY-*/
 .claude-security-run/
+.tts/
