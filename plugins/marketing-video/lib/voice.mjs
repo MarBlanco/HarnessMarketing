@@ -51,3 +51,27 @@ export function synthesize(text, out, { voice, rate = 0 } = {}) {
   ps({ VOICE_TEXT: text, VOICE_OUT: file, VOICE_RATE: String(rate), ...(voice ? { VOICE_NAME: voice } : {}) });
   return file;
 }
+
+// Tramos con voz de un WAV (en segundos, desde el inicio del archivo), con ffmpeg silencedetect. Sirven para bajar la música
+// solo mientras habla la locución, sin sidechain (un sidechain sobre la mezcla trabó el grafo de ffmpeg).
+export function speechRanges(file, { noise = -35, minSilence = 0.25 } = {}) {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', resolve(file), '-af', `silencedetect=n=${noise}dB:d=${minSilence}`, '-f', 'null', '-'], { encoding: 'utf8' });
+  if (r.error) throw new Error('ffmpeg no está instalado');
+  const err = r.stderr || '';
+  const dm = err.match(/Duration: (\d+):(\d+):(\d+\.\d+)/);
+  if (!dm) throw new Error('no pude leer la duración del audio');
+  const total = Number(dm[1]) * 3600 + Number(dm[2]) * 60 + Number(dm[3]);
+  const sil = [];
+  let open = null;
+  for (const m of err.matchAll(/silence_(start|end): (-?[\d.]+)/g)) {
+    if (m[1] === 'start') open = Math.max(0, Number(m[2]));
+    else if (open !== null) { sil.push([open, Number(m[2])]); open = null; }
+  }
+  if (open !== null) sil.push([open, total]);
+  const out = [];
+  let cur = 0;
+  for (const [s, e] of sil) { if (s - cur > 0.05) out.push([round2(cur), round2(s)]); cur = e; }
+  if (total - cur > 0.05) out.push([round2(cur), round2(total)]);
+  return out.slice(0, 40);
+}
+const round2 = (x) => Math.round(x * 100) / 100;

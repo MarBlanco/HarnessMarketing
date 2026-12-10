@@ -544,6 +544,15 @@ test('locución: valida el timeline, mezcla en el render y avisa en el checklist
   assert.ok(validateTimeline(t).some((m) => /duck en false/.test(m)));
   t.audio.music.duck = false;
   assert.deepEqual(validateTimeline(t), []);
+  // con tramos de voz, la música puede bajar sola
+  t.audio.music.duck = true;
+  t.audio.voiceover = { src: 'voz.wav', at: 1, speech: [[0, 1], [1.5, 3]] };
+  assert.deepEqual(validateTimeline(t), []);
+  const fd = buildRender(t, { verifyFiles: false }).filter;
+  assert.match(fd, /\[m0\]volume='if\(gt\(between\(t,0\.9,2\.15\)\+between\(t,2\.4,4\.15\),0\),0\.2,1\)':eval=frame/);
+  t.audio.voiceover.speech = [[2, 1]];
+  assert.ok(validateTimeline(t).some((m) => /speech/.test(m)));
+  t.audio.music.duck = false;
   t.audio.voiceover = { src: '', at: -1, volume: 3, synthetic: 'si' };
   const errs = validateTimeline(t).join('|');
   for (const re of [/src faltante/, /at debe ser/, /volume entre/, /synthetic debe ser/]) assert.match(errs, re);

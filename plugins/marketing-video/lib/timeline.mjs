@@ -111,7 +111,8 @@ export function validateTimeline(t) {
     if (!v || typeof v.src !== 'string' || !v.src) e('audio.voiceover.src faltante');
     if (v && v.at !== undefined && (!num(v.at) || v.at < 0)) e('audio.voiceover.at debe ser >= 0');
     if (v && v.volume !== undefined && (!num(v.volume) || v.volume < 0 || v.volume > 2)) e('audio.voiceover.volume entre 0 y 2');
-    if (v && a.music && a.music.duck !== false) e('audio.voiceover con música: poné audio.music.duck en false y un volumen bajo (0.1–0.15); la música no baja sola bajo la locución todavía');
+    if (v && v.speech !== undefined && (!Array.isArray(v.speech) || v.speech.length > 40 || v.speech.some((r) => !Array.isArray(r) || r.length !== 2 || !num(r[0]) || !num(r[1]) || r[0] < 0 || r[1] <= r[0]))) e('audio.voiceover.speech es una lista de hasta 40 tramos [inicio, fin] en segundos');
+    if (v && a.music && a.music.duck !== false && !v.speech) e('audio.voiceover con música: poné audio.music.duck en false, o agregá audio.voiceover.speech (tramos con voz, de `voice --ranges`) para que la música baje sola');
     if (v && v.synthetic !== undefined && typeof v.synthetic !== 'boolean') e('audio.voiceover.synthetic debe ser true o false');
   }
   (a.sfx ?? []).forEach((s, i) => {
