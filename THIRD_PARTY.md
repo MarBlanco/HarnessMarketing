@@ -11,6 +11,7 @@ Todo lo listado es copia **byte a byte, sin modificar** del commit indicado. El 
 | marketing-research | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 19 |
 | marketing-web | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 10 | 47 |
 | marketing-core | harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c) | Apache-2.0 (propio; terceros internos con su licencia en el árbol) | Martin Blanco | `4165563e574e` | 1 | 1 |
+| marketing-sales | coreyhaines31/marketingskills | MIT | Corey Haines | `e3c5fbbd53ff` | 4 | 36 |
 
 Notas:
 - «harness-propio-del-autor» es el harness del propio autor (Apache-2.0). Dentro de sus plugins hay material de terceros que conserva su LICENSE y su SOURCE.md en el árbol (por ejemplo skills de Anthropic bajo Apache-2.0 y skills MIT de otros autores). La copia es de la carpeta de trabajo sobre el commit indicado, que tenía cambios sin confirmar; por eso el hash por archivo es la referencia exacta.

@@ -18,6 +18,7 @@ if (!process.argv[2] || !process.argv[3] || !existsSync(clones) || !existsSync(o
 
 const KWP = { name: 'anthropics/knowledge-work-plugins', url: 'https://github.com/anthropics/knowledge-work-plugins', commit: '93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6', dir: 'kwp' };
 const MSK = { name: 'grayskripko/marketing-skills (plugins/marketing-psychology)', url: 'https://github.com/grayskripko/marketing-skills', commit: '887b162a57562ea72969e17d53a287af17960725', dir: 'ms' };
+const CHS = { name: 'coreyhaines31/marketingskills', url: 'https://github.com/coreyhaines31/marketingskills', commit: 'e3c5fbbd53ff1d45fd9e868025a78f23064383e3', dir: 'chs' };
 const OWN = { name: 'harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)', url: 'https://github.com/MarBlanco/ClaudeCode-agentes-skills', commit: '4165563e574e16ad800b2c830f7b9c92f70b106c', dir: '' };
 const SMS = { name: 'social-media-skills/skills', url: 'https://github.com/social-media-skills/skills', commit: '6e30eeb2f6736bda8683b6bbaa674af3641d7945', dir: 'sms' };
 
@@ -69,14 +70,17 @@ for (const n of ['memory-policy']) own('plugins/harness-core/skills/' + n, 'plug
 // Datos de Anthropic: después del bloque propio, que reemplaza la carpeta entera de marketing-research.
 for (const n of ['analyze', 'explore-data', 'create-viz', 'data-visualization', 'build-dashboard']) ANTH('data/skills/' + n, 'plugins/marketing-research/skills/' + n, 'data');
 
-// ADR-013: poda por alcance (solo redes sociales). Se omiten al regenerar: CRM, reuniones, soporte, datos genéricos y duplicados.
+// ADR-027: skills MIT de coreyhaines31/marketingskills que cubren huecos de redes (WhatsApp/SMS, referidos, ofertas, prensa).
+for (const n of ['sms', 'referrals', 'offers', 'public-relations']) units.push({ src: CHS, from: `skills/${n}`, to: `plugins/marketing-sales/skills/${n}`, license: 'MIT', licenseFrom: 'LICENSE', licenseTo: 'plugins/marketing-sales/licenses/mit-marketingskills.txt', copyright: 'Corey Haines' });
+
+// ADR-026: poda por alcance (solo redes sociales). Se omiten al regenerar: CRM, reuniones, soporte, datos genéricos y duplicados.
 const OMIT = new Set([...'crm-hygiene-check log-activity update-opportunity pipeline-review team-pipeline forecast deal-review deal-signals deal-advance-gap deal-slip-scenario renewal-radar rep-context daily-briefing end-of-day weekly-wrap schedule-meeting call-prep call-summary account-plan account-tiering account-context route-lead ticket-triage kb-article inbox-sweep expansion-whitespace customer-health stakeholder-map setup draft-response customer-research seo-audit performance-report content-creation draft-content'.split(' ').map((n) => `plugins/marketing-sales/skills/${n}`), ...'analyze explore-data create-viz data-visualization build-dashboard'.split(' ').map((n) => `plugins/marketing-research/skills/${n}`), 'plugins/marketing-social-craft/skills/content-calendar']);
 for (let i = units.length - 1; i >= 0; i--) if (OMIT.has(units[i].to)) units.splice(i, 1);
 
 const sha = (p) => { let b = readFileSync(p); if (!/\.(png|jpe?g|gif|pdf|woff2?)$/i.test(p)) b = Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1'); return createHash('sha256').update(b).digest('hex'); }; // hash sin depender de CRLF/LF (git normaliza finales de línea)
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 
-const manifest = { $comment: 'Generado por scripts/vendor.mjs. Todo lo listado es copia byte a byte del commit fijado. Lo verifica scripts/check-consistency.mjs.', schema: 1, sources: { [KWP.name]: { url: KWP.url, commit: KWP.commit }, [SMS.name]: { url: SMS.url, commit: SMS.commit }, [MSK.name]: { url: MSK.url, commit: MSK.commit }, [OWN.name]: { url: OWN.url, commit: OWN.commit } }, items: [] };
+const manifest = { $comment: 'Generado por scripts/vendor.mjs. Todo lo listado es copia byte a byte del commit fijado. Lo verifica scripts/check-consistency.mjs.', schema: 1, sources: { [KWP.name]: { url: KWP.url, commit: KWP.commit }, [CHS.name]: { url: CHS.url, commit: CHS.commit }, [SMS.name]: { url: SMS.url, commit: SMS.commit }, [MSK.name]: { url: MSK.url, commit: MSK.commit }, [OWN.name]: { url: OWN.url, commit: OWN.commit } }, items: [] };
 const copiedLicenses = new Set();
 for (const u of units) {
   const base = u.root ?? join(clones, u.src.dir);
