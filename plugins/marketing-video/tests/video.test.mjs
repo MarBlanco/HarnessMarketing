@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, existsSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -659,4 +659,16 @@ test('estilo por cliente: rellena lo no definido y respeta lo que ya está en el
   const r = loadVideoStyle('tienda-regalos', join(here, '..', '..', '..'));
   assert.deepEqual(validateVideoStyle(r.video), []);
   assert.throws(() => loadVideoStyle('no-existe', join(here, '..', '..', '..')), /no encuentro/);
+});
+
+test('locución con Kokoro: valida opciones sin necesitar el modelo y sintetiza si está instalado', async () => {
+  const { synthesizeKokoro, kokoroAvailable, kokoroPaths } = await import('../lib/voice.mjs');
+  assert.throws(() => synthesizeKokoro('', 'x.wav'), /falta el texto/);
+  assert.throws(() => synthesizeKokoro('hola', 'x.wav', { speed: 3 }), /speed/);
+  assert.throws(() => synthesizeKokoro('hola', 'x.wav', { voice: 'No Valida' }), /voice/);
+  assert.match(kokoroPaths().model, /kokoro-v1\.0\.onnx$/);
+  if (!kokoroAvailable()) return; // sin la instalación local de Kokoro solo se prueba la validación
+  const dir = mkdtempSync(join(tmpdir(), 'kokoro-'));
+  const out = synthesizeKokoro('Hola, esto es una prueba.', join(dir, 'v.wav'), { voice: 'ef_dora' });
+  assert.ok(existsSync(out) && statSync(out).size > 10000);
 });

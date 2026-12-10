@@ -1,6 +1,6 @@
 # Guion del video de presentación
 
-Duración aproximada: 1 minuto. Formato horizontal 16:9. Locución sintética en español (voz de Windows con postproceso), música original generada con ffmpeg (La menor, Fa, Do, Sol a 100 BPM; baja sola mientras habla la voz), efectos de sonido suaves en cada corte, subtítulos y escenas animadas con contenido real del repositorio (archivos, salida de comandos). Las cifras salen del propio repositorio (se leen del repositorio al generar el video; ver `build-demo.mjs`).
+Duración aproximada: 1 minuto. Formato horizontal 16:9. Locución sintética en español (Kokoro, voz ef_dora, con postproceso), música original generada con ffmpeg (La menor, Fa, Do, Sol a 100 BPM; baja sola mientras habla la voz), efectos de sonido suaves en cada corte, subtítulos y escenas animadas con contenido real del repositorio (archivos, salida de comandos). Las cifras salen del propio repositorio (se leen del repositorio al generar el video; ver `build-demo.mjs`).
 
 | # | En pantalla | Locución |
 |---|---|---|

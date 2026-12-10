@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { speechRanges, synthesize } from '../../plugins/marketing-video/lib/voice.mjs';
+import { kokoroAvailable, speechRanges, synthesize, synthesizeKokoro } from '../../plugins/marketing-video/lib/voice.mjs';
 import { newTimeline } from '../../plugins/marketing-video/lib/timeline.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -55,11 +55,14 @@ const ESCENAS = [
 const FONT = (n) => `C\\:/Windows/Fonts/${n}.ttf`;
 const tag = (i) => String(i + 1).padStart(2, '0');
 
-// 1) locución por escena
+// 1) locución por escena: Kokoro si está instalado (mejor calidad), si no la voz de Windows
+const KOKORO = kokoroAvailable();
+console.log(`Motor de voz: ${KOKORO ? 'Kokoro (ef_dora)' : 'voz de Windows (Sabina)'}`);
 const dur = [];
 const wavs = ESCENAS.map((s, i) => {
   const f = join(work, `v${tag(i)}.wav`);
-  synthesize(s.voz, f, { voice: 'Microsoft Sabina Desktop', rate: 0 });
+  if (KOKORO) synthesizeKokoro(s.voz, f, { voice: 'ef_dora', speed: 0.97 });
+  else synthesize(s.voz, f, { voice: 'Microsoft Sabina Desktop', rate: 0 });
   dur.push(Math.round((Number(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout) + 0.7) * 100) / 100);
   return f;
 });
