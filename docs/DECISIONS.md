@@ -286,7 +286,7 @@
 - **Alternativas descartadas:** Piper (código GPL-3.0); Qwen3-TTS (Apache-2.0, pero más pesado y orientado a GPU, no verificado en este equipo).
 - **Límites:** voces de español neutro o mexicano, sin clonación ni acento rioplatense; sigue siendo voz sintética. La calidad se juzgó por medición, no escuchando.
 
-## ADR-039 — Video de presentación vertical, en bloques y sin audio (2026-12-10)
+## ADR-039 — Video de presentación vertical, en bloques y sin locución (2026-12-10)
 
-- **Decisión:** el video pasa a 9:16, 34 s, sin audio (la locución y la música no convencieron). Se organiza en bloques: título fijo, ventana tipo terminal con tarjeta de vista previa y lista numerada con ítem activo, tomando la idea de un video de referencia local (solo su estructura, no su contenido ni su estilo). El generador sigue siendo `docs/demo/build-demo.mjs` y todo el contenido se lee del repositorio.
-- **Se conserva** el motor de voz y la música como capacidades de `marketing-video`; solo dejan de usarse en este video.
+- **Decisión:** el video pasa a 9:16, 46 s, sin locución (la voz sintética no convenció). Se conservan la música original, los efectos de sonido suaves, las transiciones y los subtítulos. Se organiza en bloques: título fijo, ventana tipo terminal con tarjeta de vista previa y lista numerada con ítem activo, tomando la idea de un video de referencia local (solo su estructura, no su contenido ni su estilo). El generador sigue siendo `docs/demo/build-demo.mjs` y todo el contenido se lee del repositorio.
+- **Se conserva** el motor de voz (SAPI y Kokoro) como capacidad de `marketing-video`; solo deja de usarse en este video. Los cortes caen en el primer tiempo de la música (100 BPM, bloques de 2 compases).
