@@ -77,6 +77,15 @@ export function validateTimeline(t) {
     if (fx.match !== undefined && (!fx.match || !num(fx.match.b) || !num(fx.match.s) || Math.abs(fx.match.b) > 0.3 || fx.match.s < 0.5 || fx.match.s > 1.6)) e(`${w}: match necesita b (-0.3..0.3) y s (0.5..1.6)`);
     if (fx.pulse !== undefined && fx.pulse !== true && fx.pulse !== false && (!num(fx.pulse) || fx.pulse < 0)) e(`${w}: pulse es true o el segundo del clip donde parpadea`);
     if (fx.match !== undefined && fx.match && ((fx.match.r !== undefined && (!num(fx.match.r) || Math.abs(fx.match.r) > 0.2)) || (fx.match.bl !== undefined && (!num(fx.match.bl) || Math.abs(fx.match.bl) > 0.2)))) e(`${w}: match.r y match.bl entre -0.2 y 0.2`);
+    if (fx.focus !== undefined) {
+      const f = fx.focus;
+      if (c.type !== 'video') e(`${w}: focus solo para videos (grabaciones de pantalla)`);
+      else if (!f || !num(f.x) || !num(f.y) || !num(f.w) || !num(f.h) || f.x < 0 || f.y < 0 || f.w < 0.1 || f.h < 0.1 || f.x + f.w > 1.0001 || f.y + f.h > 1.0001) e(`${w}: focus necesita x, y, w, h entre 0 y 1 (w y h al menos 0.1) y que la región entre en el cuadro`);
+    }
+    if (fx.clicks !== undefined) {
+      if (c.type !== 'video') e(`${w}: clicks solo para videos`);
+      else if (!Array.isArray(fx.clicks) || fx.clicks.length > 20 || fx.clicks.some((k) => !k || !num(k.at) || k.at < 0 || !num(k.x) || !num(k.y) || k.x < 0 || k.x > 1 || k.y < 0 || k.y > 1)) e(`${w}: clicks es una lista de hasta 20 con at (s) y x, y entre 0 y 1`);
+    }
     if (fx.leak !== undefined && fx.leak !== true && (!num(fx.leak) || fx.leak <= 0 || fx.leak > 1)) e(`${w}: leak es true o una intensidad entre 0 y 1`);
     if (c.transition) {
       if (!TRANSITIONS.includes(c.transition.type)) e(`${w}: transición desconocida ${c.transition.type}`);

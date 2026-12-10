@@ -527,3 +527,37 @@ test('registro: valida datos, no inventa métricas y no concluye con pocos datos
   assert.ok(MIN_PER_GROUP >= 5);
   assert.equal(report(reg, 'cover')[0].grupo, 'A');
 });
+
+test('grabación de pantalla: focus recorta la región y clicks resalta el punto', () => {
+  const t = sample();
+  t.clips[0].fx = { fit: 'blur', focus: { x: 0.1, y: 0.2, w: 0.5, h: 0.4 }, clicks: [{ at: 0.5, x: 0.3, y: 0.4 }] };
+  assert.deepEqual(validateTimeline(t), []);
+  const { filter } = buildRender(t, { verifyFiles: false });
+  assert.match(filter, /crop=iw\*0\.5:ih\*0\.4:iw\*0\.1:ih\*0\.2/);
+  assert.match(filter, /drawbox=x=iw\*0\.3-iw\*0\.045.*between\(t,0\.5,1\.1\)/);
+  assert.ok(filter.indexOf('crop=iw*0.5') < filter.indexOf('drawbox')); // recorta primero, resalta después
+  t.clips[0].fx.focus = { x: 0.8, y: 0.2, w: 0.5, h: 0.4 };
+  assert.ok(validateTimeline(t).some((m) => /focus/.test(m)));
+  t.clips[0].fx.focus = { x: 0, y: 0, w: 0.05, h: 0.4 };
+  assert.ok(validateTimeline(t).some((m) => /focus/.test(m)));
+  t.clips[0].fx = { clicks: [{ at: 0, x: 1.5, y: 0.2 }] };
+  assert.ok(validateTimeline(t).some((m) => /clicks/.test(m)));
+  t.clips[0].fx = { clicks: Array.from({ length: 21 }, () => ({ at: 0, x: 0.5, y: 0.5 })) };
+  assert.ok(validateTimeline(t).some((m) => /hasta 20/.test(m)));
+  t.clips[0].fx = {};
+  t.clips[1].fx = { focus: { x: 0, y: 0, w: 0.5, h: 0.5 } }; // el clip 1 es una imagen
+  assert.ok(validateTimeline(t).some((m) => /solo para videos/.test(m)));
+});
+
+test('grabación de pantalla: render real con focus y clicks (si hay ffmpeg)', { skip: !ff }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pantalla-'));
+  const src = join(dir, 'pantalla.mp4');
+  const g = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=1280x720:rate=24:duration=2', '-pix_fmt', 'yuv420p', src]);
+  assert.equal(g.status, 0);
+  const t = newTimeline({ project: 'pantalla', platform: 'reels' });
+  t.clips = [{ id: 'a', type: 'video', src: 'pantalla.mp4', in: 0, out: 2, fx: { fit: 'blur', focus: { x: 0.1, y: 0.2, w: 0.5, h: 0.4 }, clicks: [{ at: 0.5, x: 0.5, y: 0.5 }] } }];
+  writeFileSync(join(dir, 'timeline.json'), JSON.stringify(t));
+  const r = spawnSync('node', [cli, 'render', join(dir, 'timeline.json'), '--out', join(dir, 'out.mp4'), '--run', '--width', '360', '--fps', '12'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.ok(existsSync(join(dir, 'out.mp4')));
+});
