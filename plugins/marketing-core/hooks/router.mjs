@@ -39,8 +39,6 @@ export const RULES = [
   { skill: `${S}:content-autopsy`, why: 'autopsia de una pieza', re: /\b(autopsia|por que (funciono|fallo|rindio)|post ?mortem de (la )?pieza)\b/ },
   { skill: `${S}:performance-feedback`, why: 'aprendizajes de resultados', re: /\b(aprendizajes|retroalimentacion|que aprendimos|ciclo de mejora)\b/ },
   { skill: `${S}:postiz-publishing`, why: 'programar en Postiz', re: /\b(postiz|programar (las )?piezas aprobadas|cargar (el )?lote)\b/ },
-  { skill: `${V}:ticket-triage`, why: 'soporte al cliente', re: /\b(ticket|reclamo de cliente|escalar (un )?(caso|cliente)|soporte al cliente)\b/ },
-  { skill: `${V}:crm-hygiene-check`, why: 'CRM y pipeline', re: /\b(crm|pipeline de ventas|higiene del crm)\b/ },
   { skill: `marketing-intel:viral-finder`, why: 'buscar contenido viral', re: /\b(contenido viral|videos? virales?|viral(es)? del nicho|buscar (videos|referencias)|que esta funcionando en (el )?(nicho|rubro))\b/ },
   { skill: `marketing-intel:own-performance`, why: 'medir piezas propias', re: /\b(metricas (de|del) (mi|nuestro|su|la) (cuenta|panel)|que (reel|video|pieza|carrusel)s? (rindio|funciono|anduvo) mejor|rendimiento de (mis|nuestras|sus) (piezas|reels|videos|publicaciones)|medir (mis|nuestras|sus) (piezas|reels|videos))\b/ },
   { skill: `marketing-intel:sales-attribution`, why: 'atribuir ventas a piezas', re: /\b(atribuci(on|r)|de que (pieza|reel|video|publicacion) (vino|salio)|que (pieza|reel|video)s? (genera|generan|trae|traen) (ventas|consultas|mensajes|leads)|embudo (social|de ventas)|origen de (los |las )?(leads|consultas|conversaciones))\b/ },

@@ -17,6 +17,10 @@
     "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)": {
       "url": "https://github.com/MarBlanco/ClaudeCode-agentes-skills",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c"
+    },
+    "coreyhaines31/marketingskills": {
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3"
     }
   },
   "items": [
@@ -785,42 +789,6 @@
         {
           "path": "plugins/marketing-social-craft/skills/content-audit/SKILL.md",
           "sha256": "389ee58d790eaae1b67f1271bb548b49e6f1c220fa5ece86d116551ac49eff48"
-        }
-      ]
-    },
-    {
-      "source": "social-media-skills/skills",
-      "commit": "6e30eeb2f6736bda8683b6bbaa674af3641d7945",
-      "from": "skills/content-calendar",
-      "to": "plugins/marketing-social-craft/skills/content-calendar",
-      "license": "MIT",
-      "copyright": "Frank Heijdenrijk",
-      "licenseFile": "plugins/marketing-social-craft/LICENSE",
-      "licenseSha256": "0da5befdfbe93f4dd08098d43fcd115c8455ae4fef7672f800e761e843727c13",
-      "files": [
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/evals/evals.json",
-          "sha256": "54036b3a6da752129eb626c35737274ab7683878e387593ae36c25d666ff27e7"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/references/cadence-and-capacity.md",
-          "sha256": "e1c4006a0985560aac8de1717d8af5399c5db30be0f10e3e99beb5d02dba9448"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/references/calendar-structure.md",
-          "sha256": "d78a42c00647a19da0027a8784b8cd5067496bb545d54ae49ddac0d216d4b442"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/references/examples.md",
-          "sha256": "389efdf64172c7f91b21fce7c43a2318d2d0b4a19d968b64b9ad7817358f07f8"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/references/operating-rhythm.md",
-          "sha256": "c19a94e926609e8f1e2c9e3e26459142231dd9a2dee4092f7440a497f90e941e"
-        },
-        {
-          "path": "plugins/marketing-social-craft/skills/content-calendar/SKILL.md",
-          "sha256": "47bc4ed0ad3cc46cc0b4d6c45f5ec7c61c4465fbc3ca40830b3dace7ca89d5ce"
         }
       ]
     },
@@ -4063,38 +4031,6 @@
     {
       "source": "anthropics/knowledge-work-plugins",
       "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "marketing/skills/content-creation",
-      "to": "plugins/marketing-sales/skills/content-creation",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/content-creation/SKILL.md",
-          "sha256": "17f0bfd536502a91c760accaa1ae6c0c76c3812973571729664133e282c5dded"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "marketing/skills/draft-content",
-      "to": "plugins/marketing-sales/skills/draft-content",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/draft-content/SKILL.md",
-          "sha256": "0bfe029dcc039ff71a76b0fec3c5d900fba0e447eb9dcd505ab25b14be3577fd"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
       "from": "marketing/skills/email-sequence",
       "to": "plugins/marketing-sales/skills/email-sequence",
       "license": "Apache-2.0",
@@ -4311,470 +4247,6 @@
     {
       "source": "anthropics/knowledge-work-plugins",
       "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/account-context",
-      "to": "plugins/marketing-sales/skills/account-context",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/account-context/SKILL.md",
-          "sha256": "52707306ced2151c6f4f1c46461d3ddce5dde78fe51297ca561deb349114aec3"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/account-plan",
-      "to": "plugins/marketing-sales/skills/account-plan",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/account-plan/SKILL.md",
-          "sha256": "b9facd0dfe322873e43757167b93bf3a312f0d0629c4cb9afa031912b64f5162"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/account-tiering",
-      "to": "plugins/marketing-sales/skills/account-tiering",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/account-tiering/SKILL.md",
-          "sha256": "9013610cb11d278af18ea53df942e6d4f874c56087bb9b32ec38e8f6a3efb22a"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/call-prep",
-      "to": "plugins/marketing-sales/skills/call-prep",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/call-prep/SKILL.md",
-          "sha256": "4f772694f3f8fc1ef0d8bb8bb868f6c44661160f57c99dd8c9ebf97f7fe2a947"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/call-summary",
-      "to": "plugins/marketing-sales/skills/call-summary",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/call-summary/SKILL.md",
-          "sha256": "a709cb16a6439ed2e5e74bff918821f51b3f263d63277048957739baf429710f"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/crm-hygiene-check",
-      "to": "plugins/marketing-sales/skills/crm-hygiene-check",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/crm-hygiene-check/SKILL.md",
-          "sha256": "d51c487b2b29d7722152476a8adb92d8ba58050e1acb89cd2945a2d8dc502c2c"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/customer-health",
-      "to": "plugins/marketing-sales/skills/customer-health",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/customer-health/SKILL.md",
-          "sha256": "dcfcae0bce25de315e575a783c66fc7509d479cab4045d5f9ce53831ed2363d1"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/daily-briefing",
-      "to": "plugins/marketing-sales/skills/daily-briefing",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/daily-briefing/SKILL.md",
-          "sha256": "2ff4943356a8a7fd5e4d3fdb22719a1070b588c1f72375cd2d2804b2bdd49e78"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/deal-advance-gap",
-      "to": "plugins/marketing-sales/skills/deal-advance-gap",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/deal-advance-gap/SKILL.md",
-          "sha256": "c77d3b7aeddc22b130ed8cff36b7fbd0f0a944cfd143d26be46fb470cb6b85fd"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/deal-review",
-      "to": "plugins/marketing-sales/skills/deal-review",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/deal-review/SKILL.md",
-          "sha256": "a78f8382d1f65ae57f8468bd4c76c2ccfec2a7d0f47ac15db44b31aa53568700"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/deal-signals",
-      "to": "plugins/marketing-sales/skills/deal-signals",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/deal-signals/SKILL.md",
-          "sha256": "c0f5e08531a0c29d2dde4ce7beea93ce9916fde59e0a4f930883db49b4416a02"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/deal-slip-scenario",
-      "to": "plugins/marketing-sales/skills/deal-slip-scenario",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/deal-slip-scenario/SKILL.md",
-          "sha256": "8860854b52d78db8fb76f4f019b1d322a321ab232302ae9b7d9007d3e0db5d23"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/end-of-day",
-      "to": "plugins/marketing-sales/skills/end-of-day",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/end-of-day/SKILL.md",
-          "sha256": "42e0b43f6e2a623c25a4c67deb2e8b46da840dc300a06221a1fd0c90ad1e7868"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/expansion-whitespace",
-      "to": "plugins/marketing-sales/skills/expansion-whitespace",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/expansion-whitespace/SKILL.md",
-          "sha256": "42103b1c1b6eae0c742ce78e83608fee464df6e725ffa99f0b0607c61cc18ea4"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/forecast",
-      "to": "plugins/marketing-sales/skills/forecast",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/forecast/SKILL.md",
-          "sha256": "23b355ac3f994c729bf6271b7e0533dcf1ae2f4bd51104696624ef009cace37e"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/inbox-sweep",
-      "to": "plugins/marketing-sales/skills/inbox-sweep",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/inbox-sweep/SKILL.md",
-          "sha256": "3eb7b1889c77d23c1683727f4559122a01c0793b9b0cc7f24654cdb461450ae5"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/log-activity",
-      "to": "plugins/marketing-sales/skills/log-activity",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/log-activity/SKILL.md",
-          "sha256": "b88bd0df480af71179b3148c277a95a0ecd067c70060b2945a3bb84a3bc72c0f"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/pipeline-review",
-      "to": "plugins/marketing-sales/skills/pipeline-review",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/pipeline-review/SKILL.md",
-          "sha256": "36baa5f9c9a64a4c9eb036676ebe6af7a2ebd168e4f21ac1bf3c385ad2e47028"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/renewal-radar",
-      "to": "plugins/marketing-sales/skills/renewal-radar",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/renewal-radar/SKILL.md",
-          "sha256": "8543ca43deb5c9af9725975d23de2ca2ed456c3afd298f8189edaecc7432b92d"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/rep-context",
-      "to": "plugins/marketing-sales/skills/rep-context",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/rep-context/SKILL.md",
-          "sha256": "be91899b113676ee398ef1ec7887e0523dd874121129ac3b31edff07d65e36fb"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/route-lead",
-      "to": "plugins/marketing-sales/skills/route-lead",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/route-lead/SKILL.md",
-          "sha256": "66f16ac832dc476e92162eb4b95859644a4b5ab5089abab4e636e4c5307ef95b"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/schedule-meeting",
-      "to": "plugins/marketing-sales/skills/schedule-meeting",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/schedule-meeting/SKILL.md",
-          "sha256": "f2a4ed9708b4d7171e27d6c1bd87a522d3568cd45a69b78cb4788db9539e8bc6"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/setup",
-      "to": "plugins/marketing-sales/skills/setup",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/setup/SKILL.md",
-          "sha256": "243b20b050a2a1de8ed5cd96a58218da453a307c89533613d2e3274c54f4bcdf"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/stakeholder-map",
-      "to": "plugins/marketing-sales/skills/stakeholder-map",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/stakeholder-map/SKILL.md",
-          "sha256": "f63378b3a665193052a855bf4e314044db0e2f89e31fd4d2481c59446b24e38a"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/team-pipeline",
-      "to": "plugins/marketing-sales/skills/team-pipeline",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/team-pipeline/SKILL.md",
-          "sha256": "1222a772ef30af90019f046ee8ae829a5ca219ad299573e8d75501239b6f352d"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/update-opportunity",
-      "to": "plugins/marketing-sales/skills/update-opportunity",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/update-opportunity/SKILL.md",
-          "sha256": "acf0d1cdfda0a5b6017e1331fbfc01f2cd62adc5280ff94c43150723b10bdc62"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "sales/skills/weekly-wrap",
-      "to": "plugins/marketing-sales/skills/weekly-wrap",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/weekly-wrap/SKILL.md",
-          "sha256": "7a7bf576f468b5161cc449cbf0934c8e1cd1e050d91a259dd3981f67501acc1a"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "marketing/skills/performance-report",
-      "to": "plugins/marketing-sales/skills/performance-report",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/performance-report/SKILL.md",
-          "sha256": "997397e23ba5124cdcbbf17e4be9f5cb36f2a2145b5648e02b2852c91c3cc140"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "marketing/skills/seo-audit",
-      "to": "plugins/marketing-sales/skills/seo-audit",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/seo-audit/SKILL.md",
-          "sha256": "25008ccdda6f4d9b7ba05f11120d0b9cc976c2d0b04f3d86605e63b1a54a8c40"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
       "from": "customer-support/skills/customer-escalation",
       "to": "plugins/marketing-sales/skills/customer-escalation",
       "license": "Apache-2.0",
@@ -4785,706 +4257,6 @@
         {
           "path": "plugins/marketing-sales/skills/customer-escalation/SKILL.md",
           "sha256": "90c33574a41371e8e116aaf40237141adcd6075ef8bcb9de993de2b543867b3e"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "customer-support/skills/customer-research",
-      "to": "plugins/marketing-sales/skills/customer-research",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/customer-research/SKILL.md",
-          "sha256": "9c504672d26dbb01ad4bb527a5352399760503aea0edf83bd3695e6bc346a128"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "customer-support/skills/draft-response",
-      "to": "plugins/marketing-sales/skills/draft-response",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/draft-response/SKILL.md",
-          "sha256": "1a201228b75a98fc3b5d45090cb7443d50df204b2ee748bfc8970790a64f0026"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "customer-support/skills/kb-article",
-      "to": "plugins/marketing-sales/skills/kb-article",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/kb-article/SKILL.md",
-          "sha256": "cfc300f5ecc5128910a8ff04514d565a45ca9178bf1dc2a40cc40e2ce4db9292"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "customer-support/skills/ticket-triage",
-      "to": "plugins/marketing-sales/skills/ticket-triage",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-sales/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
-        {
-          "path": "plugins/marketing-sales/skills/ticket-triage/SKILL.md",
-          "sha256": "d0e5e95443e358ad2a74811b196071d10807ca95aa20351ab5760feeecee1294"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/social-content-engine",
-      "to": "plugins/marketing-smb/skills/social-content-engine",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/calendar.md",
-          "sha256": "0a654042a67fa61c07a821e53f6fa5c1e65df39fda776d2707532ff3e44abb2f"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/canva-api.md",
-          "sha256": "96bd35cb5c6c979ebf04266c0dc1739d43d315f5321cbfce46bca65203bb28c1"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/examples/okonkwo-campaign.md",
-          "sha256": "2a06b255253ad9e6ec428086302629c199ab962873034fd70a22244b0f028ddc"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/gotchas.md",
-          "sha256": "4204afcfbcff43097ee1edf9b4420cfd6593faf56625c378c547ea367587f292"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/publishing.md",
-          "sha256": "21196ea15c26cf4c0671acbab644c38c81784fd73f6b6c3b22dcf3ce0c7e6fd4"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/reference/shopify-assets.md",
-          "sha256": "c53a1e65865b83586e5e8acc1cc50c3373eb05fe595a57df2c513a0ed030f71c"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/social-content-engine/SKILL.md",
-          "sha256": "e1743fff779f221ba0570b0fe712a358482e7dc150c11fd8d1e45ebcceaf35a5"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/content-strategy",
-      "to": "plugins/marketing-smb/skills/content-strategy",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/content-strategy/reference/examples/retail-boutique-example.md",
-          "sha256": "13334779bc9209535d44875396082eed8a09a4ae8dd021c525b5ce57b23bf043"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/content-strategy/reference/gotchas.md",
-          "sha256": "b027f73b80383a724288ac137ac6fc4b29a855dc3b7fd950a40b5cb6bef84dfc"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/content-strategy/reference/v2_sources.md",
-          "sha256": "b3bb98a0fa71b274cffe1190db104e3251459fa2d6f10ba56933c8c77ab5846a"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/content-strategy/SKILL.md",
-          "sha256": "2f05c89ad1f1d355084bd56170ae1557eaf1bae7f4b40cadbec3409dc1bba36c"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/ad-manager",
-      "to": "plugins/marketing-smb/skills/ad-manager",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/reference/ad_copy.md",
-          "sha256": "35acb71f661cd8e66ffcaf0ddb98ffd43a96117fe1a371aa7b7492328df1d2b7"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/reference/change_playbook.md",
-          "sha256": "8ae647b250b4bd715c686934e1038bab17d506e0de4eebb283eae6b20e5356b7"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/reference/data_sources.md",
-          "sha256": "d2ee967143203b91c1dcac4a947632c954cac0a2af3aa880bb0b344482b6971f"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/reference/diagnostics.md",
-          "sha256": "b440d70356a42f5c39b42dbd0e02d818fc82b452974eb3baecbad3ad55e350ce"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/reference/gotchas.md",
-          "sha256": "871d656261a3ba70b1242fe87469ee92fcd287eb07700423c182b24fac31be71"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ad-manager/SKILL.md",
-          "sha256": "fbcaabd4148c038864b9ec73d270fc5176603a46803b97a59d37900ba64b45d2"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/brand-style",
-      "to": "plugins/marketing-smb/skills/brand-style",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/brand-style/SKILL.md",
-          "sha256": "4fc74f9af424ab4b04338b9028a1e4302b59395f1ef5f7067b2131bf56df8ac9"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/canva-creator",
-      "to": "plugins/marketing-smb/skills/canva-creator",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/canva-creator/reference/canva-api.md",
-          "sha256": "96bd35cb5c6c979ebf04266c0dc1739d43d315f5321cbfce46bca65203bb28c1"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/canva-creator/reference/examples/boutique-brief-campaign.md",
-          "sha256": "cfaf7867dea6d2398ec50d2ac7dcb853afe3228801263a0dd7b120f8b2412fda"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/canva-creator/reference/gotchas.md",
-          "sha256": "d6beb978d47525669766e15558501ad04a4a257d2b7a02087715030bc40b698c"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/canva-creator/reference/hubspot-staging.md",
-          "sha256": "ad1c3ee6de16494ef2b27085b78137d72231a0c0224cd5c687adc9497d88af22"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/canva-creator/SKILL.md",
-          "sha256": "b52ece244a1494d3097a28d3f40d899ed63b189dc121845ca0b0cfebf95c9f86"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/outreach-composer",
-      "to": "plugins/marketing-smb/skills/outreach-composer",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/outreach-composer/reference/gotchas.md",
-          "sha256": "e9c853a06a61905811142499afb43988d1c96e9932e3116af34f765231eeae1d"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/outreach-composer/reference/output_template.md",
-          "sha256": "fdb213a8a25ad7a151efd91899acb5d471d6bba64ff8a63a049a86af71f55943"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/outreach-composer/reference/sequence_patterns.md",
-          "sha256": "49e56a81e6dbeee17a504ee10010398353f28094d913ed102ce67fca35360128"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/outreach-composer/reference/slop_test.md",
-          "sha256": "476985e7a9195d3f6e31a251553fb38fbfa1644f2d1ee4455a628097c187c416"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/outreach-composer/SKILL.md",
-          "sha256": "6d66654d83db4c955ae82e8618b51cfca617f10dc1822eb4e05a1ad4b2ea6ac9"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/lead-finder",
-      "to": "plugins/marketing-smb/skills/lead-finder",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/reference/gotchas.md",
-          "sha256": "134dfdf334ce31eb3c175592394a8e3eb019435267809f246403e363ceec362f"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/reference/icp_method.md",
-          "sha256": "2acd7631702b0450536aecc3e0fb0a3d7c129bb7b8915673a4b255efdc943a1f"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/reference/output_template.md",
-          "sha256": "cc145d64aa281f5523d7d949c7bb9f54dfcc096aefeb8f77a5e631aeac0681b5"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/reference/scoring.md",
-          "sha256": "e32da4efe465b507ad1f37d66e950cd2947162c93a930808c9b1f2da3d107621"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/reference/sourcing.md",
-          "sha256": "adeff275f1ac2cb1ae0d2266b1fa0fc7aefdc49ca4b116eb9065e94aa53702fa"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-finder/SKILL.md",
-          "sha256": "11b7c02457890addb8da5d3eeeffba45ca095e564bd5555a8e4e337fe67f0b76"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/lead-triage",
-      "to": "plugins/marketing-smb/skills/lead-triage",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/lead-triage/reference/examples/happy-path-triage.md",
-          "sha256": "6a1f683c297f134a52ff0dc2eb9d2fb4a1fcd9cfead9f2092dc2096b21e0d201"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-triage/reference/gotchas.md",
-          "sha256": "8d5a5643384da4b900fa15f360eb3431691f892c14b0be7690147b1aaddad755"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-triage/reference/hubspot-scoring.md",
-          "sha256": "8e816726938606433418f2685ae97b54605f760f3ce3872206fa5f3cd56b4ff0"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/lead-triage/SKILL.md",
-          "sha256": "df220ddae27b1c4a917b36fb5e2f15a3f522e8128aa446dfbdd472e1e9771300"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/speed-to-lead",
-      "to": "plugins/marketing-smb/skills/speed-to-lead",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/speed-to-lead/reference/approval.md",
-          "sha256": "e665efc148c5c7ee6869948eb3f7b02abe074df623d12a60c23466b3105628e3"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/speed-to-lead/reference/gotchas.md",
-          "sha256": "16e7a29a0a1d7e72d147d9c22933ff8468d27bd3e6c1216bc06d3509f67feab1"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/speed-to-lead/reference/qualification.md",
-          "sha256": "bb7d6205ec1c0527b26dd2b34a532bcfa17557d777a6a941e75e379599bf8979"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/speed-to-lead/reference/response_patterns.md",
-          "sha256": "46484af6b02c7b03b214d3dceacf1580838a02d51da12e5622c6c4b75a47ef49"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/speed-to-lead/SKILL.md",
-          "sha256": "c30ccc85bf54e78bc66e204ef72d6f4954250a3516795c32a8a83e9572a5b1ac"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/reactivate",
-      "to": "plugins/marketing-smb/skills/reactivate",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/reactivate/SKILL.md",
-          "sha256": "734946c30236c86adc55eecfb2694a0e02ca12625654633597d3c303bf39e210"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/review-reputation",
-      "to": "plugins/marketing-smb/skills/review-reputation",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/reference/churn-signals.md",
-          "sha256": "57982e79d0e54ffc841041ff578f0adea9c110d55c949c35a48bbe8fe960e75e"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/reference/examples/example-report.md",
-          "sha256": "c3b9e399aa9688e0406543cbde16755d571a7110a20d13603e32adfa7cc55dbe"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/reference/gotchas.md",
-          "sha256": "e830405ed94661b2e5c717d56a3080c3546fca6989a7fb03e59d4bd26f863bea"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/reference/response-patterns.md",
-          "sha256": "59d036e868f1d7979c84134023d8827eb2ede9b5a9a171ed193df01fe8b2c74d"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/reference/sources.md",
-          "sha256": "bb6fe6d3c9b69fe1ac229531ae9e5aa9f457e6393b73701faf4449a890832100"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/review-reputation/SKILL.md",
-          "sha256": "5994e6bf2cd7d80b99fb6ddeee149a3a7ec4cec8b4d5c40acfcabd166e578809"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/seo-ai-visibility",
-      "to": "plugins/marketing-smb/skills/seo-ai-visibility",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/reference/ai_visibility.md",
-          "sha256": "e996059b96b52a630dce97022362ea9895a2d01cc6d6060a49c73bb9ce87bedc"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/reference/audit_checklist.md",
-          "sha256": "3c63afbe7305a1789a2555d29d082975a92c03484ccf0f74d8555858018630a9"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/reference/catalog_refresh.md",
-          "sha256": "db28f9a65060718dd0c5b3cd8086a383037663dde3b8eb6b66ba4dffee0b44c9"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/reference/content_rewrite.md",
-          "sha256": "38d47dfde73edbec89baa19c707a32e3226dcb5ce41ef1b6744d7d4807dc15c6"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/reference/gotchas.md",
-          "sha256": "03eae4af61351ea7d7c748c8d7a8971ab74550f9c29e4a3fd0f09d20f672fa26"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/seo-ai-visibility/SKILL.md",
-          "sha256": "d6201648ed9e004da1d33c5e640ad2d34fd51a34d8cd06643021262d4e7dd72f"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/crm-autopilot",
-      "to": "plugins/marketing-smb/skills/crm-autopilot",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/cleanup-checklist.md",
-          "sha256": "5f298e292f3809a8de7a116ee3143a3fe54a1fcec862e4b349d79fa2cca23a68"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/examples/cleanup-deal.md",
-          "sha256": "ca1fe647750d0c21dca35e9f8d5eb0b23c60830bc97f2e0ffa1f3be30a6c1224"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/examples/log-call-happy-path.md",
-          "sha256": "82f1e248ca324a5e32e2dfaddc81fc709eca9472f031f9f7abb12402da68684d"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/examples/log-email-happy-path.md",
-          "sha256": "23db4519d76bbf97e8abeae88c269c3b516585cd357efd90e4c16a167d48acdc"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/gotchas.md",
-          "sha256": "e1e7e1733be473341d0fd40a05262deb1c41e59bb0140d8ddc13792ff4520d12"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/hubspot-fields.md",
-          "sha256": "e01f25878097253ec943e683bd968de55b28c6e48b6651f867d29d6b74b5cbda"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/lightweight_crm.md",
-          "sha256": "ab3e2fb604fbf196a0e9dade2b90264bae31f2899423012769c38844212d3444"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/salesforce-fields.md",
-          "sha256": "ebeb43c2c2a95b29c910c0e56188df89e961e95e6ba33d7a0727f0554be2fd62"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/reference/standing_mode.md",
-          "sha256": "0720aae35fffc71455f9a4798b00809129826e578a106ef95e22e5ef3bca22ac"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/crm-autopilot/SKILL.md",
-          "sha256": "84ed0379988abdb28f153d71513b49a813b815feef4241377efa0fd1f7949712"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/grow-pipeline",
-      "to": "plugins/marketing-smb/skills/grow-pipeline",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/grow-pipeline/SKILL.md",
-          "sha256": "086933d7aa21a8e6781febc95eed49921acd3d25018016801cef1f6b1633f524"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/growth-pulse",
-      "to": "plugins/marketing-smb/skills/growth-pulse",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/growth-pulse/reference/data_sources.md",
-          "sha256": "bf4526fac015a08d86fd4fbee6ec756f16b0b99d9099c1b2ca4c2219c84a95b7"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/growth-pulse/reference/gotchas.md",
-          "sha256": "599f1777650817ae22027c290de255c8fbe6c3c6bb2e77d00f6cf1a002f1c749"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/growth-pulse/reference/output_template.md",
-          "sha256": "cd60731d1f769777e636835e2791c2dac32597ca05eabe2d2dbeb9cf8c28e7ab"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/growth-pulse/reference/thresholds.md",
-          "sha256": "6f8d114ba0c703187d4905ee0aa9398cd31f8c390c25ae02dc8551680455a13a"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/growth-pulse/SKILL.md",
-          "sha256": "f160984e13fe623a49df2a90f06d0984aa7dc5d62331a984d71c078913552f59"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/marketing-monday",
-      "to": "plugins/marketing-smb/skills/marketing-monday",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/marketing-monday/SKILL.md",
-          "sha256": "706f7f307c5ea0941598ad482466c398b0857ec8fcc7739227c0e4ccff502979"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/ticket-deflector",
-      "to": "plugins/marketing-smb/skills/ticket-deflector",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/ticket-deflector/reference/examples/deny-refund-request.md",
-          "sha256": "f779ea457a071fdf868f1771ef5ad2d7faa95285d0339c6518dbb82ff26e984f"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ticket-deflector/reference/examples/respond-refund-request.md",
-          "sha256": "5220ba50b03ab6f3b25075d71d33c7df7c4100872cf35d30b84b3f1169417f5b"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ticket-deflector/reference/gotchas.md",
-          "sha256": "6194ad1d2ebea6633871ff062150259fc1f2bdfb3e8abe4a50dad99ac0d9d2c6"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/ticket-deflector/SKILL.md",
-          "sha256": "81fdc654c5d6b6f780598ce4ea1fd664ba51ea7d6d82f19060a2c52590295968"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/inbox-manager",
-      "to": "plugins/marketing-smb/skills/inbox-manager",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/reference/digest_format.md",
-          "sha256": "82ff40df5a9fb88b529474a29f7e745a35bd6a16757cb8ec7521073693c05826"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/reference/gotchas.md",
-          "sha256": "f6d209fd64045adfd2e07d1ed3ca24c352648a66956de904675530f3292df427"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/reference/handoffs.md",
-          "sha256": "d41f4faaf745ee4c84d34fc7dd711187b105e056638e0e78bf7f679d62896e71"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/reference/reply_drafting.md",
-          "sha256": "2b7108d88ffb809879c50692459fd3a5046a94e9587e69619cfdbc7a24e23b42"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/reference/triage_rules.md",
-          "sha256": "523279c4a5d27a68dcb10814c283f8328dcfe419c89ed4b24371e524324bdcc5"
-        },
-        {
-          "path": "plugins/marketing-smb/skills/inbox-manager/SKILL.md",
-          "sha256": "fbe62adda04b8c8da4d0ea1c191ffc174eec367ee8adc86e15d56324e64e1814"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/skills/call-list",
-      "to": "plugins/marketing-smb/skills/call-list",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/skills/call-list/SKILL.md",
-          "sha256": "790e100fae8b8599b5a9996cb9fa01a1a7d15c644df6e2f031640856123ba626"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "small-business/shared",
-      "to": "plugins/marketing-smb/shared",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-smb/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
-      "files": [
-        {
-          "path": "plugins/marketing-smb/shared/absent-is-not-zero.md",
-          "sha256": "89c965f362dc70ea9f981a372fcdfc136ad79db21d68378bfe21f285dc584138"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/artifact-style.md",
-          "sha256": "fd691d1e07b7e77a0fae64f4ff2c628bb9b2f2aae21029b15215e038e58ed0f5"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/chain-seams.md",
-          "sha256": "b976d391a8c0db3ec67fb82e6ca76b0a53981ffa0b7fbc0fa8f32f2513010083"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/connector-call-shapes.md",
-          "sha256": "22a7ef0942b6644a258da56dc1004b1e287f51510444fc8531ae296e71ccc88a"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/connector-neutrality.md",
-          "sha256": "9d533c0e0f54a20e9b3b650d293dc66f6f51d10bdb523dd700bb61ae34a35cb2"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/crm-of-record.md",
-          "sha256": "b0e1a8dbe634e7513801d41a034b8907996d49fa81d9ec0f2962491168584d40"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/currency-and-locale.md",
-          "sha256": "8b1fb6326c1de987b2f118a0e3e559083708775eb4c17dd2eacc8d726dbd5dc8"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/document-format.md",
-          "sha256": "6d7b812ff284bd47ee560278a53d9ab35f66a20cda36bfa6be8f9902f515aa8f"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/gmail-inbox-traps.md",
-          "sha256": "4f3b8a4e7bd34509f5f842c1ddcb6eaef3c5b20073ab491937e30908b1f20568"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/personal-data.md",
-          "sha256": "a4bc201ded084f23b72ffa9147a6ad6ef8e98764ffe27d871ff863ce32483bdc"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/quickbooks-report-traps.md",
-          "sha256": "e7504fb72a3f53f5be19c4cd24dcc8aac42dfc175f9f4c0206f48b9170f62bdc"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/reference/artifact-example.html",
-          "sha256": "d6ad7494d8b44269a088adb982fdc9b59f5e157fd1f18069dc26b47545701f39"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/tenant-scope.md",
-          "sha256": "3db7cf4a7e7eca6b6cd25a0d06d33876f5c91c679c1d98a6f131e02b3246b441"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/untrusted-content.md",
-          "sha256": "d48587210f93e30127762f87f6a0c725ae2d6f0f196740595094451897e2fdb4"
-        },
-        {
-          "path": "plugins/marketing-smb/shared/voice-profile.md",
-          "sha256": "7a6657a3389746c30c4fcc14ae0fa7298c0f49350fa382296fc6b885c35583d5"
         }
       ]
     },
@@ -6205,82 +4977,194 @@
       ]
     },
     {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "data/skills/analyze",
-      "to": "plugins/marketing-research/skills/analyze",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-research/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/sms",
+      "to": "plugins/marketing-sales/skills/sms",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
       "files": [
         {
-          "path": "plugins/marketing-research/skills/analyze/SKILL.md",
-          "sha256": "4ee816363d944c7a959e43384576d979a414f37fff7071c0bfb8935aae10143e"
+          "path": "plugins/marketing-sales/skills/sms/evals/evals.json",
+          "sha256": "cb0b825cb124b131792e6d7bb5f7bdd1557b39905568f356e1e3a172f197bbd1"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/compliance.md",
+          "sha256": "bbfb8f7c359cad650b7b2d27108e2bb12365a6c604e464ba3e94195b3938f149"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/platforms.md",
+          "sha256": "3f3e54cae72bb722703be6bae76dc1f6fa2312d5541105d425bcc07cd7a3ff12"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/sequence-templates.md",
+          "sha256": "c61e72b00bfbe80e87a771840164a2a487585f202bbd3f010d8c60485339b220"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/whatsapp.md",
+          "sha256": "359f03cd9528a5ddf19344b1ac156daed77ff3396921ffa31ede0fda4799ce63"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/SKILL.md",
+          "sha256": "4ba2e90b0dc60a2ad2438db2b5215863a899eb4499a9ad938c0a195ac78146ef"
         }
       ]
     },
     {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "data/skills/explore-data",
-      "to": "plugins/marketing-research/skills/explore-data",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-research/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/referrals",
+      "to": "plugins/marketing-sales/skills/referrals",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
       "files": [
         {
-          "path": "plugins/marketing-research/skills/explore-data/SKILL.md",
-          "sha256": "af7590fa616360259da712b5ede5f79b817beb854c47a465f95774354988e8a2"
+          "path": "plugins/marketing-sales/skills/referrals/evals/evals.json",
+          "sha256": "5148d0e25787ed7b2305b3f356ebf4c329181933696d1085a3f53f3b32b0e766"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/affiliate-operations.md",
+          "sha256": "fc045ff9c7eba29b13219d56d28fb15c8240439acf2df7e7a6205836948513a0"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/affiliate-programs.md",
+          "sha256": "b6fe63ca69462d28b7be74f4f5f4f237d2c9f72179dc5d3ef80f8fab37fccce7"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/program-examples.md",
+          "sha256": "3ba131b1d6f77c115134a6d56bbf10709fe4822f65b6a3446605cadeebc6b107"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-platform-rules.md",
+          "sha256": "9c537eaf4be1799d58f1c563fc660f1b4303c89feded6b2eda304c4ff2c0cb01"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-program-operations.md",
+          "sha256": "9ca87ad31a59da14f525c273f2c3df90d47fedec7e38d7689529f6ea8e445192"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-programs.md",
+          "sha256": "b5e3783f12da945bafd88c135e1ccebbf1cfb578715b02c0cf73b50af00aa645"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/viral-mechanisms.md",
+          "sha256": "04224240fae94bcf9bc64c7d8cac507bdd570049144e4df33946ac4ae8a483e4"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/SKILL.md",
+          "sha256": "788d7a6f70142e069afe00bfc345cce6965e3e91d7aca0192b080552891aa523"
         }
       ]
     },
     {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "data/skills/create-viz",
-      "to": "plugins/marketing-research/skills/create-viz",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-research/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/offers",
+      "to": "plugins/marketing-sales/skills/offers",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
       "files": [
         {
-          "path": "plugins/marketing-research/skills/create-viz/SKILL.md",
-          "sha256": "3b13a9c2c9d2b1d36f9c323d952d93f578216f2094bc80d4be6fd4ccbfe9b77d"
+          "path": "plugins/marketing-sales/skills/offers/evals/evals.json",
+          "sha256": "abfd1e7a6040a7bd09440d2cda7410a20e20a67a40cb562953d62a0f1c467ece"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/bonus-stacking.md",
+          "sha256": "872abbfd14501fd0b097f5ae62b9931571152d43b6690b57df5e65ab48aedfbd"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/examples.md",
+          "sha256": "f1033e181845effe8c659800aaf68523686be6bdcb1c5e256c87008e8ea638af"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/guarantee-design.md",
+          "sha256": "daa421558b664fe5a335c6cb764d47755799662c79606551a848bba864255c29"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/offer-anatomy.md",
+          "sha256": "0810080788bedc9b40dc0aba53109991aa816397f4b45e813289985eb8a64cad"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/offer-formats.md",
+          "sha256": "32988e0b187e5ef6cf6a8fa86105612852cbc8edc91eebab098d4da50464aadf"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/saas-offers.md",
+          "sha256": "1b21638f0fd2e623f638c13f4b82e2d8c8ecb79d1324f0183f8322db5f5ceea3"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/scarcity-urgency.md",
+          "sha256": "4abe51a54188e6c93feb6cface92abc5c8e03212b8ade5bd9366ed159ad3f8f8"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/value-equation.md",
+          "sha256": "4610ff358be2be643e7783884e628f01e1e0c56915a7924e5ccb92c096121eff"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/SKILL.md",
+          "sha256": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
         }
       ]
     },
     {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "data/skills/data-visualization",
-      "to": "plugins/marketing-research/skills/data-visualization",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-research/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/public-relations",
+      "to": "plugins/marketing-sales/skills/public-relations",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
       "files": [
         {
-          "path": "plugins/marketing-research/skills/data-visualization/SKILL.md",
-          "sha256": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d"
-        }
-      ]
-    },
-    {
-      "source": "anthropics/knowledge-work-plugins",
-      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
-      "from": "data/skills/build-dashboard",
-      "to": "plugins/marketing-research/skills/build-dashboard",
-      "license": "Apache-2.0",
-      "copyright": "Anthropic, PBC (según el repositorio de origen)",
-      "licenseFile": "plugins/marketing-research/licenses/apache-2.0-anthropic-knowledge-work-plugins.txt",
-      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "files": [
+          "path": "plugins/marketing-sales/skills/public-relations/evals/evals.json",
+          "sha256": "d0aceb0d4953e73b05e014d46e74ee18083b05f4f66613ee0ea91db329c9b11b"
+        },
         {
-          "path": "plugins/marketing-research/skills/build-dashboard/SKILL.md",
-          "sha256": "6f23faa0b266820a23096f76df9d83e6b67597af4fc8c3306b4eba7e9f409f99"
+          "path": "plugins/marketing-sales/skills/public-relations/references/crisis-communications.md",
+          "sha256": "55a00b7d23af710a4fe23b695707c1cc361ac94673bcd93ca76a2be0c0834aea"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/journalist-pitching.md",
+          "sha256": "ba0b853771cbf6eb29540694b0dee72a393cd79b46d7fd2d9b70c8bbcf85c663"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/media-outlets.md",
+          "sha256": "49c727db10a86d0d227275b970a131d677961ef7cf16e0fc8ced588688133899"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/newsjacking.md",
+          "sha256": "73930fd20a8fcf73f6d47c28d9a1574f241006434267b9043e8ab0461f0f2d42"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/podcast-guest-prep.md",
+          "sha256": "cd6dba9a9961a74777a0c7e7df1e7132264aa7e04f93375f092fb826ec720b19"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/press-platforms.md",
+          "sha256": "e999335222a30df0954e324e6d35ea269c5d9228c609c0f33bc1d2bb528fb244"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/press-releases.md",
+          "sha256": "7e48263371de121817338c92b9b4a39c42814bf68baecf2e24dbfd9da603a8ad"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/statement-templates.md",
+          "sha256": "65bfd1995ddcacd9dadaaa9174b586c831e857ac163b0f53ec35ff9e4f81fc52"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/story-angles.md",
+          "sha256": "2fc3597707d8eab35dc021e2e0e79af82b56283cb8bc024011e78b995e56db07"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/SKILL.md",
+          "sha256": "e97ecd0ecb73a5f163086482a99cd9674e26162308a0f69e58c44d9c1787e3f9"
         }
       ]
     }
