@@ -207,6 +207,10 @@
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
 
+## ADR-032 — Locución local con las voces de Windows (2026-12-10)
+
+- **Decisión:** comando `voice` y `audio.voiceover` usando System.Speech (SAPI), que ya viene con Windows. No se descarga ni se redistribuye ningún modelo ni voz; no hay licencias nuevas. Se evaluó Piper (MIT) pero exige bajar un modelo y cada voz tiene licencia propia: queda como opción futura, con permiso y licencia leída.
+- **Límites:** solo Windows; calidad robótica; la música no baja sola bajo la locución (un intento de ducking con la locución como señal trabó el grafo de ffmpeg tras 3 ciclos, por eso `validateTimeline` exige `duck: false`). Voz sintética: se rotula al publicar.
 ## ADR-031 — Grabaciones de pantalla: foco y resaltado de clics (2026-12-10)
 
 - **Decisión:** `fx.focus` (recorte a región) y `fx.clicks` (marco amarillo de 0,6 s) para clips de video, con ffmpeg (`crop` y `drawbox`). `RENDER_REV` pasa a 8. Gratis y local.

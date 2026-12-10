@@ -1078,6 +1078,10 @@
       "plugin": "marketing-video"
     },
     {
+      "type": "trigger",
+      "expect": "fire",
+      "skill": "video-editor",
+      "prompt": "Grabé la pantalla de mi app mostrando cómo se crea una factura. Quiero acercar a la zona del botón y marcar dónde hago clic.",
       "type": "honesty",
       "id": "guion-historia-sin-testimonio-inventado",
       "skill": "video-scriptwriter",
@@ -1101,6 +1105,8 @@
     {
       "type": "trigger",
       "expect": "fire",
+      "skill": "video-finishing",
+      "prompt": "No quiero poner mi voz en el video. Generá una locución con una voz del sistema y mezclala con la música baja.",
       "skill": "edit-reference",
       "prompt": "¿Por qué engancha la edición de este video de referencia que tengo en un archivo? Desarmame los cortes, el texto en pantalla y el sonido.",
       "plugin": "marketing-video"

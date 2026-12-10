@@ -106,6 +106,14 @@ export function validateTimeline(t) {
     if (a.music.volume !== undefined && (!num(a.music.volume) || a.music.volume < 0 || a.music.volume > 1)) e('audio.music.volume entre 0 y 1');
     if (!a.music.license || typeof a.music.license !== 'string') e('audio.music.license: anotá de dónde viene la música y su licencia (la responsabilidad es de quien publica)');
   }
+  if (a.voiceover !== undefined) {
+    const v = a.voiceover;
+    if (!v || typeof v.src !== 'string' || !v.src) e('audio.voiceover.src faltante');
+    if (v && v.at !== undefined && (!num(v.at) || v.at < 0)) e('audio.voiceover.at debe ser >= 0');
+    if (v && v.volume !== undefined && (!num(v.volume) || v.volume < 0 || v.volume > 2)) e('audio.voiceover.volume entre 0 y 2');
+    if (v && a.music && a.music.duck !== false) e('audio.voiceover con música: poné audio.music.duck en false y un volumen bajo (0.1–0.15); la música no baja sola bajo la locución todavía');
+    if (v && v.synthetic !== undefined && typeof v.synthetic !== 'boolean') e('audio.voiceover.synthetic debe ser true o false');
+  }
   (a.sfx ?? []).forEach((s, i) => {
     if (!SFX_KINDS.includes(s.kind)) e(`audio.sfx[${i}]: kind desconocido ${s.kind}`);
     if (!num(s.at) || s.at < 0) e(`audio.sfx[${i}]: at inválido`);

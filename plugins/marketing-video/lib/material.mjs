@@ -30,6 +30,8 @@ export function checkMaterial(t, infoOf) {
   }
   const m = t.audio?.music;
   if (m && !infoOf(m.src)) out.push({ nivel: 'falla', texto: `audio.music: no se encuentra ${m.src}` });
+  const vo = t.audio?.voiceover;
+  if (vo && !infoOf(vo.src)) out.push({ nivel: 'falla', texto: `audio.voiceover: no se encuentra ${vo.src}` });
   return out;
 }
 

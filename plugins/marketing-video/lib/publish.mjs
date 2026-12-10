@@ -54,6 +54,8 @@ export function buildChecklist({ qc, platform = 'reels', timeline = null, cover 
       out.push(first <= 1.5 ? item('gancho', 'ok', `Texto de apertura a los ${first} s.`) : item('gancho', 'revisar', `El primer texto aparece a los ${first} s: el gancho llega tarde.`));
     }
     const music = timeline.audio?.music;
+    const vo = timeline.audio?.voiceover;
+    if (vo) out.push(item('voz', 'manual', vo.synthetic ? `Locución con voz sintética (${vo.src}): rotularla como contenido generado donde la plataforma lo pida y confirmar que el uso de la voz está permitido.` : `Locución (${vo.src}): confirmar que la persona que habla dio su consentimiento para este uso.`));
     out.push(music ? item('musica', 'manual', `Música (${music.src}): confirmar licencia y uso permitido en la plataforma.`) : item('musica', 'ok', 'Sin música de terceros (efectos sintetizados propios).'));
   }
 
