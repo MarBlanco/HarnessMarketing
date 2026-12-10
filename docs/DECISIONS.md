@@ -206,3 +206,9 @@
 - **Música y sonido:** no se generan canciones. Los efectos se sintetizan con ffmpeg. La música la aporta la persona con licencia anotada en `audio.music.license` (el validador lo exige); se listan sitios para buscarla, **sin verificar su licencia vigente**.
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
+
+## ADR-028 — Estilo de video por cliente (2026-12-10)
+
+- **Contexto:** el estilo de edición se decidía pieza por pieza; `brand.visual` solo cubría portadas. Uso personal y local; sin servicio.
+- **Decisión:** bloque opcional `video` en `brand.json` (subtítulos, gradación, zoom de fotos, transición, música) y comando `timeline style`. Lo definido en `timeline.json` manda; el estilo solo rellena. Los subtítulos leen `timeline.style.captions`; `--font` los pisa.
+- **Límite:** es un punto de partida, no una medida de calidad. Las tipografías deben estar instaladas en el equipo que renderiza.

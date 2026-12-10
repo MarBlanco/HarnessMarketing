@@ -24,3 +24,7 @@ Decide cada plano y deja todo en `timeline.json`, el contrato que puede consumir
 - Transiciones con sentido: corte seco por defecto; `fade`/`dissolve` para paso de tiempo; `slide`/`wipe` para cambio de tema. Máximo una transición decorativa cada 3 cortes.
 - Gradación (`warm`, `cool`, `contrast`, `mono`) igual en todo el video para unificar fuentes distintas.
 - Lo que ffmpeg **no** hace aquí: gráficos animados, rastreo de caras, reencuadre automático inteligente. Decir qué se simplificó.
+
+## Estilo de la marca
+
+Si el cliente tiene bloque `video` en `brand.json`, aplicalo antes de ajustar a mano: `node ${CLAUDE_PLUGIN_ROOT}/bin/video.mjs timeline style <timeline.json> --brand <cliente> --write`. Solo completa lo que el timeline no define. Revisá el resultado con `render --preview`: el estilo es un punto de partida, no un juicio de calidad.

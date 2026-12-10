@@ -14,6 +14,7 @@
 //   node bin/video.mjs render <timeline.json> [--out salida.mp4] [--font Arial] [--run] [--final] [--width 720] [--threads 2]
 //        por defecto liviano (720 px, 24 fps, 2 hilos, prioridad baja); --final = resolución del timeline
 //   node bin/video.mjs timeline color-match <timeline.json> [--write]   iguala brillo y saturación entre tomas
+//   node bin/video.mjs timeline style <timeline.json> --brand <id|brand.json> [--write]   aplica el estilo de video de la marca (solo lo no definido)
 //   node bin/video.mjs timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]   alinea los cortes al pulso
 //   node bin/video.mjs timeline sfx-auto <timeline.json> [--write]     whoosh en transiciones y click en cortes secos
 //   node bin/video.mjs beats <audio> --out <beats.json>                 detecta BPM y pulso de la música
@@ -50,6 +51,7 @@ import { makeCover, makeCoverAB } from '../lib/cover.mjs';
 import { checkMaterial, infoFromDisk } from '../lib/material.mjs';
 import { checkLegibility } from '../lib/legibility.mjs';
 import { addEntry, addMetrics, emptyRegistry, METRICS, renderReport, report as registryReport } from '../lib/registry.mjs';
+import { applyStyle, captionOpts, loadVideoStyle } from '../lib/style.mjs';
 import { hookVariant } from '../lib/variants.mjs';
 import { contactSheet } from '../lib/review.mjs';
 import { MUSIC_SOURCES, SFX, sfxFilter, sfxInput } from '../lib/sounds.mjs';
@@ -120,7 +122,7 @@ async function main() {
       if (!file || !opt('--out')) die('Uso: captions export <timeline.json> --format srt|vtt|ass --out <archivo>');
       const t = readJson(file);
       const w = checkCaptions(t.captions ?? []);
-      writeOut(opt('--out'), fmt === 'ass' ? toAss(t.captions, { width: t.width, height: t.height, font: opt('--font', 'Arial'), safeBottom: safeBottom(t.platform) }) : fmt === 'vtt' ? toVtt(t.captions) : toSrt(t.captions));
+      writeOut(opt('--out'), fmt === 'ass' ? toAss(t.captions, { width: t.width, height: t.height, font: 'Arial', ...captionOpts(t, opt('--font')), safeBottom: safeBottom(t.platform) }) : fmt === 'vtt' ? toVtt(t.captions) : toSrt(t.captions));
       if (w.length) console.error(`Avisos de lectura:\n- ${w.join('\n- ')}`);
       return console.log(`${t.captions.length} bloques -> ${opt('--out')}`);
     }
@@ -155,6 +157,16 @@ async function main() {
       console.log(JSON.stringify(plan.map((p, i) => ({ clip: t.clips[i].id, ...p })), null, 2));
       return save(timeline);
     }
+    if (sub === 'style') {
+      if (!opt('--brand')) die('Uso: timeline style <timeline.json> --brand <id-del-cliente|ruta/brand.json> [--write]');
+      let r;
+      try { r = loadVideoStyle(opt('--brand')); } catch (x) { die(x.message); }
+      if (!r.video) die(`la marca (${r.file}) no tiene bloque video: nada que aplicar`);
+      let a;
+      try { a = applyStyle(t, r.video); } catch (x) { die(x.message); }
+      console.log(a.changes.length ? a.changes.join('\n') : 'sin cambios: la línea de tiempo ya define todo lo que el estilo fijaría');
+      return save(a.timeline);
+    }
     if (sub === 'snap') {
       if (!opt('--beats')) die('Uso: timeline snap <timeline.json> --beats <beats.json> [--tol 0.3] [--write]');
       const errs = validateTimeline(t);
@@ -182,7 +194,7 @@ async function main() {
       writeOut(resolve(opt('--as')), JSON.stringify(v, null, 2));
       return console.log(`variante de gancho guardada en ${opt('--as')}. Renderizala aparte y compará retención entre las dos.`);
     }
-    die('timeline: new | validate | stats | color-match | snap | sfx-auto | hook');
+    die('timeline: new | validate | stats | color-match | style | snap | sfx-auto | hook');
   }
   if (cmd === 'beats') {
     const [a] = positional(1);
@@ -278,7 +290,7 @@ async function main() {
     let ass = null;
     if (t.captions?.length) {
       ass = 'captions.ass';
-      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: opt('--font', 'Arial'), safeBottom: safeBottom(t.platform) }));
+      writeOut(resolve(baseDir, ass), toAss(t.captions, { width: dims.width, height: dims.height, font: 'Arial', ...captionOpts(t, opt('--font')), safeBottom: safeBottom(t.platform) }));
     }
     // Render por etapas (por defecto): cada clip se procesa solo, en su propio ffmpeg, a un archivo intermedio; luego se unen con
     // las transiciones. Así nunca hay 14 tomas HEVC abiertas a la vez (se agotaba la memoria). --single = un solo ffmpeg.

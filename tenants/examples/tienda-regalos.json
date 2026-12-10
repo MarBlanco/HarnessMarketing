@@ -119,5 +119,12 @@
     "boxOpacity": 0.82,
     "font": "Georgia",
     "titlePosition": "arriba"
+  },
+  "video": {
+    "captions": { "font": "Georgia", "size": 64, "primaryColor": "#FFFFFF", "highlightColor": "#E8567A" },
+    "grade": "warm",
+    "zoom": "in",
+    "transition": { "type": "fade", "dur": 0.3 },
+    "music": { "volume": 0.2, "duck": true }
   }
 }
