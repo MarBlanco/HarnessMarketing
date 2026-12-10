@@ -42,6 +42,5 @@ Tabla: mensaje original, clasificación, camino, borrador, qué dato del cliente
 
 Esta skill pone el perfil del cliente, el contrato y los gates. Para el oficio, apoyate en estas skills incorporadas (se invocan con la herramienta Skill; no reemplazan el contrato ni la aprobación humana):
 
-- `marketing-social-craft:reply-and-comment-writer`
 - `marketing-social-craft:community-management`
 - `marketing-social-craft:crisis-and-moderation`
