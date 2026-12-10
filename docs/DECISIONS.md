@@ -285,3 +285,8 @@
 - **Decisión:** `voice --engine kokoro` usa Kokoro-82M (pesos Apache-2.0, <https://huggingface.co/hexgrad/Kokoro-82M>) con `kokoro-onnx` (MIT, <https://github.com/thewh1teagle/kokoro-onnx>). Se instala fuera del repositorio (`.tts/`, ignorada por git): ni el modelo ni los paquetes se redistribuyen. Si no está instalado, se mantiene la voz de Windows.
 - **Alternativas descartadas:** Piper (código GPL-3.0); Qwen3-TTS (Apache-2.0, pero más pesado y orientado a GPU, no verificado en este equipo).
 - **Límites:** voces de español neutro o mexicano, sin clonación ni acento rioplatense; sigue siendo voz sintética. La calidad se juzgó por medición, no escuchando.
+
+## ADR-039 — Video de presentación vertical, en bloques y sin audio (2026-12-10)
+
+- **Decisión:** el video pasa a 9:16, 34 s, sin audio (la locución y la música no convencieron). Se organiza en bloques: título fijo, ventana tipo terminal con tarjeta de vista previa y lista numerada con ítem activo, tomando la idea de un video de referencia local (solo su estructura, no su contenido ni su estilo). El generador sigue siendo `docs/demo/build-demo.mjs` y todo el contenido se lee del repositorio.
+- **Se conserva** el motor de voz y la música como capacidades de `marketing-video`; solo dejan de usarse en este video.
