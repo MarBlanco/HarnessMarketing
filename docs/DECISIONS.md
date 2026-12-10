@@ -255,3 +255,8 @@
 
 - **Decisión:** `voice --ranges` mide los tramos con voz (ffmpeg silencedetect) y `audio.voiceover.speech` baja la música a 0,2 solo en esos tramos con una expresión de volumen. Reemplaza el sidechain, que traba el grafo de ffmpeg cuando la señal viene de una mezcla (ADR-032).
 - **Límites:** los tramos se miden una vez y se copian a mano al timeline; si cambia la locución hay que volver a medir. Verificado por niveles de audio, no escuchado.
+
+## ADR-034 — Se activa solo el conector de Canva (2026-12-10)
+
+- **Decisión:** `marketing-sales/.mcp.json` queda con Canva (diseño de piezas). Se quitan los conectores de CRM, automatización de email, analítica y datos de ventas (HubSpot, Klaviyo, Amplitud, Intercom, Clay, Apollo, Supermetrics, Similarweb, Ahrefs, Notion): sus skills ya se podaron (ADR-026) y el uso es local, sin servicios de terceros por defecto. Las copias de referencia siguen en `connectors/`.
+- **`marketing-web`:** se mantiene (landing pages y creatividades para campañas de redes, con pruebas propias); si se quiere un harness solo de redes, es el siguiente candidato a salir.
