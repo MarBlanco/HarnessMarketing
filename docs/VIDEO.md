@@ -52,10 +52,15 @@ Por defecto `render --run` procesa **un clip por vez** a intermedios en `.seg/` 
 - `legibility <video.mp4> --timeline <timeline.json>`: mide el fondo detrás de cada subtítulo en el video renderizado y avisa si es muy claro o muy cargado de detalle. Es una estimación (el texto quemado entra en la medida): señala dónde mirar.
 - `cover ... --text "A" --text-b "B"`: prueba A/B de portada, dos portadas del mismo video con distinto fotograma y título (`-A.png`, `-B.png`).
 - `registry add|metrics|report`: registro local (`tenants/local/video/registry.json`, o `--file`) de qué gancho y portada llevó cada video publicado y cómo rindió. Los datos los carga una persona desde la plataforma; el harness no estima métricas. El informe agrupa por tipo de gancho o variante de portada (`--by cover`) y no concluye con menos de 5 publicaciones por grupo.
+- `timeline style <timeline.json> --brand <id|brand.json> [--write]`: aplica el estilo de video de la marca (bloque `video` de `brand.json`: subtítulos con tipografía, tamaño y colores, gradación, zoom de fotos, transición y música). Solo rellena lo que el timeline no define; lo ya escrito manda y `--font` pisa la tipografía. Es la única forma de que cada cliente salga con su identidad sin repetirla pieza por pieza.
 - Ducking: la música baja sola cuando hay voz (`audio.music.duck`, activo por defecto; `false` lo apaga).
 - Transcripción local: `WHISPER_CPP_BIN` y `WHISPER_MODEL` apuntan al binario y al modelo de whisper.cpp; si no están definidas, `tools` dice qué falta.
 - Zoom con suavizado (arranca y frena sin tirones) y estilos de texto `title`, `price`, `cta`.
 - Los intermedios de `.seg/` se invalidan solos cuando cambia `RENDER_REV` en `lib/render.mjs`.
+
+## Receta de edición de una referencia
+
+La skill `edit-reference` descompone la edición de un video de referencia que ya tenés en un archivo (cortes, texto en pantalla, subtítulos, movimiento, sonido, gancho) en una hoja de ritmo y la traduce a parámetros del timeline y a un bloque `video` de `brand.json`. Mide con `catalog`, mira fotogramas, pide tu aprobación antes de aplicar nada y no copia guion ni planos. Nunca descarga videos.
 
 ## Herramientas opcionales externas (no se incluyen en el repo)
 

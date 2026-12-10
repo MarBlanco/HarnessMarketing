@@ -12,7 +12,7 @@ claude plugin install marketing-social-craft@marketing-harness
 claude plugin install marketing-sales@marketing-harness
 ```
 
-Opcionales: `marketing-smb` (pequeños negocios), `marketing-research` (investigación y datos), `marketing-intel` (contenido viral por nicho, con carga manual si no hay clave de YouTube) y `marketing-web` (páginas y QA). Si ya tenés otra copia de las skills de redes sociales activa, desactivala para no cargarlas dos veces.
+Opcionales: `marketing-research` (investigación y datos), `marketing-intel` (contenido viral por nicho, con carga manual si no hay clave de YouTube) y `marketing-web` (páginas y QA). Si ya tenés otra copia de las skills de redes sociales activa, desactivala para no cargarlas dos veces.
 
 ## 2. Crear el primer cliente
 
