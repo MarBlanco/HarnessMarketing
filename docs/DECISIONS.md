@@ -207,6 +207,12 @@
 - **Límites declarados:** Claude juzga por mediciones, fotogramas y transcripción, no «escucha» ni garantiza rendimiento; sin gráficos animados ni rastreo de caras; los efectos sintéticos son simples; solo los máximos de TikTok y Shorts están verificados (`profiles.mjs`), el resto se marca «no verificado»; la zona segura de subtítulos y el ritmo recomendado son criterios editoriales.
 - **Aprobación humana:** tres puertas (guion y plan; render de revisión; publicación). El harness no publica (hook `guard-publish`).
 
+## ADR-029 — Hoja de ritmo de una edición de referencia (2026-12-10)
+
+- **Contexto:** comparado con `coreyhaines31/marketingskills` (MIT), que trae una referencia para descomponer una edición en una hoja de ritmo, nos faltaba esa receta. Nuestro `av-breakdown` mide piezas propias con métricas; no arma una receta aplicable a material nuevo.
+- **Decisión:** skill propia `edit-reference` en `marketing-video`, escrita desde cero (no se copia texto del repositorio comparado). Usa `catalog`, `frames` y `transcribe`; exige puerta de aprobación; traduce la receta a parámetros del timeline y a `brand.video`.
+- **Límites:** solo archivos locales que la persona ya tiene, nunca descarga. Lo que se ve a ojo se rotula. Que la receta rinda se mide después con `registry`.
+- **Evals:** 4 casos de disparo y 2 de honestidad. Con modelo gratuito (FreeLLMAPI, simulación): 4 de 4 y 2 de 2.
 ## ADR-028 — Estilo de video por cliente (2026-12-10)
 
 - **Contexto:** el estilo de edición se decidía pieza por pieza; `brand.visual` solo cubría portadas. Uso personal y local; sin servicio.
