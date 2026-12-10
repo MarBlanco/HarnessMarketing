@@ -2,15 +2,39 @@
   "name": "marketing-harness",
   "version": "0.1.0",
   "private": true,
-  "description": "Harness de Claude Code exclusivo de redes sociales. Sin dependencias de ejecución.",
+  "description": "Harness de Claude Code para redes sociales: vender, publicar y gestionar comunidad con aprobación humana. Sin dependencias de ejecución.",
   "license": "Apache-2.0",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "check": "node scripts/check-skills.mjs && node scripts/check-consistency.mjs",
     "test": "node --test \"plugins/*/tests/*.test.mjs\" \"scripts/tests/*.test.mjs\"",
     "verify": "node scripts/verify-all.mjs",
     "clean-install": "node scripts/clean-install.mjs",
     "context": "node scripts/context-report.mjs"
-  }
+  },
+  "homepage": "https://github.com/MarBlanco/HarnessMarketing#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MarBlanco/HarnessMarketing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MarBlanco/HarnessMarketing/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugins",
+    "claude-code-skills",
+    "social-media-marketing",
+    "marketing-automation",
+    "content-creation",
+    "community-management",
+    "social-selling",
+    "video-editing",
+    "ffmpeg",
+    "human-in-the-loop",
+    "agent-skills"
+  ]
 }

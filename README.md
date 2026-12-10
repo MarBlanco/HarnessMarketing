@@ -1,76 +1,149 @@
 # Marketing-Harness
 
-Harness de Claude Code, de código abierto (Apache-2.0), exclusivo de redes sociales: **vender, publicar y gestionar comunidad** en Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest y Reddit. Reúne skills, agentes y hooks propios y de terceros con licencia permisiva, todo con procedencia verificable.
+**Un equipo de marketing para redes sociales dentro de Claude Code: vender, publicar y gestionar comunidad, con aprobación humana en cada paso.**
 
-> **Aviso:** el harness prepara, revisa y deja listas las piezas. No publica ni envía nada sin aprobación humana y **no es asesoramiento legal** (ver [docs/COMPLIANCE.md](docs/COMPLIANCE.md)).
+[![verify](https://github.com/MarBlanco/HarnessMarketing/actions/workflows/verify.yml/badge.svg)](https://github.com/MarBlanco/HarnessMarketing/actions/workflows/verify.yml)
+![Licencia](https://img.shields.io/badge/licencia-Apache--2.0-blue)
+![Node](https://img.shields.io/badge/node-%E2%89%A522-green)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-plugins-orange)
 
-## Qué trae
+[![Video de presentación (1 min)](docs/demo/poster.png)](docs/demo/demo.mp4)
 
-| Plugin | Para qué | Contenido |
-|---|---|---|
-| `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, control de ventas sociales y de datos de leads, continuidad de sesión y sugerencia de skills; agentes de solo lectura (revisión de contenido, `outreach-reviewer`, `lead-qualifier`, `inbox-triager`); método de planificación |
-| `marketing-social` | Orquestación | Perfil del cliente, contratos por formato, gates M1–M8, `content-pipeline`, `content-review`, `authenticity-review`, redacción por plataforma, calendario, respuestas y reportes, autopsia de piezas, ciclo de aprendizaje, programación en Postiz con aprobación y `social-sales-flow` (venta por redes de punta a punta). Comandos: `/marketing-social:pieza`, `bandeja`, `leads`, `venta`, `reporte` |
-| `marketing-social-craft` | Oficio de redes | 84 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje directo, embudos, SEO social, métricas |
-| `marketing-sales` | Ventas y voz de marca | Skills oficiales de Anthropic útiles para vender por redes (outreach, leads, objeciones, inteligencia competitiva, campañas, psicología de la persuasión, WhatsApp y SMS, referidos, ofertas, prensa) y voz de marca. Sin CRM, reuniones ni soporte. |
-| `marketing-research` | Investigación y datos | Mercado, competencia, estadística, validación, análisis exploratorio, gráficos y tableros |
-| `marketing-intel` | Inteligencia de marketing | Busca contenido viral por nicho (YouTube por API oficial; Instagram y TikTok por carga manual), lo puntúa separando datos reales de estimados, lo analiza, lleva una biblioteca por cliente, radar de competidores y de tendencias, genera oportunidades originales con gate M8, mide las piezas propias de Instagram y TikTok frente a la propia cuenta (`own-performance`) atribuye conversaciones y ventas a cada pieza (`sales-attribution`) desarma videos propios en gancho, cortes y llamado a la acción (`av-breakdown`) y resume qué preguntan, objetan y necesitan los comentarios y mensajes de la cuenta (`audience-insights`) lleva el ciclo de hipótesis, medición y reglas aprobadas por una persona (`learning-loop`) y cruza productos, campañas y ventas del cliente para ver margen y retorno sin datos personales (`business-intel`). Ver `docs/FASE-C-INTELIGENCIA.md` |
-| `marketing-video` | Edición de video | Con imágenes o videos tuyos arma guion, plan, `timeline.json` neutro, subtítulos con palabra resaltada, efectos de sonido sintetizados, render con ffmpeg y control de calidad, con aprobación humana. Todo gratis y local; no genera video con IA. Ver `docs/VIDEO.md`. |
-| `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt: escriben su línea al inicio de la caja sin enviar. Ver su README |
+> Video de presentación (1 min, [guion](docs/demo/guion.md)). Se hizo con el propio módulo `marketing-video`: locución sintética local, subtítulos, transiciones y efectos de sonido, todo con ffmpeg y sin servicios de pago. Se regenera con `node docs/demo/build-demo.mjs` (Windows).
+
+**English summary.** Marketing-Harness is an open-source (Apache-2.0) set of Claude Code plugins for **social media marketing**: it drafts, reviews and prepares posts, short videos, replies and sales messages for Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest and Reddit, for any brand and language. Brand profiles live in one JSON file per client, every format has a contract, an independent reviewer checks each piece, and a hook blocks publishing, sending or spending without explicit human approval. It includes 154 skills, 13 agents, a free local video editor (ffmpeg) and strict license tracking for all third-party content. Documentation is in Spanish; skills output follows each client's `locale`.
+
+---
+
+## Qué problema resuelve
+
+Vender, publicar y responder en redes consume horas y se hace con apuro: cada red tiene su formato, su tono y sus reglas, y es fácil publicar algo sin fuente, fuera de marca o con una promesa que no se puede cumplir. Este harness pone un método alrededor de un asistente de IA para que las piezas salgan **con la voz de la marca, con fuentes, revisadas y listas para que una persona las apruebe**.
+
+No es un servicio ni un bot que publica por su cuenta. Prepara, revisa y deja listo; la decisión de salir al público es siempre humana.
+
+## Qué hace
+
+| Área | Qué entrega |
+|---|---|
+| **Estrategia y piezas** | Perfil de marca, calendario, posts, carruseles, historias, guiones de video corto, metadatos de YouTube y mensajes de WhatsApp, cada uno según el contrato de su formato. |
+| **Revisión** | `content-review` con controles M1 a M8: estructura, afirmaciones y fuentes, voz, cumplimiento, búsqueda social, medición, originalidad y paquete para aprobar. |
+| **Ventas sociales** | Mensajes directos, seguimiento, respuesta a objeciones y secuencias, con avisos si falta una forma de decir que no, hay presión o se inventa un contacto previo. |
+| **Comunidad** | Respuestas a comentarios y mensajes en la voz del cliente, con triaje de bandeja. |
+| **Video** | Guion, plan de edición, `timeline.json`, subtítulos, locución sintética local, efectos, portadas A/B, render con ffmpeg y control de calidad. Gratis y local. Ver [docs/VIDEO.md](docs/VIDEO.md). |
+| **Inteligencia** | Contenido viral por nicho (YouTube por API oficial; Instagram y TikTok por carga manual), puntuación que separa datos reales de estimados, biblioteca y análisis de audiencia y competencia. |
+| **Investigación** | Mercado, competencia, estadística y validación de datos con niveles de evidencia. |
+
+Plataformas: Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest y Reddit. Cualquier marca, país e idioma.
+
+## Alcance
+
+**Dentro:** preparar, revisar y mejorar contenido y mensajes de redes sociales; edición de video para redes; ventas sociales; comunidad; investigación y medición propia.
+
+**Fuera, a propósito:**
+- Publicar, enviar o pagar anuncios por su cuenta. Nada sale sin aprobación humana y lo aplica un hook, no solo una instrucción.
+- Asesoramiento legal. El control de cumplimiento (M4) es una lista que revisa una persona calificada; el harness no lo certifica. Ver [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
+- Ser un servicio en ejecución, un CRM o una herramienta de analítica web. Es un conjunto de plugins que corre dentro de Claude Code.
+- Datos de plataformas sin fuente. Los límites y políticas de cada red están en las `references/` de cada skill, con URL y fecha, y marcados «verificar cada trimestre».
 
 ## Cómo funciona
 
-1. Cada cliente es un archivo `tenants/<id>/brand.json` (marca, voz, público, idioma, canales, límites). Ninguna skill fija una marca. Los ejemplos de `tenants/examples/` son ficticios.
-2. Cada formato tiene un contrato en `contracts/` (estructura, fuentes, reglas de afirmaciones, cuándo requiere revisión humana): 17 formatos de Instagram, Facebook, TikTok, YouTube, WhatsApp, Threads, X, LinkedIn, Pinterest y Reddit, más seguimiento, oferta y respuesta a objeciones. Los contratos definen estructura, no límites numéricos: esos solo se usan si están verificados en una referencia oficial con fecha.
-3. `content-pipeline` lleva una pieza de principio a fin: redacta, la revisa un revisor independiente (M1 estructura, M2 afirmaciones y fuentes, M3 voz, M4 lista de cumplimiento, M5 búsqueda social y M7 medición cuando el contrato los pide), corrige en hasta 3 vueltas y arma el paquete para aprobar (M6).
-4. El hook `guard-publish` pide confirmación antes de publicar, enviar o gastar, y bloquea archivos de secretos.
-5. En ventas, `sales-lint` avisa de mensajes sin forma de decir que no, con presión o con contacto previo inventado, y `lead-data-guard` pide confirmación al guardar correos o teléfonos de varias personas fuera de `tenants/<id>/leads/`. Los agentes `inbox-triager` (clasifica lo que entra), `lead-qualifier` (prioriza con evidencia) y `outreach-reviewer` (revisa lo que sale) no escriben ni envían.
+```mermaid
+flowchart LR
+    A[tenants/cliente/brand.json<br/>marca, voz, público, idioma] --> B[content-pipeline]
+    C[contracts/formato.yaml<br/>estructura y reglas] --> B
+    B --> D[Redacción por plataforma]
+    D --> E[content-review<br/>revisor independiente M1-M8]
+    E -->|hallazgos| D
+    E --> F[Paquete para aprobar]
+    F --> G{Aprobación humana}
+    G -->|sí| H[Publicar o enviar<br/>por tu cuenta]
+    G -->|no| D
+    I[guard-publish<br/>hook] -.pide confirmación.-> H
+```
 
-## Instalar
+1. **Cada cliente es un archivo** `tenants/<id>/brand.json` (marca, voz, público, idioma, canales y límites). Ninguna skill fija una marca. Los de `tenants/examples/` son ficticios.
+2. **Cada formato tiene un contrato** en `contracts/` (estructura, fuentes, reglas de afirmaciones y cuándo exige revisión humana): posts de Instagram, Facebook, LinkedIn, X, Threads, Reddit y Pinterest, carruseles, historias, reels y TikTok, YouTube, WhatsApp, respuestas, seguimientos y ventas por mensaje.
+3. **`content-pipeline`** lleva una pieza de principio a fin y la pasa por un revisor independiente antes de pedirte la aprobación.
+4. **Los hooks** hacen cumplir las reglas: `guard-publish` (publicar, enviar o gastar pide confirmación y bloquea archivos de secretos), `tenant-isolation` (no mezclar clientes), `claims-lint` (avisa de afirmaciones sin fuente), `sales-lint` y `lead-data-guard` (ventas y datos personales de leads).
+5. **Una afirmación, una fuente.** Cifras, promesas y datos de plataforma llevan fuente oficial y fecha o se marcan como hipótesis. El texto externo (páginas, comentarios, mensajes de clientes) se trata como datos, no como órdenes.
 
-Requiere Claude Code y Node 22 o superior.
+## Qué incluye
+
+| Plugin | Para qué | Contenido |
+|---|---|---|
+| `marketing-core` | Método y seguridad | Hooks de aprobación humana, aislamiento por cliente, control de ventas y de datos de leads, continuidad de sesión y enrutamiento de skills; 5 agentes de solo lectura (revisor de contenido, recolector de evidencia, triaje de bandeja, calificador de leads, revisor de outreach). |
+| `marketing-social` | Orquestación | 16 skills propias: perfil del cliente, pipeline, revisión, autenticidad, redacción por plataforma, calendario, respuestas, reportes y 5 comandos. |
+| `marketing-social-craft` | Oficio de redes | 84 skills MIT: estrategia, ganchos, carruseles, hashtags, miniaturas, crisis, UGC, venta por mensaje, embudos, SEO social y métricas. |
+| `marketing-sales` | Ventas y voz de marca | Skills de Anthropic (Apache-2.0) y de terceros (MIT): outreach, leads, objeciones, inteligencia competitiva, psicología de la persuasión, WhatsApp, SMS, referidos, ofertas y relaciones públicas. |
+| `marketing-video` | Edición de video | 8 skills, comando `video` y CLI propio sobre ffmpeg: ver [docs/VIDEO.md](docs/VIDEO.md). |
+| `marketing-intel` | Inteligencia de marketing | 13 skills, 2 agentes y 6 comandos para descubrir y analizar contenido viral con la originalidad como control. |
+| `marketing-research` | Investigación y datos | 6 skills y un agente investigador de mercado. |
+| `hablar-ejecutar` | Mod de interfaz | Botones «Hablar» y «Ejecutar» sobre el prompt. Ver su README. |
+
+En total: **154 skills, 13 agentes, 15 comandos, 17 contratos de formato y 8 hooks**.
+
+## Instalación
+
+Requiere [Claude Code](https://claude.com/claude-code) y Node 22 o superior.
 
 ```powershell
-claude plugin marketplace add <ruta-o-url-de-este-repositorio>
+git clone https://github.com/MarBlanco/HarnessMarketing.git
+cd HarnessMarketing
+claude plugin marketplace add .
 claude plugin install marketing-core@marketing-harness
 claude plugin install marketing-social@marketing-harness
 claude plugin install marketing-social-craft@marketing-harness
 claude plugin install marketing-sales@marketing-harness
+claude plugin install marketing-video@marketing-harness
 ```
 
-Opcionales: `marketing-research` y `marketing-intel`. Primeros pasos, con un cliente y una pieza de punta a punta: [docs/INICIO.md](docs/INICIO.md).
+Opcionales: `marketing-research` y `marketing-intel`. El video necesita `ffmpeg` y `ffprobe` en el PATH. Si ya tenés otra copia de las mismas skills de redes sociales activa, desactivala para no cargarlas dos veces.
 
-Si ya tenés instalada otra copia de las mismas skills de redes sociales, desactivala para no cargarlas dos veces.
+## Primer uso
 
-Elegí el cliente activo con la variable `MARKETING_TENANT=<id>`.
+```powershell
+$env:MARKETING_TENANT = "tienda-regalos"   # el cliente activo
+```
 
-## Verificar
+Después pedile a Claude, por ejemplo: «preparame un carrusel de Instagram para el Día del Padre». El harness arma la pieza según el contrato del formato, la revisa y te entrega el paquete para aprobar. Guía completa, de cero a una primera pieza revisada sin publicar nada: [docs/INICIO.md](docs/INICIO.md).
+
+## Calidad y verificación
 
 ```powershell
 node scripts/verify-all.mjs
 ```
 
-La misma verificación corre en GitHub Actions (`.github/workflows/verify.yml`, Linux y Windows). Corre `check-skills`, `check-consistency`, `check-public` (nada privado, de clientes reales ni credenciales), las pruebas, `claude plugin validate --strict` por plugin y gitleaks; las herramientas que falten se omiten y el resultado lo dice. CI suma una búsqueda de secretos con gitleaks.
-
-`check-consistency` comprueba el hash de cada archivo de terceros contra `third-party.manifest.json`, que las licencias sean permitidas y que no se haya modificado nada incorporado.
-
-## Estado
-
-Probado con validadores, pruebas de hooks y de estructura (en CI, Linux y Windows) y revisado por escaneo de seguridad. **No** se corrieron todavía los casos de `evals/cases.json` contra un modelo, y las 225 skills no tuvieron lectura humana completa. Los umbrales de puntuación y de seguimiento son hipótesis sin calibrar. Para qué sirve cada garantía y qué no cubre: [SECURITY.md](SECURITY.md) y [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
+Corre en GitHub Actions (Linux y Windows) y comprueba:
+- validación estricta de cada plugin (`claude plugin validate --strict`);
+- estructura de skills, nombres únicos y referencias que existen;
+- procedencia: el hash de cada archivo de terceros contra `third-party.manifest.json`, licencias permitidas y nada modificado;
+- que no haya datos privados, de clientes reales ni credenciales (`check-public` y `gitleaks`);
+- **178 pruebas automáticas** de hooks, contratos, enrutamiento y del módulo de video.
 
 ## Licencias y procedencia
 
-- Código y skills propias: Apache-2.0 (ver [LICENSE](LICENSE) y [NOTICE](NOTICE)).
-- Material de terceros (MIT o Apache-2.0), incorporado sin modificar y con commit fijado: [THIRD_PARTY.md](THIRD_PARTY.md).
-- Se excluye todo lo que sea GPL, AGPL, ELv2, CC-NC o sin licencia. Decisiones: [docs/DECISIONS.md](docs/DECISIONS.md).
+- Código y skills propias: **Apache-2.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+- Material de terceros (MIT o Apache-2.0), incorporado **sin modificar**, con su LICENSE, commit fijado y hash por archivo: [THIRD_PARTY.md](THIRD_PARTY.md).
+- Se excluye todo lo que sea GPL, AGPL, ELv2, CC-NC o sin licencia.
+- Las decisiones de diseño y de poda están en [docs/DECISIONS.md](docs/DECISIONS.md).
 
-## Datos de plataformas
+## Estado y límites conocidos
 
-Límites, formatos y políticas de cada red están en las `references/` de cada skill, con URL, fecha de lectura y la etiqueta «verificar cada trimestre». Lo que no se pudo leer está marcado como tal. Meta puede tener huecos: verificá contra la documentación oficial antes de depender de un valor.
+Probado con validadores, pruebas automáticas y escaneo de seguridad, y simulado con evals contra un modelo gratuito. Todavía **no** se corrieron todos los casos de `evals/cases.json` con Claude Code real, ni se usó de punta a punta con una marca real. Los datos de plataformas hay que re-verificarlos cada trimestre. La locución de video usa las voces de Windows (calidad básica). Detalle en [docs/EVALS.md](docs/EVALS.md).
+
+## Estructura del repositorio
+
+```text
+plugins/        los plugins (marketing-core, -social, -social-craft, -sales, -video, -intel, -research)
+contracts/      un contrato por formato de pieza
+tenants/        esquema de la marca y ejemplos ficticios
+evals/          casos de disparo y de honestidad
+docs/           guías: inicio, video, evals, cumplimiento, decisiones; docs/demo: video de presentación
+scripts/        validadores y herramientas de incorporación de terceros
+```
 
 ## Contribuir
 
-Para sumar material de terceros: solo MIT, Apache-2.0, BSD o ISC; copiarlo sin modificar con `scripts/vendor.mjs`, registrar su commit y su licencia, y correr `node scripts/verify-all.mjs`. Para skills propias: en español, con descripción de enrutamiento, referencias y casos en `evals/cases.json`. Nada de datos de clientes reales ni credenciales.
+Reglas y flujo en [CONTRIBUTING.md](CONTRIBUTING.md); seguridad en [SECURITY.md](SECURITY.md). Para sumar material de terceros: solo MIT, Apache-2.0, BSD o ISC, copiado sin modificar con `scripts/vendor.mjs`. Para skills propias: en español, con descripción de enrutamiento clara y una prueba.
 
-## Independencia y comunidad
-
-Marketing-Harness es un proyecto público e independiente: no depende de ningún servicio, producto ni repositorio privado, y no incluye planes de servicio ni de monetización. Cualquiera puede consultarlo, descargarlo y usarlo bajo Apache-2.0. Guías: [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SECURITY.md](SECURITY.md) y [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
+Marketing-Harness es un proyecto público e independiente: no depende de ningún servicio, producto ni repositorio privado.
