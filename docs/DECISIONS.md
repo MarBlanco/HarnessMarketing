@@ -274,3 +274,8 @@
   - **Solape con skills propias**: short-form-video-script, reels-script, tiktok-script (short-video-script y video-scriptwriter) y reply-and-comment-writer (community-replies).
 - **Se conserva** `canva` (conector activo, ADR-034) y el resto de skills de estrategia, formato y plataforma.
 - **Consecuencias:** la ruta de TikTok del router apunta a `tiktok-growth`; los casos de evals que usaban `tiktok-script` pasan a `short-video-script`. Quedan menciones sueltas de las skills quitadas en el texto de otras skills incorporadas (no se editan: son archivos sin modificar).
+
+## ADR-037 — Presentación pública: README, video de demostración y llms.txt (2026-12-10)
+
+- **Decisión:** README reescrito para quien lo descarga (qué hace, alcance, arquitectura, instalación, límites), resumen en inglés, `llms.txt` y palabras clave en `package.json` para que buscadores y asistentes lo encuentren. El video de presentación (`docs/demo/`) se genera con el propio `marketing-video` (script reproducible `build-demo.mjs`), en lugar de Remotion: Remotion usa una licencia propia que no es MIT ni Apache-2.0 y exige descargar dependencias; el repositorio solo incorpora material permisivo.
+- **Límites:** la locución es sintética (voz de Windows) y el script solo corre en Windows; todo lo que se ve en pantalla se lee del repositorio al generarlo.
