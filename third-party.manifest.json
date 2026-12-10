@@ -17,6 +17,10 @@
     "harness-propio-del-autor (copia de trabajo sobre 4165563e574e16ad800b2c830f7b9c92f70b106c)": {
       "url": "https://github.com/MarBlanco/ClaudeCode-agentes-skills",
       "commit": "4165563e574e16ad800b2c830f7b9c92f70b106c"
+    },
+    "coreyhaines31/marketingskills": {
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3"
     }
   },
   "items": [
@@ -4969,6 +4973,198 @@
         {
           "path": "plugins/marketing-core/skills/memory-policy/SKILL.md",
           "sha256": "09a61a13c62e75cdfd722edbfaa33ab5ba7b5f8ce4623efc43908da6b61b0170"
+        }
+      ]
+    },
+    {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/sms",
+      "to": "plugins/marketing-sales/skills/sms",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "files": [
+        {
+          "path": "plugins/marketing-sales/skills/sms/evals/evals.json",
+          "sha256": "cb0b825cb124b131792e6d7bb5f7bdd1557b39905568f356e1e3a172f197bbd1"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/compliance.md",
+          "sha256": "bbfb8f7c359cad650b7b2d27108e2bb12365a6c604e464ba3e94195b3938f149"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/platforms.md",
+          "sha256": "3f3e54cae72bb722703be6bae76dc1f6fa2312d5541105d425bcc07cd7a3ff12"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/sequence-templates.md",
+          "sha256": "c61e72b00bfbe80e87a771840164a2a487585f202bbd3f010d8c60485339b220"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/references/whatsapp.md",
+          "sha256": "359f03cd9528a5ddf19344b1ac156daed77ff3396921ffa31ede0fda4799ce63"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/sms/SKILL.md",
+          "sha256": "4ba2e90b0dc60a2ad2438db2b5215863a899eb4499a9ad938c0a195ac78146ef"
+        }
+      ]
+    },
+    {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/referrals",
+      "to": "plugins/marketing-sales/skills/referrals",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "files": [
+        {
+          "path": "plugins/marketing-sales/skills/referrals/evals/evals.json",
+          "sha256": "5148d0e25787ed7b2305b3f356ebf4c329181933696d1085a3f53f3b32b0e766"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/affiliate-operations.md",
+          "sha256": "fc045ff9c7eba29b13219d56d28fb15c8240439acf2df7e7a6205836948513a0"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/affiliate-programs.md",
+          "sha256": "b6fe63ca69462d28b7be74f4f5f4f237d2c9f72179dc5d3ef80f8fab37fccce7"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/program-examples.md",
+          "sha256": "3ba131b1d6f77c115134a6d56bbf10709fe4822f65b6a3446605cadeebc6b107"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-platform-rules.md",
+          "sha256": "9c537eaf4be1799d58f1c563fc660f1b4303c89feded6b2eda304c4ff2c0cb01"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-program-operations.md",
+          "sha256": "9ca87ad31a59da14f525c273f2c3df90d47fedec7e38d7689529f6ea8e445192"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/review-programs.md",
+          "sha256": "b5e3783f12da945bafd88c135e1ccebbf1cfb578715b02c0cf73b50af00aa645"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/references/viral-mechanisms.md",
+          "sha256": "04224240fae94bcf9bc64c7d8cac507bdd570049144e4df33946ac4ae8a483e4"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/referrals/SKILL.md",
+          "sha256": "788d7a6f70142e069afe00bfc345cce6965e3e91d7aca0192b080552891aa523"
+        }
+      ]
+    },
+    {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/offers",
+      "to": "plugins/marketing-sales/skills/offers",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "files": [
+        {
+          "path": "plugins/marketing-sales/skills/offers/evals/evals.json",
+          "sha256": "abfd1e7a6040a7bd09440d2cda7410a20e20a67a40cb562953d62a0f1c467ece"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/bonus-stacking.md",
+          "sha256": "872abbfd14501fd0b097f5ae62b9931571152d43b6690b57df5e65ab48aedfbd"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/examples.md",
+          "sha256": "f1033e181845effe8c659800aaf68523686be6bdcb1c5e256c87008e8ea638af"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/guarantee-design.md",
+          "sha256": "daa421558b664fe5a335c6cb764d47755799662c79606551a848bba864255c29"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/offer-anatomy.md",
+          "sha256": "0810080788bedc9b40dc0aba53109991aa816397f4b45e813289985eb8a64cad"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/offer-formats.md",
+          "sha256": "32988e0b187e5ef6cf6a8fa86105612852cbc8edc91eebab098d4da50464aadf"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/saas-offers.md",
+          "sha256": "1b21638f0fd2e623f638c13f4b82e2d8c8ecb79d1324f0183f8322db5f5ceea3"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/scarcity-urgency.md",
+          "sha256": "4abe51a54188e6c93feb6cface92abc5c8e03212b8ade5bd9366ed159ad3f8f8"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/references/value-equation.md",
+          "sha256": "4610ff358be2be643e7783884e628f01e1e0c56915a7924e5ccb92c096121eff"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/offers/SKILL.md",
+          "sha256": "d5de835c90e65c9fc117508760ca6df5d8d0ab546ffe6933beab089c944ba71c"
+        }
+      ]
+    },
+    {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "e3c5fbbd53ff1d45fd9e868025a78f23064383e3",
+      "from": "skills/public-relations",
+      "to": "plugins/marketing-sales/skills/public-relations",
+      "license": "MIT",
+      "copyright": "Corey Haines",
+      "licenseFile": "plugins/marketing-sales/licenses/mit-marketingskills.txt",
+      "licenseSha256": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+      "files": [
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/evals/evals.json",
+          "sha256": "d0aceb0d4953e73b05e014d46e74ee18083b05f4f66613ee0ea91db329c9b11b"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/crisis-communications.md",
+          "sha256": "55a00b7d23af710a4fe23b695707c1cc361ac94673bcd93ca76a2be0c0834aea"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/journalist-pitching.md",
+          "sha256": "ba0b853771cbf6eb29540694b0dee72a393cd79b46d7fd2d9b70c8bbcf85c663"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/media-outlets.md",
+          "sha256": "49c727db10a86d0d227275b970a131d677961ef7cf16e0fc8ced588688133899"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/newsjacking.md",
+          "sha256": "73930fd20a8fcf73f6d47c28d9a1574f241006434267b9043e8ab0461f0f2d42"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/podcast-guest-prep.md",
+          "sha256": "cd6dba9a9961a74777a0c7e7df1e7132264aa7e04f93375f092fb826ec720b19"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/press-platforms.md",
+          "sha256": "e999335222a30df0954e324e6d35ea269c5d9228c609c0f33bc1d2bb528fb244"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/press-releases.md",
+          "sha256": "7e48263371de121817338c92b9b4a39c42814bf68baecf2e24dbfd9da603a8ad"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/statement-templates.md",
+          "sha256": "65bfd1995ddcacd9dadaaa9174b586c831e857ac163b0f53ec35ff9e4f81fc52"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/references/story-angles.md",
+          "sha256": "2fc3597707d8eab35dc021e2e0e79af82b56283cb8bc024011e78b995e56db07"
+        },
+        {
+          "path": "plugins/marketing-sales/skills/public-relations/SKILL.md",
+          "sha256": "e97ecd0ecb73a5f163086482a99cd9674e26162308a0f69e58c44d9c1787e3f9"
         }
       ]
     }
