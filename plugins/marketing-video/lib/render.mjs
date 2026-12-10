@@ -170,8 +170,8 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
   const vo = t.audio?.voiceover;
   const music = t.audio?.music;
   if (vo) {
-    // Locución: se suma al audio de los clips. Con música, esta combinación no baja la música sola (el ducking bajo locución
-    // traba el grafo de ffmpeg; validateTimeline exige audio.music.duck en false y un volumen bajo).
+    // Locución: se suma al audio de los clips. Con música, esta combinación no baja la música sola (un sidechain sobre la mezcla traba el
+    // grafo de ffmpeg; la música baja con audio.voiceover.speech o se exige duck false).
     if (t.audio?.denoise) { f.push(`[${voice}]afftdn=nf=-25[dn0]`); voice = 'dn0'; }
     args.push('-protocol_whitelist', 'file', '-i', abs(vo.src));
     const vi = idx++;
@@ -183,7 +183,13 @@ export function buildRender(t, { baseDir = '.', out = 'salida.mp4', ass = null, 
     args.push('-protocol_whitelist', 'file', '-stream_loop', '-1', '-i', abs(music.src));
     const mi = idx++;
     f.push(`[${mi}:a]atrim=0:${round(total)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume=${music.volume ?? 0.25},afade=t=in:d=0.5,afade=t=out:st=${round(Math.max(0, total - 1.2))}:d=1.2[m0]`);
-    if (music.duck !== false && !vo) {
+    if (vo && vo.speech && music.duck !== false) {
+      // la música baja a un quinto mientras habla la locución (tramos medidos con `voice --ranges`; sin sidechain)
+      const at = vo.at ?? 0;
+      const inSpeech = vo.speech.map(([s, e]) => `between(t,${round(at + s - 0.1)},${round(at + e + 0.15)})`).join('+');
+      f.push(`[m0]volume='if(gt(${inSpeech},0),0.2,1)':eval=frame[md]`);
+      mix.push('md');
+    } else if (music.duck !== false && !vo) {
       f.push(`[${ca}]asplit=2[vo][vsc]`, `[m0][vsc]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=350[md]`);
       voice = 'vo'; mix.push('md');
     } else mix.push('m0');

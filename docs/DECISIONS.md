@@ -250,3 +250,8 @@
 - **No incorporadas por solaparse con lo que ya hay:** `social` (posts, hilos y carruseles: `post-writer` y las skills por plataforma), `ab-testing` (`experimentation-and-ab-testing`), `influencer-marketing` (`ugc-and-influencer`), `marketing-psychology` (ya incorporada de otra fuente) y `lead-magnets` (`lead-magnets-and-funnels`). Si los evals muestran un hueco, se reconsideran.
 - **No incorporadas por alcance:** CRO, precios, paywalls, onboarding, signup, popups, churn, ASO, link building, SEO programático, schema, directorios y anuncios pagos.
 - **Revisión:** se buscó texto oculto (caracteres invisibles, comentarios HTML, instrucciones al modelo) en los 36 archivos; sin hallazgos. Eso no sustituye leerlas antes de usarlas.
+
+## ADR-033 — La música baja bajo la locución con tramos medidos (2026-12-10)
+
+- **Decisión:** `voice --ranges` mide los tramos con voz (ffmpeg silencedetect) y `audio.voiceover.speech` baja la música a 0,2 solo en esos tramos con una expresión de volumen. Reemplaza el sidechain, que traba el grafo de ffmpeg cuando la señal viene de una mezcla (ADR-032).
+- **Límites:** los tramos se miden una vez y se copian a mano al timeline; si cambia la locución hay que volver a medir. Verificado por niveles de audio, no escuchado.
