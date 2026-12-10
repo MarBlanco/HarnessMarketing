@@ -44,12 +44,35 @@ test('rechaza destinos que no son públicos', () => {
   assert.equal(checkPublicUrl('https://velasluna.example/').hostname, 'velasluna.example');
 });
 
-test('fetchPage valida tipo de contenido, estado y redirecciones', async () => {
-  const resp = (body, { status = 200, type = 'text/html; charset=utf-8', url = 'https://a.example/' } = {}) => ({ ok: status < 400, status, url, headers: new Map([['content-type', type]]), text: async () => body });
-  const ok = await fetchPage('https://a.example/', { fetchImpl: async () => resp('<html></html>') });
+const PUB = async () => [{ address: '93.184.216.34', family: 4 }];
+const resp = (body, { status = 200, type = 'text/html; charset=utf-8', location } = {}) => ({ ok: status < 400, status, headers: new Map([['content-type', type], ...(location ? [['location', location]] : [])]), text: async () => body });
+
+test('el punto final del nombre no esquiva el bloqueo', () => {
+  for (const u of ['http://localhost./', 'http://localhost../', 'http://intranet./', 'http://app.localhost./']) assert.throws(() => checkPublicUrl(u), /no público/, u);
+});
+
+test('fetchPage valida tipo de contenido y estado', async () => {
+  const ok = await fetchPage('https://a.example/', { fetchImpl: async () => resp('<html></html>'), lookupImpl: PUB });
   assert.equal(ok.url, 'https://a.example/');
-  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('x', { type: 'application/pdf' }) }), /no es HTML/);
-  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('x', { status: 404 }) }), /404/);
-  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('x', { url: 'http://169.254.169.254/' }) }), /no pública/);
-  await assert.rejects(fetchPage('http://localhost/', { fetchImpl: async () => resp('x') }), /no público/);
+  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('x', { type: 'application/pdf' }), lookupImpl: PUB }), /no es HTML/);
+  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('x', { status: 404 }), lookupImpl: PUB }), /404/);
+  await assert.rejects(fetchPage('http://localhost/', { fetchImpl: async () => resp('x'), lookupImpl: PUB }), /no público/);
+});
+
+test('fetchPage rechaza un dominio que resuelve a una dirección interna, aunque sea una de varias', async () => {
+  let llamado = false;
+  const fetchImpl = async () => { llamado = true; return resp('x'); };
+  for (const addr of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '::1', 'fd00::1', '::ffff:192.168.0.1'])
+    await assert.rejects(fetchPage('https://evil.example/', { fetchImpl, lookupImpl: async () => [{ address: '93.184.216.34' }, { address: addr }] }), /no pública/, addr);
+  assert.equal(llamado, false, 'no se conecta antes de validar');
+});
+
+test('fetchPage valida cada redirección y limita su cantidad', async () => {
+  const lookup = async (h) => [{ address: h === 'interno.example' ? '10.0.0.9' : '93.184.216.34' }];
+  const aInterno = async (u) => (u.includes('interno') ? resp('secreto') : resp('', { status: 302, location: 'https://interno.example/admin' }));
+  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: aInterno, lookupImpl: lookup }), /no pública/);
+  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('', { status: 302, location: 'http://127.0.0.1/' }), lookupImpl: lookup }), /no pública/);
+  await assert.rejects(fetchPage('https://a.example/', { fetchImpl: async () => resp('', { status: 301, location: '/otra' }), lookupImpl: lookup }), /demasiadas redirecciones/);
+  const ok = await fetchPage('https://a.example/', { fetchImpl: async (u) => (u.endsWith('/b') ? resp('<html></html>') : resp('', { status: 301, location: '/b' })), lookupImpl: lookup });
+  assert.equal(ok.url, 'https://a.example/b');
 });
