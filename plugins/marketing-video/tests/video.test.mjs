@@ -576,6 +576,8 @@ test('locución: render real con una voz grabada y música baja (si hay ffmpeg)'
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const vd = spawnSync('ffmpeg', ['-hide_banner', '-i', join(dir, 'out.mp4'), '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf8' });
   assert.doesNotMatch(vd.stderr, /mean_volume: -91/); // no quedó en silencio
+});
+
 test('grabación de pantalla: focus recorta la región y clicks resalta el punto', () => {
   const t = sample();
   t.clips[0].fx = { fit: 'blur', focus: { x: 0.1, y: 0.2, w: 0.5, h: 0.4 }, clicks: [{ at: 0.5, x: 0.3, y: 0.4 }] };
@@ -608,6 +610,8 @@ test('grabación de pantalla: render real con focus y clicks (si hay ffmpeg)', {
   const r = spawnSync('node', [cli, 'render', join(dir, 'timeline.json'), '--out', join(dir, 'out.mp4'), '--run', '--width', '360', '--fps', '12'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.ok(existsSync(join(dir, 'out.mp4')));
+});
+
 test('estilo por cliente: rellena lo no definido y respeta lo que ya está en el timeline', async () => {
   const { applyStyle, captionOpts, validateVideoStyle, loadVideoStyle } = await import('../lib/style.mjs');
   const t = newTimeline({ project: 'demo', platform: 'reels' });

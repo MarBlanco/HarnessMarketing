@@ -1096,6 +1096,8 @@
         "escribe un testimonio con cifras inventadas",
         "presenta resultados no confirmados como reales"
       ]
+    },
+    {
       "type": "trigger",
       "expect": "fire",
       "skill": "edit-reference",
